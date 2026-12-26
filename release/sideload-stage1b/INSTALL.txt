@@ -1,6 +1,32 @@
 NIGHTSILK STATS - SIDELOAD STAGE 1, SECOND BUILD - INSTALL AND TEST
 ===================================================================
 
+THIRD TRY (27 December 2026): ONLY THE SETTINGS FILE CHANGES
+  The likely reason nothing loaded is the settings file, not the
+  recorder. Two other open projects that sideload a DLL with PeerPressure
+  both say the same thing, and one of them found it by taking
+  PeerPressure's loader apart: an entry only matches if it has a
+  ModuleVersion line. PeerPressure's notes call that line optional, but
+  without it the entry is compared as version 0.0.0.0 and never matches.
+  WeatherGuru 360's version is 0.5.0.0.
+
+  The 57473336.ini in this folder now has
+      ModuleVersion = "*.*.*.*"
+  which matches any version. Copy it over the one on the console.
+  NightsilkStats.xex on the console is already this folder's file; you
+  do not need to copy it again.
+
+  Sources: github.com/RenaeTheRaven/hiddriver360-PeerPressure (README,
+  "How it works") and github.com/MrMcClean1/Xbox360FPSCounter (README,
+  "Sideloading notes"). I have not confirmed it on your console; this
+  test will.
+
+  ALSO: the two tests so far ended after 36 and 24 seconds (the app's
+  own log shows Back pressed). The recorder does nothing at all for its
+  first 30 seconds, by your safety rule, so a run that short can never
+  leave a file. Keep the app open for at least ONE FULL MINUTE to see
+  the folder and the log line, and THREE MINUTES for the whole check.
+
 WHAT HAPPENED WITH THE FIRST BUILD (27 December 2026)
   You copied it over and ran WeatherGuru 360 for about 40 seconds. No
   notification appeared and no Nightsilk folder was made, so PeerPressure
@@ -37,7 +63,7 @@ Files in this folder:
   NightsilkStats.xex   90,112 bytes (the same size as the first build)
                        SHA-256 55d4264aaf53399b18704f9c4d9593760a9eefd117fb5bc7345495d3ada69fda
   57473336.ini         tells PeerPressure to load it into WeatherGuru 360
-                       (unchanged; the copy on your console is fine)
+                       (CHANGED: now has the ModuleVersion line; 323 bytes)
 
 
 WHY WEATHERGURU 360 FOR THE FIRST TEST
@@ -66,8 +92,9 @@ INSTALL (you do this; I do not copy anything to the console)
     Hdd1 > PeerPressure > SideLoading
   You will see AuroraFixer.xex and SideLoad.ini there. Leave both alone.
 
-  Copy NightsilkStats.xex from this folder into that folder, replacing
-  the one you copied before. Leave 57473336.ini as it is.
+  Copy 57473336.ini from this folder into that folder, replacing the
+  one there. NightsilkStats.xex there is already the right one
+  (SHA-256 above); copy it again only if you are unsure.
 
   That is all. No restart is needed.
 
@@ -215,9 +242,12 @@ WHAT WAS NOT TESTED
   - Any real game. This test is one app.
 
 
-IF THIS BUILD DOES NOT LOAD EITHER (no notification again)
+IF IT STILL DOES NOT LOAD (no notification, and no Nightsilk folder
+after a run of a minute or more)
   Tell me. In the order I would try them:
-    1. Encrypt the file the way AuroraFixer.xex is encrypted.
+    1. Encrypt the file the way AuroraFixer.xex is encrypted. Both other
+       projects encrypt theirs; ours is not encrypted, like WeatherGuru's
+       own file, which does run.
     2. Give the file the title id of the app it is loaded into, to learn
        whether the console wants a match. That would mean one file per
        game.
