@@ -53,7 +53,7 @@ SENS = FOLDER + "\\sens.txt"
 GAMES = FOLDER + "\\games.txt"
 NOW = FOLDER + "\\now.txt"
 TICKER_TAIL = "\\Plugins\\WebRoot\\nightsilk.xml"
-FIXED_SIZES = {BOOT.lower(): 32, LOG.lower(): 4096, SENS.lower(): 32, GAMES.lower(): 32000, NOW.lower(): 640}
+FIXED_SIZES = {BOOT.lower(): 32, LOG.lower(): 4096, SENS.lower(): 32, GAMES.lower(): 32000, NOW.lower(): 720}
 
 STATUS_SUCCESS = 0
 STATUS_NOT_IMPLEMENTED = 0xC0000002
@@ -843,6 +843,17 @@ def expect_line(console, number, title, image, first_ms, ticks, state, working=1
     return (text.ljust(158) + "\r\n").encode("latin-1")
 
 
+def speed(ms):
+    """Network speed at the reading at `ms`, down and up, in tenths of a kB per second."""
+    now, before = sensors(ms)[2], sensors(ms - 5000)[2]
+    return [sum(now[device][way] - before[device][way] for device in range(2)) // 512 for way in range(2)]
+
+
+def speed_line(ms):
+    down, up = speed(ms)
+    return "speed down=%06d.%d up=%06d.%d kB/s" % (down // 10, down % 10, up // 10, up % 10)
+
+
 def games_line(console, slot):
     data = console.get(GAMES) or b""
     return data[slot * 160:slot * 160 + 160]
@@ -885,6 +896,7 @@ def scenario_first_boot(elf, r):
         "net wired rx=%09d tx=%09d kB wifi rx=%09d tx=%09d kB" % (
             net[0][0] >> 10, net[0][1] >> 10, net[1][0] >> 10, net[1][1] >> 10),
         "sensors off=0 games=1 next=000001",
+        speed_line(585000),
     ]
     got_now = now_lines(con)
     for index, line in enumerate(want_now):
@@ -900,9 +912,9 @@ def scenario_first_boot(elf, r):
         ("create", GAMES.lower(), 0, 0), ("write", GAMES.lower(), 0, 32000)],
         "first boot: drive activity at 30 s was %r" % start)
     later = [(e[0], e[1].lower(), e[2], e[3], e[4]) for e in con.journal if e[4] > 30000]
-    want_later = [("create", NOW.lower(), 0, 0, 35000), ("write", NOW.lower(), 0, 640, 35000)]
+    want_later = [("create", NOW.lower(), 0, 0, 35000), ("write", NOW.lower(), 0, 720, 35000)]
     for when in range(45000, 600000, 15000):
-        want_later.append(("write", NOW.lower(), 0, 640, when))
+        want_later.append(("write", NOW.lower(), 0, 720, when))
         if when == 120000:
             want_later.insert(len(want_later) - 1, ("write", BOOT.lower(), 0, 32, 120000))
     r.check(later == want_later, "first boot: drive activity after 30 s was not now.txt every 15 s: %r" % later[:8])
@@ -952,6 +964,13 @@ def scenario_game_and_back(elf, r):
                  for k in range(540)) for i in range(2)]
     item = "<item><title>Last game 4D5307E6: 0 h 45 min, peak CPU %d C, GPU %d C</title>" % (peaks[0], peaks[1])
     r.check(item.encode() in ticker, "evening: the ticker file lacks %r: %r" % (item, ticker[400:900]))
+    last = end + 295000  # the last reading before the power cut; it is a multiple of 15 s
+    down, up = speed(last)
+    net = sensors(last)[2]
+    item = "<item><title>Network: %d.%d kB/s down, %d.%d kB/s up, since power on %d MB down, %d MB up</title>" % (
+        down // 10, down % 10, up // 10, up % 10,
+        (net[0][0] >> 20) + (net[1][0] >> 20), (net[0][1] >> 20) + (net[1][1] >> 20))
+    r.check(item.encode() in ticker, "evening: the ticker file lacks %r: %r" % (item, ticker[380:700]))
     r.check(ticker_tail(ticker) == b"</description></item></channel></rss>" and ticker.endswith(b"\r\n"),
             "evening: the ticker file ends %r" % ticker[-80:])
     r.check(all(c in (13, 10) or (32 <= c <= 126 and c != 38) for c in ticker), "evening: odd bytes in the ticker file")
@@ -960,7 +979,7 @@ def scenario_game_and_back(elf, r):
             "evening: the ticker file was not rewritten in place: %r" % ticker_writes[:4])
 
     r.check(boot(elf, con, r, power_cut_ms=60000, what="next day") == "cut", "next day: did not run")
-    r.check(now_lines(con)[7:] == ["sensors off=0 games=1 next=000003"], "next day: %r" % now_lines(con)[7:])
+    r.check(now_lines(con)[7:] == ["sensors off=0 games=1 next=000003", speed_line(45000)], "next day: %r" % now_lines(con)[7:])
     r.check(b"<item><title>Last game 4D5307E6: 0 h 45 min" in con.get(AURORA_TICKER), "next day: last game forgotten")
 
 
@@ -1098,7 +1117,7 @@ def scenario_damaged_files(elf, r):
         ticker = con.get(AURORA_TICKER)
         r.check(len(ticker) == 1024 and b"NIGHTSILK-OK" in ticker and ticker_tail(ticker) == b"</description></item></channel></rss>",
                 "damaged ticker file was not replaced")
-        r.check(len(now_lines(con)) == 8 and now_lines(con)[0].startswith("NSNOW1 #000001 "), "damaged now.txt")
+        r.check(len(now_lines(con)) == 9 and now_lines(con)[0].startswith("NSNOW1 #000001 "), "damaged now.txt")
     con = Console()
     con.programs = programs
     con.put(GAMES, rubbish[:32000])

@@ -59,9 +59,9 @@
 #define NS_GAMES_SIZE  (NS_GAME_LINE * NS_GAME_LINES)
 #define NS_GAME_NAME   48u
 
-/* now.txt: 8 lines of 80 bytes, the latest reading as key=value text. */
+/* now.txt: 9 lines of 80 bytes, the latest reading as key=value text. */
 #define NS_NOW_LINE  80u
-#define NS_NOW_LINES 8u
+#define NS_NOW_LINES 9u
 #define NS_NOW_SIZE  (NS_NOW_LINE * NS_NOW_LINES)
 
 /* Aurora's ticker file, written at this size, in the format Main.lua uses. */

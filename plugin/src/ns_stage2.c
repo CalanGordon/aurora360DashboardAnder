@@ -71,6 +71,12 @@ static struct {
     ns_reading now;
     ns_session session;
 
+    /* Network speed: the counters of the reading before, and what they gained since. */
+    ns_u32 before_have;
+    ns_u32 before_net[2][2][2];
+    int have_speed;
+    ns_u32 speed_tenths[2];     /* received, sent: tenths of a kB per second */
+
     int games_ok;
     ns_u32 next_number;
     int have_last;
@@ -394,6 +400,50 @@ static void take_reading(char image[NS_IMAGE_MAX]) {
         image[0] = 0;
     }
     image[NS_IMAGE_MAX - 1u] = 0;
+}
+
+/*
+ * Network speed: what the byte counters gained since the reading before,
+ * per second. Readings are NS_TICK_MS apart, so bytes gained divided by
+ * NS_SPEED_DIVISOR is tenths of a kB per second. A device that did not
+ * answer both times, or whose counter went backwards, is left out.
+ */
+#define NS_SPEED_DIVISOR (NS_TICK_MS / 1000u * 1024u / 10u)
+#define NS_SPEED_MOST 9999999u
+
+static void work_out_speed(void) {
+    const ns_reading *r = &st.now;
+    ns_u32 gained[2] = {0u, 0u};
+    ns_u32 device;
+    ns_u32 way;
+
+    st.have_speed = 0;
+    for (device = 0; device < 2u; device++) {
+        ns_u32 bit = 4u << device;
+
+        if ((r->have & bit) == 0u || (st.before_have & bit) == 0u ||
+            less64(r->net[device][0], st.before_net[device][0]) ||
+            less64(r->net[device][1], st.before_net[device][1])) {
+            continue;
+        }
+        for (way = 0; way < 2u; way++) {
+            ns_u32 since[2];
+
+            minus64(r->net[device][way], st.before_net[device][way], since);
+            gained[way] = add_capped(gained[way], since[0] != 0u ? 0xFFFFFFFFu : since[1]);
+        }
+        st.have_speed = 1;
+    }
+    for (way = 0; way < 2u; way++) {
+        st.speed_tenths[way] = at_most(gained[way] / NS_SPEED_DIVISOR, NS_SPEED_MOST);
+    }
+    st.before_have = r->have;
+    for (device = 0; device < 2u; device++) {
+        for (way = 0; way < 2u; way++) {
+            st.before_net[device][way][0] = r->net[device][way][0];
+            st.before_net[device][way][1] = r->net[device][way][1];
+        }
+    }
 }
 
 /* ---- which program is running ------------------------------------------------- */
@@ -759,6 +809,17 @@ static void put_tenths(ns_out *out, const char *label, ns_u32 index) {
     ns_put_number(out, st.now.tenths[index], 1);
 }
 
+/* A speed as kB per second with one decimal place. */
+static void put_speed(ns_out *out, ns_u32 tenths, ns_u32 digits) {
+    if (digits != 0u) {
+        ns_put_number(out, tenths / 10u, digits);
+    } else {
+        ns_put_decimal(out, tenths / 10u);
+    }
+    ns_put_char(out, '.');
+    ns_put_number(out, tenths % 10u, 1);
+}
+
 static void write_now(void) {
     const ns_reading *r = &st.now;
     ns_out out;
@@ -870,6 +931,18 @@ static void write_now(void) {
     ns_put_number(&out, st.next_number, 6);
     ns_end_line(&out, NS_NOW_LINE);
 
+    now_line(&out, 8);
+    if (st.have_speed) {
+        ns_put_text(&out, "speed down=");
+        put_speed(&out, st.speed_tenths[0], 6);
+        ns_put_text(&out, " up=");
+        put_speed(&out, st.speed_tenths[1], 6);
+        ns_put_text(&out, " kB/s");
+    } else {
+        ns_put_text(&out, "speed none");
+    }
+    ns_end_line(&out, NS_NOW_LINE);
+
     if (put_in_place(NS_PATH_NOW, NS_NOW_SIZE, 0, ns_now_file, NS_NOW_SIZE) != 0) {
         (void)ns_plat_write_all(NS_PATH_NOW, ns_now_file, NS_NOW_SIZE);
     }
@@ -945,7 +1018,14 @@ static void write_ticker(void) {
 
     if ((r->have & 12u) != 0u) {
         text.at = 0;
-        ns_put_text(&text, "Network since power on: ");
+        ns_put_text(&text, "Network: ");
+        if (st.have_speed) {
+            put_speed(&text, st.speed_tenths[0], 0);
+            ns_put_text(&text, " kB/s down, ");
+            put_speed(&text, st.speed_tenths[1], 0);
+            ns_put_text(&text, " kB/s up, ");
+        }
+        ns_put_text(&text, "since power on ");
         ns_put_decimal(&text, add_capped(to_kb(r->net[0][0]) >> 10, to_kb(r->net[1][0]) >> 10));
         ns_put_text(&text, " MB down, ");
         ns_put_decimal(&text, add_capped(to_kb(r->net[0][1]) >> 10, to_kb(r->net[1][1]) >> 10));
@@ -985,6 +1065,7 @@ static void tick(void) {
     int good_due;
 
     take_reading(image);
+    work_out_speed();
     look_at_program(image);
 
     if (st.home) {

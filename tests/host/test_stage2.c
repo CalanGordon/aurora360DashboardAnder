@@ -70,6 +70,7 @@ static struct {
     uint64_t now_ms, unix_at_load, power_cut_at_ms;
     int clock_broken, image_broken, title_broken;
     unsigned sensor_fail;      /* bit (sensor - 1): the call reports failure */
+    uint64_t net_restart_ms;   /* from this time the network counters count from zero again */
     unsigned sensor_kill;      /* sensor whose call takes the console down, or 0 */
     int sensor_calls[NS_SENSOR_COUNT + 1];
     int page_mode;             /* 0: 4 KB pages, 1: 64 KB pages, 2: nonsense */
@@ -395,6 +396,13 @@ int ns_plat_net(ns_u32 device, ns_u32 received[2], ns_u32 sent[2]) {
         return 1;
     }
     sensors_at(con.now_ms, &s);
+    if (con.net_restart_ms != 0 && con.now_ms >= con.net_restart_ms) {
+        sensors_t at_restart;
+
+        sensors_at(con.net_restart_ms, &at_restart);
+        s.net[device - 1u][0] -= at_restart.net[device - 1u][0];
+        s.net[device - 1u][1] -= at_restart.net[device - 1u][1];
+    }
     received[0] = (ns_u32)(s.net[device - 1u][0] >> 32);
     received[1] = (ns_u32)s.net[device - 1u][0];
     sent[0] = (ns_u32)(s.net[device - 1u][1] >> 32);
@@ -424,6 +432,33 @@ static int run_until(uint64_t cut_ms) {
 }
 
 /* ---- what the files should hold, worked out separately -------------------------------- */
+
+/*
+ * The speed line of now.txt for the reading at `ms`: what the counters of
+ * the working network devices (bit 0 wired, bit 1 wireless) gained in the
+ * 5 seconds before, as kB per second.
+ */
+static const char *expect_speed(uint64_t ms, unsigned devices) {
+    static char text[96];
+    sensors_t now, before;
+    uint64_t gained[2] = {0, 0};
+
+    if (devices == 0) {
+        return "speed none";
+    }
+    sensors_at(ms, &now);
+    sensors_at(ms - 5000u, &before);
+    for (unsigned device = 0; device < 2; device++) {
+        if (devices & (1u << device)) {
+            gained[0] += now.net[device][0] - before.net[device][0];
+            gained[1] += now.net[device][1] - before.net[device][1];
+        }
+    }
+    snprintf(text, sizeof(text), "speed down=%06u.%u up=%06u.%u kB/s", (unsigned)(gained[0] * 10u / 5120u / 10u),
+             (unsigned)(gained[0] * 10u / 5120u % 10u), (unsigned)(gained[1] * 10u / 5120u / 10u),
+             (unsigned)(gained[1] * 10u / 5120u % 10u));
+    return text;
+}
 
 static const char *stamp(uint64_t unix_seconds) {
     static char text[96];
@@ -715,6 +750,8 @@ static void test_aurora_only(void) {
              (unsigned)(s.net[0][1] >> 10), (unsigned)(s.net[1][0] >> 10), (unsigned)(s.net[1][1] >> 10));
     CHECK(strcmp(now_text(6), want) == 0);
     CHECK(strcmp(now_text(7), "sensors off=0 games=1 next=000001") == 0);
+    CHECK(strcmp(now_text(8), expect_speed(585000u, 3)) == 0);
+    CHECK(strcmp(now_text(8), "speed down=001467.7 up=000127.9 kB/s") == 0); /* 7,515,000 and 655,000 bytes in 5 s */
 
     /* Start-up: boot.txt, sens.txt five times, log.txt, games.txt; then now.txt every 15 s and one boot.txt. */
     CHECK(journal_count_for(NS_PATH_SENS, 0) == 5);
@@ -800,7 +837,21 @@ static void test_game_and_back(void) {
                                   "<title>Xbox stats</title><link>http://127.0.0.1/</link>"
                                   "<description>NIGHTSILK-OK</description><item><title>Now: CPU "));
     CHECK(file_has(AURORA_TICKER, " MB</title><link>http://127.0.0.1/</link><description>Now: CPU "));
-    CHECK(file_has(AURORA_TICKER, "<item><title>Network since power on: "));
+    {
+        /* The last ticker was written at the last reading that is a multiple of 15 s. */
+        char item[200];
+        uint64_t last = 30000u + (end + 300000u - 30000u - 1u) / 15000u * 15000u;
+        sensors_t s;
+
+        sensors_at(last, &s);
+        snprintf(item, sizeof(item),
+                 "<item><title>Network: 1467.7 kB/s down, 127.9 kB/s up, since power on %u MB down, %u MB up</title>",
+                 (unsigned)((s.net[0][0] >> 20) + (s.net[1][0] >> 20)), (unsigned)((s.net[0][1] >> 20) + (s.net[1][1] >> 20)));
+        CHECK(file_has(AURORA_TICKER, item));
+        if (!file_has(AURORA_TICKER, item)) {
+            printf("     want %s\n", item);
+        }
+    }
     {
         char item[200];
         uint32_t peak_cpu = 0, peak_gpu = 0;
@@ -973,6 +1024,31 @@ static void test_no_drive_off_and_guard(void) {
     check_rules();
 }
 
+/* Network speed: none at the first reading and when a counter goes backwards. */
+static void speed_run(uint64_t restart_ms, uint64_t cut_ms) {
+    console_reset();
+    console_power_on();
+    con.net_restart_ms = restart_ms;
+    program_add(0, 0xFFFF0055u, AURORA, 0);
+    CHECK(run_until(cut_ms) == RAN_CUT);
+    check_rules();
+}
+
+static void test_speed(void) {
+    speed_run(0, 39000u); /* one reading only, at 35 s: nothing to compare it with */
+    CHECK(strcmp(now_text(8), "speed none") == 0);
+    speed_run(0, 49000u); /* readings at 35, 40 and 45 s */
+    CHECK(strcmp(now_text(8), expect_speed(45000u, 3)) == 0);
+    CHECK(strcmp(now_text(8), "speed down=001467.7 up=000127.9 kB/s") == 0); /* 7,515,000 and 655,000 bytes in 5 s */
+
+    /* The counters start again from zero at 104 s: the reading at 105 s has no speed, later ones do. */
+    speed_run(104000u, 109000u);
+    CHECK(strcmp(now_text(8), "speed none") == 0);
+    CHECK(strncmp(now_text(6), "net wired rx=000000001 tx=000000126 kB", 38) == 0); /* one second's worth */
+    speed_run(104000u, 124000u);
+    CHECK(strcmp(now_text(8), "speed down=001467.7 up=000127.9 kB/s") == 0);
+}
+
 /* Sensors that report failure, and sensors whose call never comes back. */
 static void test_sensors(void) {
     char want[NS_GAME_LINE + 1];
@@ -993,6 +1069,7 @@ static void test_sensors(void) {
         CHECK((strcmp(now_text(5), "mem none") == 0) == ((fail & 2u) != 0));
         CHECK((strstr(now_text(6), "wired none") != NULL) == ((fail & 4u) != 0));
         CHECK((strstr(now_text(6), "wifi none") != NULL) == ((fail & 8u) != 0));
+        CHECK(strcmp(now_text(8), expect_speed(690000u, 3u & ~(fail >> 2))) == 0);
         /* A sensor that answers "failed" is still alive: it is not switched off. */
         CHECK(file_is(NS_PATH_SENS, "NSSENS1 try=0 off=0 ok=F      \r\n"));
     }
@@ -1052,6 +1129,7 @@ static void test_sensors(void) {
     CHECK(con.sensor_calls[NS_SENSOR_TEMPS] > 100 && con.sensor_calls[NS_SENSOR_MEMORY] == 0 &&
           con.sensor_calls[NS_SENSOR_WIRED] == 0 && con.sensor_calls[NS_SENSOR_WIFI] == 0);
     CHECK(strcmp(now_text(6), "net wired none wifi none") == 0);
+    CHECK(strcmp(now_text(8), "speed none") == 0);
 
     /* Deleting sens.txt has every sensor tried again. */
     file_delete(NS_PATH_SENS);
@@ -1284,6 +1362,7 @@ int main(void) {
     test_sessions();
     test_ring();
     test_no_drive_off_and_guard();
+    test_speed();
     test_sensors();
     test_damaged_files();
     test_failed_writes();
