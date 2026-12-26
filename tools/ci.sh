@@ -129,7 +129,9 @@ check_code() {
 }
 
 pack_xex() {
-	"$XEX_LINK" "$B/$NAME.elf" "$OUT/$NAME.xex" --manifest "$MANIFEST"
+	"$XEX_LINK" "$B/$NAME.elf" "$B/$NAME.linked.xex" --manifest "$MANIFEST"
+	# A title DLL carries no execution info header; xex-link always writes one.
+	"$PYTHON" tools/strip_exec_info.py "$B/$NAME.linked.xex" "$OUT/$NAME.xex"
 	ls -l "$OUT/$NAME.xex"
 	(cd "$OUT" && sha256sum "$NAME.xex" | tee "$NAME.xex.sha256")
 }

@@ -8,12 +8,14 @@ imports.txt is the output of `xex-link imports <file.xex>`.
 Checks: it is a XEX2 and a title DLL (the TITLE and DLL flags and no
 others), with 64 KB pages, at the load address asked for, inside the range
 where games and their DLLs load; it may be used from any media and in any
-region; its entry point is the linked image's; the image inside is a
+region; it has no execution info header and no thread-local storage
+header; its header hash is right for the headers as they are; its entry point is the linked image's; the image inside is a
 PowerPC PE whose code and data are byte for byte the linked image's (the
 import stubs aside, which xex-link rewrites); and it imports exactly the
 functions its stage needs and nothing else.
 """
 
+import hashlib
 import os
 import struct
 import sys
@@ -79,10 +81,20 @@ def main():
     check(module_flags == 0x09, "module flags are %#x, expected 0x9 (TITLE and DLL: a title DLL)" % module_flags)
 
     optional = {}
+    keys = []
     for index in range(count):
         key, value = struct.unpack_from(">II", xex, 0x18 + index * 8)
         optional[key] = value
-    print("optional headers " + ", ".join("%#x" % key for key in sorted(optional)))
+        keys.append(key)
+    print("optional headers " + ", ".join("%#x" % key for key in keys))
+    check(keys == sorted(set(keys)), "the optional headers are not in ascending order, which the console's search needs")
+
+    # SHA-1 over [security + 0x17C, image data) then [0, security + 8), as the xex2 library works it out.
+    worked_out = hashlib.sha1(xex[security + 0x17C:headers_size] + xex[:security + 8]).digest()
+    stored = xex[security + 0x164:security + 0x178]
+    print("header hash      %s (%s)" % (stored.hex(), "right" if stored == worked_out else "WRONG"))
+    check(stored == worked_out, "the header hash does not belong to these headers")
+    print("signature        %s" % ("zeros (unsigned)" if not any(xex[security + 8:security + 0x108]) else "present"))
 
     _info_size, image_size = struct.unpack_from(">II", xex, security)
     image_flags, load_address = struct.unpack_from(">II", xex, security + 0x10C)
@@ -108,14 +120,13 @@ def main():
     check(entry is not None and load_address + LARGE_PAGE <= entry < load_address + image_size,
           "entry point is outside the image")
     check(base_header in (None, wanted_base), "image base header is %r" % base_header)
-    for key, name in ((0x000080FF, "a bounding path"), (0x00040006, "an execution info")):
-        if key in optional:
-            print("note: the file has %s header" % name)
+    if 0x000080FF in optional:
+        print("note: the file has a bounding path header")
     check(0x00020104 not in optional, "the file has a thread-local storage header")
-    if 0x00040006 in optional:
-        (title_id,) = struct.unpack_from(">I", xex, optional[0x00040006] + 0x0C)
-        print("title id         %#010x" % title_id)
-        check(title_id == 0, "the file names a title id, so it would belong to one game only")
+    check(0x00040006 not in optional,
+          "the file has an execution info header; a title DLL has none (tools/strip_exec_info.py removes it)")
+    check(set(optional) == {0x000003FF, 0x00010100, 0x00010201, 0x000103FF},
+          "the optional headers are not exactly: file format, entry point, image base, imports")
 
     # The image inside: only the plain, unencrypted form is understood here.
     image = None
