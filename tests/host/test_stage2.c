@@ -1044,7 +1044,7 @@ static void test_speed(void) {
     /* The counters start again from zero at 104 s: the reading at 105 s has no speed, later ones do. */
     speed_run(104000u, 109000u);
     CHECK(strcmp(now_text(8), "speed none") == 0);
-    CHECK(strncmp(now_text(6), "net wired rx=000000001 tx=000000126 kB", 38) == 0); /* one second's worth */
+    CHECK(strncmp(now_text(6), "net wired rx=000001464 tx=000000126 kB", 38) == 0); /* one second's worth: 1,500,000 and 130,000 bytes */
     speed_run(104000u, 124000u);
     CHECK(strcmp(now_text(8), "speed down=001467.7 up=000127.9 kB/s") == 0);
 }
