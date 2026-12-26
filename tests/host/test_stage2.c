@@ -759,6 +759,9 @@ static void test_game_and_back(void) {
     if (strcmp(games_line(1), want) != 0) {
         printf("     got  %s     want %s", games_line(1), want);
     }
+    /* The ticker file was 3 bytes: replaced once, at the size it now keeps, and never made anew. */
+    CHECK(journal_count_for(AURORA_TICKER, 'X') == 1 && journal_count_for(AURORA_TICKER, 'A') == 0);
+    CHECK(file_size(AURORA_TICKER) == NS_XML_SIZE);
 
     /* The whole evening. */
     console_power_on();
@@ -791,7 +794,7 @@ static void test_game_and_back(void) {
 
     /* The ticker: replaced once at the size it now keeps, then rewritten in place. */
     CHECK(file_size(AURORA_TICKER) == NS_XML_SIZE);
-    CHECK(journal_count_for(AURORA_TICKER, 'X') == 1 && journal_count_for(AURORA_TICKER, 'A') == 0);
+    CHECK(journal_count_for(AURORA_TICKER, 'X') == 0 && journal_count_for(AURORA_TICKER, 'A') == 0);
     CHECK(journal_count_for(AURORA_TICKER, 'P') > 10);
     CHECK(file_has(AURORA_TICKER, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<rss version=\"2.0\"><channel>"
                                   "<title>Xbox stats</title><link>http://127.0.0.1/</link>"
