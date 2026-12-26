@@ -9,7 +9,7 @@ no Microsoft SDK.
 
 | Stage | What it does | State |
 |---|---|---|
-| 1 | Loads, waits 30 seconds, writes one log line, exits | built and tested off-console; console test under way |
+| 1 | Loads, waits 30 seconds, writes one log line, exits | built and tested off-console; not yet run on a console |
 | 2 | Temperatures, memory, network and game every 5 seconds; `games.txt`, `now.txt` | built and tested off-console |
 | 3 | Aurora Lua scripts list past games from `games.txt` | not started |
 
