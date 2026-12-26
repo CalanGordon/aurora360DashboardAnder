@@ -1,6 +1,25 @@
 NIGHTSILK STATS - SIDELOAD STAGE 1, SECOND BUILD - INSTALL AND TEST
 ===================================================================
 
+RESULT ON THE CONSOLE (27 December 2026): IT LOADED AND DID ITS JOB
+  With the ModuleVersion line in 57473336.ini, PeerPressure loaded the
+  recorder into WeatherGuru 360. Read back from the console afterwards:
+    boot.txt   NSBOOT1 fails=0 boots=000001
+    log.txt    #000001 2026-12-26 14:30:46Z NS stage1 ok
+               img=\Device\Harddisk0\Partition1\apps\weatherguru360\default.xex
+  The log line was written 32 seconds after Aurora started the app, the
+  count was cleared at the two-minute mark, the app ran 212 seconds and
+  ended normally with no faults, and Aurora came back as usual.
+
+  Shown by this run: PeerPressure loads the file; its thread starts,
+  waits and can make and write files in Hdd1:\Nightsilk\ from inside an
+  app; the console unloads it with the app.
+  NOT yet shown: leaving the app while the recorder's thread is still
+  running (steps 4 and 5 below). In this run the thread had already
+  finished before the app was left.
+  Not known: whether taking out the execution info header was needed, or
+  only the ModuleVersion line.
+
 THIRD TRY (27 December 2026): ONLY THE SETTINGS FILE CHANGES
   The likely reason nothing loaded is the settings file, not the
   recorder. Two other open projects that sideload a DLL with PeerPressure
