@@ -426,7 +426,7 @@ static int run_until(uint64_t cut_ms) {
 /* ---- what the files should hold, worked out separately -------------------------------- */
 
 static const char *stamp(uint64_t unix_seconds) {
-    static char text[32];
+    static char text[96];
     time_t t = (time_t)unix_seconds;
     struct tm *tm = gmtime(&t);
     snprintf(text, sizeof(text), "%04d-%02d-%02d %02d:%02d:%02d", tm->tm_year + 1900, tm->tm_mon + 1, tm->tm_mday,
@@ -504,7 +504,7 @@ static void expect_line(char out[NS_GAME_LINE + 1], uint32_t number, uint32_t ti
              (unsigned)((sum[2] + ticks / 2) / (ticks ? ticks : 1)), peak[2],
              (unsigned)((sum[3] + ticks / 2) / (ticks ? ticks : 1)), peak[3], mem_peak, mem_total, (unsigned)rx,
              (unsigned)tx, name);
-    snprintf(out, NS_GAME_LINE + 1, "%-158s\r\n", body);
+    snprintf(out, NS_GAME_LINE + 1, "%-158.158s\r\n", body);
 }
 
 /* The time of the first reading at or after `ms`: readings are at 35 s, 40 s, ... */
@@ -899,7 +899,7 @@ static void test_sessions(void) {
 
 /* More sessions than the file holds: it keeps the last 200 and stays the same size. */
 static void test_ring(void) {
-    char number[16];
+    char number[40];
 
     console_reset();
     console_power_on();
