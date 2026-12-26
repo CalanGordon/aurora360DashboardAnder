@@ -58,9 +58,12 @@ FIRST CHECK: IN AURORA, AFTER THREE MINUTES
          confirmed fact. If two are swapped, tell me which.
        - Does "mem used" roughly match Aurora's memory figure? It may
          not: the two can count differently. Tell me both numbers.
-       - Line 2 should say home=1 aurora=1. If it says home=0 while you
-         are sitting in Aurora, the plugin has not recognised Aurora and
-         will log it as a game. Send me the "img=" line.
+       - Line 2 should say home=1 aurora=1.
+  IF THERE IS NO now.txt AT ALL after three minutes in Aurora, the
+  plugin has not recognised Aurora and is treating it as a game: it
+  writes now.txt only outside games. Nothing is harmed. games.txt will
+  show a line for Aurora instead. Send me the newest line of log.txt
+  (the "img=" part is what I need).
   PLEASE SEND ME the whole of now.txt and what Aurora showed.
 
 
