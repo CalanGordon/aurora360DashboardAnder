@@ -9,7 +9,10 @@ DO NOT INSTALL THIS UNTIL STAGE 1 HAS RUN CLEANLY ON YOUR CONSOLE.
 THIS FILE HAS NOT RUN ON A REAL XBOX 360. See "What was tested" at the end.
 
 File:    NightsilkStats.xex   (45,056 bytes)
-SHA-256: 31718b8153d5a015631da1bcaf4c54ecc67bc7c84f578d60f1b16b0b818c9c50
+SHA-256: f4205c92ff5b4039a49b413c5cb36c2b544521425afe7df789ce191e23126528
+
+This is the second build of stage 2 (27 December). It adds network
+speed. If you already copied the first build to the stick, replace it.
 
 
 INSTALL
@@ -29,13 +32,17 @@ THE FILES IT KEEPS   (all in Hdd1:\Nightsilk\ , none of them ever grows)
   log.txt     4,096       one line per start; now says "stage2 ok off=0"
   sens.txt    32          which sensors are in use (see below)
   games.txt   32,000      the last 200 play sessions, one line each
-  now.txt     640         the latest reading, 8 short lines
+  now.txt     720         the latest reading, 9 short lines
 
   It also rewrites Aurora's own ticker file,
   Aurora\Plugins\WebRoot\nightsilk.xml, every 15 seconds while Aurora is
   on screen, but ONLY if that file already exists. It never creates it.
   The file exists once you have chosen "Show stats along the bottom" in
   your System Monitor script.
+  The ticker then scrolls three items: temperatures and memory; network
+  (speed now, then totals since power-on), for example
+    Network: 12.3 kB/s down, 0.4 kB/s up, since power on 85 MB down, 3 MB up
+  and the last game played.
 
 
 FIRST CHECK: IN AURORA, AFTER THREE MINUTES
@@ -51,6 +58,11 @@ FIRST CHECK: IN AURORA, AFTER THREE MINUTES
        mem used=0212 total=0512 MB pages=00020000,0000B200,00000BB8
        net wired rx=000012345 tx=000001234 kB wifi none
        sensors off=0 games=1 next=000001
+       speed down=000012.3 up=000000.4 kB/s
+     The last line is network speed: what came in and went out over
+     the 5 seconds before the reading, in kB per second. It says
+     "speed none" on the very first reading and if the network
+     sensors are off.
   3. At the same moment open System Monitor > Right now in Aurora and
      compare:
        - Do cpu, gpu, ram and case match Aurora's CPU, GPU, RAM and BRD?
@@ -104,6 +116,8 @@ WHAT IT DOES AND DOES NOT DO
     game, including XeXMenu and DashLaunch's own program.
   - Network figures are whatever the console's network driver counts,
     wired plus wireless. I could not confirm exactly what it includes.
+  - Network speed is an average over 5 seconds, and the ticker only
+    refreshes every 15, so it shows a recent moment, not a live meter.
   - Times are UTC.
 
 
@@ -136,25 +150,27 @@ REMOVING IT
 
 
 WHAT WAS TESTED (all on GitHub's computers, none on a console)
-  This exact file was built and checked by GitHub run of commit 3870cc8.
+  This exact file was built and checked by GitHub run of commit 58001f5.
   All 10 steps passed (TEST-REPORT.txt has the output):
-  - The logic, built for a PC against a pretend console: 334,973 checks
+  - The logic, built for a PC against a pretend console: 335,265 checks
     passed, with and without memory-error detection. It covers Aurora
     only, a game and back, sessions back to back, more than 200 sessions
     (the file wraps round), a missing drive, off.txt, two failed starts,
     each sensor failing or never answering, damaged and wrong-sized
-    files, failed writes, and 400 random power-ons with power cuts.
+    files, failed writes, network speed (first reading, one device
+    missing, counters that restart), and 400 random power-ons with
+    power cuts.
     On every run it checks: nothing before 30 seconds, no file changes
     size, and in a game no more than one write of 160 bytes a minute.
   - The real PowerPC code in the unicorn emulator with a pretend kernel:
-    9 of 9 scenarios passed (1,044 checks), including a temperature
+    9 of 9 scenarios passed (1,046 checks), including a temperature
     query that never returns and a 45-minute game. Any write outside the
     plugin's own memory, any other SMC command and any file outside its
     folder (bar Aurora's ticker) would have failed the run. The thread
     used 1,680 bytes of its 65,536-byte stack.
     The emulator's CPU is 32-bit, so the 64-bit register saves in the
     two entry stubs were swapped for 32-bit ones for that run only.
-  - The code: 5,201 instructions, integer only, none of the reserved
+  - The code: 5,444 instructions, integer only, none of the reserved
     atomic instructions (Xenon Forge "reservations" check passed).
   - The .xex: DLL flag, 4 KB pages, load address 0x98C40000, and exactly
     14 imports: the 10 from stage 1 plus HalSendSMCMessage,
@@ -173,6 +189,9 @@ WHAT WAS NOT TESTED
     size from the total, expecting 512 MB.
   - What the network call returns, and what it does on a console with no
     wireless adapter. The first call of each is guarded by sens.txt.
+  - Whether the network speed is right. It is only as good as the
+    driver's byte counters, which I have not seen on a console. A
+    download of known speed is the way to check it.
   - Asking for temperatures at the same moment as Aurora or DashLaunch.
     Both already do this themselves, so the kernel must cope with more
     than one caller, but I have not seen it.

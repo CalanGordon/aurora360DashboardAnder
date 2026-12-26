@@ -9,14 +9,14 @@ PASS  pack_xex
 PASS  check_xex
 PASS  emulation
 
-GitHub Actions run of commit 3870cc8, 2026-12-26.
+GitHub Actions run of commit 58001f5, 2026-12-27.
 NightsilkStats.xex: 45,056 bytes
-SHA-256 31718b8153d5a015631da1bcaf4c54ecc67bc7c84f578d60f1b16b0b818c9c50
+SHA-256 f4205c92ff5b4039a49b413c5cb36c2b544521425afe7df789ce191e23126528
 
 --- emulation
 image entry 0x98c41000, thread entry 0x98c42918
-PASS  first boot, Aurora only                 59 checks    0.0 s
-PASS  a game and back to Aurora              205 checks    0.1 s
+PASS  first boot, Aurora only                 60 checks    0.0 s
+PASS  a game and back to Aurora              206 checks    0.1 s
 PASS  games back to back                      48 checks    0.0 s
 PASS  missing drive, off.txt, boot guard     255 checks    0.1 s
 PASS  temperature query never answered        66 checks    0.0 s
@@ -31,7 +31,7 @@ emulation: 9 of 9 scenarios passed
 
 --- logic tests
 host tests: 502027 passed, 0 failed
-stage 2 host tests: 334973 passed, 0 failed
+stage 2 host tests: 335265 passed, 0 failed
 
 --- file check
 file size        45056 bytes
@@ -45,9 +45,9 @@ image base       0x98c40000
 note: the file has execution info header
 encryption 0, compression 1 (0 and 1 mean none and plain blocks)
 PE machine       0x01f2 (0x01f2 is big-endian PowerPC)
-section .text      0x98c41000  20804 bytes  identical
-section .xthunks   0x98c46144    208 bytes  rewritten by xex-link
-section .rodata    0x98c47000   1071 bytes  identical
+section .text      0x98c41000  21776 bytes  identical
+section .xthunks   0x98c46510    208 bytes  rewritten by xex-link
+section .rodata    0x98c47000   1130 bytes  identical
 section .xvars     0x98c48000      4 bytes  identical
 imports (14):
     xam.xex 0x01cf function
