@@ -1,0 +1,87 @@
+PASS  versions
+PASS  host_tests_sanitized
+PASS  host_tests_optimized
+PASS  compile_plugin
+PASS  link_plugin
+PASS  reservations
+PASS  check_code
+PASS  pack_xex
+PASS  check_xex
+PASS  emulation
+
+Run: https://github.com/CalanGordon/aurora360DashboardAnder/actions/runs/51957677561
+Commit: 1b2f920912316b8a42967f064fc023fac306a77b
+File: NightsilkStats.xex, 90,112 bytes
+SHA-256: 27f00e5b299f13a764cad247eead10033e1875fc88c27be9740b2e04fb59b249
+
+==== versions
+commit: 1b2f920912316b8a42967f064fc023fac306a77b
+xenon-forge: 336116a5e57e73e762e9fe2d09ef6b35055362e8
+Ubuntu clang version 18.1.3 (1ubuntu1)
+Ubuntu LLD 18.1.3 (compatible with GNU linkers)
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+unicorn 2.1.4 capstone 5.0.7
+load address: 0x8a5d0000
+stage: 1
+
+==== host_tests_sanitized
+host tests: 502027 passed, 0 failed
+stage 2 host tests: 335265 passed, 0 failed
+
+==== host_tests_optimized
+host tests: 502027 passed, 0 failed
+stage 2 host tests: 335265 passed, 0 failed
+
+==== reservations
+no unprotected reservations
+
+==== check_code
+1786 instructions read
+instruction kinds: add x25, addi x161, addic x1, addis x4, and. x1, andi. x3, b x27, bdnz x5, beq x22, bge x15, bgt x5, bl x48, blr x32, blt x39, bne x22, clrlwi x13, cmplw x33, cmplwi x51, cmpwi x6, cntlzw x1, lbz x12, lbzu x3, lbzx x4, ld x36, lhzu x1, li x126, lis x100, lwz x155, mflr x26, mr x49, mtctr x5, mtlr x26, mulhwu x60, mulli x57, mullw x10, nor x2, or x5, or. x1, ori x134, rlwimi x6, rlwimi. x1, rlwinm x11, rotlwi x3, slwi x6, srwi x61, stb x36, stbu x2, stbx x22, std x36, sth x15, sthu x1, stw x183, stwu x29, subf x41, subf. x1, subfe x1, subfic x1, xor x1, xori x1, xoris x2
+code check: passed
+
+==== check_xex
+file size        90112 bytes
+module flags     0x00000009 (TITLE, DLL)
+optional headers 0x3ff, 0x10100, 0x10201, 0x103ff, 0x40006
+image size       0x60000 (384 KB of the game's memory)
+image flags      0x00000000 (64 KB pages)
+load address     0x8a5d0000
+regions, media   0xffffffff, 0xffffffff (all ones: any region, any media)
+entry point      0x8a5e0000
+image base       0x8a5d0000
+note: the file has an execution info header
+title id         0x00000000
+encryption 0, compression 1 (0 and 1 mean none and plain blocks)
+PE machine       0x01f2 (0x01f2 is big-endian PowerPC)
+section .text      0x8a5e0000   7144 bytes  identical
+section .xthunks   0x8a5e1be8    144 bytes  rewritten by xex-link
+section .rodata    0x8a5f0000    227 bytes  identical
+section .xvars     0x8a600000      4 bytes  identical
+imports (10):
+    xboxkrnl.exe 0x000d function
+    xboxkrnl.exe 0x005a function
+    xboxkrnl.exe 0x0084 function
+    xboxkrnl.exe 0x00cf function
+    xboxkrnl.exe 0x00d2 function
+    xboxkrnl.exe 0x00db function
+    xboxkrnl.exe 0x00e7 function
+    xboxkrnl.exe 0x00f0 function
+    xboxkrnl.exe 0x00ff function
+    xboxkrnl.exe 0x01af variable
+xex check: passed
+
+==== emulation
+image entry 0x8a5e0000, thread entry 0x8a5e14d8
+PASS  first boot                       26 checks
+PASS  70 boots in a row                1750 checks
+PASS  missing hard drive               18 checks
+PASS  off.txt                          36 checks
+PASS  damaged files                    334 checks
+PASS  two failed starts                161 checks
+PASS  failed kernel calls              48 checks
+PASS  odd program names and clocks     85 checks
+PASS  module unload                    1 checks
+CPU: 32-bit PowerPC CPU; the 64-bit register saves in the two entry stubs were swapped for 32-bit ones for this run
+imports called: ExCreateThread, KeDelayExecutionThread, KeQuerySystemTime, NtClose, NtCreateFile, NtFlushBuffersFile, NtQueryFullAttributesFile, NtReadFile, NtWriteFile
+emulation: 9 of 9 scenarios passed

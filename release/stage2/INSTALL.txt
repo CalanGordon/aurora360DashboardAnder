@@ -5,7 +5,9 @@ Not Loaded", and there is no launch.ini on the hard drive, the flash or
 the memory unit. The steps below rely on DashLaunch reading launch.ini,
 so on this console nothing would load the plugin. PeerPressure's own
 notes say it does not support DashLaunch plugins. Do not follow these
-steps until the plan has been reworked.
+steps. The recorder has been rebuilt for PeerPressure: see
+release/sideload-stage1/INSTALL.txt . The rest of this file is kept only
+as a record of the DashLaunch form.
 
 
 NIGHTSILK STATS - STAGE 2 - INSTALL AND TEST

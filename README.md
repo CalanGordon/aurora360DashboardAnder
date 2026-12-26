@@ -1,27 +1,33 @@
 # Nightsilk Stats
 
-A small DashLaunch plugin for RGH/JTAG Xbox 360 consoles that records
-system stats while games run, for the Nightsilk Aurora scripts. Built with
+A small Xbox 360 module that records system stats while games run, for the
+Nightsilk Aurora scripts. It is a title DLL for the DLL sideloading of the
+[PeerPressure](https://github.com/grimdoomer/Xbox360PeerPressure) softmod,
+which loads it into one game when that game starts. Built with
 open-source tools only (clang, LLD and [Xenon Forge](https://github.com/landaire/xenon-forge));
 no Microsoft SDK.
 
-**Status: stage 2 of 3 built. Nothing here has run on a real console yet.**
+**Status: sideload stage 1 built. Nothing here has run on a real console yet.**
 
-**On hold (27 December 2026):** the target console turned out to run the
-PeerPressure softmod, which has no DashLaunch and does not load DashLaunch
-plugins. The plugin as built here has nothing to load it on that console.
+It began as a DashLaunch plugin (stages 1 and 2 below). On 27 December 2026
+the target console turned out to run PeerPressure, which has no DashLaunch
+and does not load its plugins, so it was rebuilt as a sideload DLL and
+started again from a load-only stage.
 
-| Stage | What it does | State |
-|---|---|---|
-| 1 | Loads, waits 30 seconds, writes one log line, exits | built and tested off-console; not yet run on a console |
-| 2 | Temperatures, memory, network and game every 5 seconds; `games.txt`, `now.txt` | built and tested off-console |
-| 3 | Aurora Lua scripts list past games from `games.txt` | not started |
+| Form | Stage | What it does | State |
+|---|---|---|---|
+| Sideload DLL | 1 | Loads with one game, waits 30 seconds, writes one log line, finishes | built and tested off-console; waiting for a console test |
+| Sideload DLL | 2 | Temperatures, memory, network and game every 5 seconds; `games.txt` | logic built and tested; not yet adapted to the sideload form |
+| Sideload DLL | 3 | Aurora Lua scripts list past games from `games.txt` | not started |
+| DashLaunch plugin | 1, 2 | The same, loaded by DashLaunch | built and tested off-console; never run; kept as a record |
 
 ## Safety rules the plugin keeps
 
 - Read-only toward the system: no hooks, no patches, no memory writes
   outside the plugin, no network server, no drawing.
-- `DllMain` only starts one system thread and always reports success.
+- `DllMain` only starts one thread and always reports success. It is a title
+  thread, which the console stops when the game ends, before it unloads the
+  module. A system thread would outlive the module.
 - The thread does nothing for 30 seconds.
 - Boot guard: `boot.txt` counts starts that did not reach two good minutes.
   After two in a row the plugin does nothing until `boot.txt` is deleted.
@@ -37,12 +43,13 @@ plugins. The plugin as built here has nothing to load it on that console.
 - `plugin/src/ns_core.c` - start-up, boot guard and log; plain C that also builds on a PC
 - `plugin/src/ns_stage2.c` - readings, sessions and the files; also plain C
 - `plugin/src/ns_x360.c` - `DllMain`, the thread and the kernel calls
-- `plugin/xex.toml` - load address and flags for `xex-link`
+- `plugin/xex.toml` - load address and flags for `xex-link` (a title DLL at 0x8A5D0000)
 - `tests/host/` - the logic against a pretend console
-- `tests/emu/run_emu.py` - the real PowerPC code in the unicorn emulator
+- `tests/emu/run_emu_stage1.py`, `tests/emu/run_emu.py` - the real PowerPC code of stage 1 and of stage 2 in the unicorn emulator
 - `tools/check_code.py`, `tools/check_xex.py` - checks on the finished code and file
-- `tools/ci.sh`, `.github/workflows/build.yml` - build and run everything
-- `release/stage1/`, `release/stage2/` - install steps and test reports
+- `tools/ci.sh`, `.github/workflows/build.yml` - build and run everything; `STAGE` in `ci.sh` picks which stage the `.xex` is
+- `release/sideload-stage1/` - install steps, the sideload settings file and the test report
+- `release/stage1/`, `release/stage2/` - the DashLaunch form's install steps and test reports
 
 ## Building and testing
 
@@ -60,6 +67,7 @@ compiled PowerPC code behaves the same with big-endian 32-bit pointers and
 writes no memory but its own; and that the `.xex` has the load address,
 flags and imports intended.
 
-They cannot show how a real console's loader, kernel and DashLaunch treat
-the file. The pretend kernel follows the Xenon Forge headers. Only a test
+They cannot show how a real console's loader and kernel and PeerPressure
+treat the file, or that the console stops the module's thread when the game
+ends. The pretend kernel follows the Xenon Forge headers. Only a test
 on a console can settle that, which is why each stage stops for one.

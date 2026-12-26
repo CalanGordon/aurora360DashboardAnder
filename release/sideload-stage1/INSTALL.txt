@@ -1,0 +1,181 @@
+NIGHTSILK STATS - SIDELOAD STAGE 1 - INSTALL AND TEST
+=====================================================
+
+This is the recorder rebuilt for your console as it really is: the
+PeerPressure softmod, with no DashLaunch. PeerPressure can load one extra
+file (a "DLL") into one game or app each time that game or app starts. It
+calls this "DLL sideloading". The recorder is now such a file.
+
+Stage 1 only proves that loading it is safe. Inside the app it loads,
+waits 30 seconds, writes one line to a log file, waits until two minutes
+have passed, and stops. It reads no sensors yet.
+
+THIS FILE HAS NOT RUN ON A REAL XBOX 360. See "What was tested" at the end.
+
+Files in this folder:
+  NightsilkStats.xex   90,112 bytes
+                       SHA-256 27f00e5b299f13a764cad247eead10033e1875fc88c27be9740b2e04fb59b249
+  57473336.ini         tells PeerPressure to load it into WeatherGuru 360
+
+
+WHY WEATHERGURU 360 FOR THE FIRST TEST
+  It is your own app, it is not a game you have saves in, and I could read
+  its title id (0x57473336) from the console. The recorder loads with
+  that one app and nothing else. Nothing loads when the console starts,
+  so this test cannot stop the console starting.
+
+  Do NOT point it at Aurora. Aurora is what your console starts into.
+
+
+WHAT CHANGES COMPARED WITH THE DASHLAUNCH PLAN
+  - It runs only while the app or game it is set up for is running. The
+    console unloads it when you leave.
+  - It does not run while Aurora is on screen.
+  - Its thread is a "title thread", not the "system thread" your brief
+    asked for. The console stops title threads when the game ends, before
+    it unloads the game's files. A system thread would keep running in a
+    file that had just been unloaded, which crashes the console.
+  - It uses about 450 KB of the game's memory (384 KB for the file, 64 KB
+    for its thread). The old form used system memory instead.
+
+
+INSTALL (you do this; I do not copy anything to the console)
+  With Aurora on screen, connect Cyberduck to the console and open
+    Hdd1 > PeerPressure > SideLoading
+  You will see AuroraFixer.xex and SideLoad.ini there. Leave both alone.
+
+  Copy these two files into that folder:
+    NightsilkStats.xex
+    57473336.ini
+
+  That is all. No restart is needed.
+
+
+TEST
+  1. Start WeatherGuru 360 from Aurora.
+     PeerPressure's notes say a notification appears on screen when the
+     DLL has loaded. Tell me whether you saw one and what it said.
+  2. Leave the app open for THREE MINUTES. Use it as normal.
+  3. Go back to Aurora.
+
+  Then, if all was normal, two more runs. These test the part stage 2
+  depends on most: the console stopping the recorder when you leave.
+  4. Start the app, leave after about ONE minute, go back to Aurora.
+     Check the console still behaves normally.
+  5. Start the app again and leave it open for three minutes.
+
+  Do steps 4 and 5 in that order. Two short runs in a row switch the
+  recorder off (see "The boot guard").
+
+
+CHECK IT WORKED
+  Tell me when you have done it and leave Aurora on screen: I can read the
+  result files myself. Or look in Cyberduck at Hdd1 > Nightsilk :
+
+    boot.txt   32 bytes. After step 3:
+                 NSBOOT1 fails=0 boots=000001
+               After step 4:  fails=1 boots=000002
+               After step 5:  fails=0 boots=000003
+
+    log.txt    4,096 bytes, 32 lines, mostly blank. One line per start:
+                 #000001 2026-12-27 09:15:42Z NS stage1 ok img=\Device\...
+               The time is UTC. "img=" is the console's name for the
+               program that was running, which should be WeatherGuru.
+
+  If there is no notification and no Nightsilk folder: PeerPressure did
+  not load the file. Nothing else was changed. Tell me and I will look at
+  why.
+
+  If there is a notification but no Nightsilk folder after three minutes:
+  it loaded but could not reach the hard drive from inside the app.
+  Tell me; that needs a change on my side.
+
+
+IF SOMETHING GOES WRONG
+  The app will not start, freezes or shows a black screen:
+    1. Hold the power button until the console switches off.
+    2. Switch on. The recorder is not loaded at start-up, so Aurora
+       should come up as usual.
+    3. In Cyberduck delete 57473336.ini from
+       Hdd1 > PeerPressure > SideLoading . Without it nothing loads the
+       recorder. Then tell me what you saw.
+
+  The console does not reach Aurora:
+    This should not be the recorder, because nothing loads it at
+    start-up. PeerPressure's notes describe a Safe Mode: hold the sync
+    button while switching on, and the console starts the normal Xbox
+    dashboard and ignores the softmod's settings. I have not seen this
+    done on your console.
+
+
+SWITCHING IT OFF WITHOUT REMOVING IT
+  Make an empty file called off.txt in Hdd1 > Nightsilk . From the next
+  start it does nothing. Delete off.txt to switch it back on.
+
+
+THE BOOT GUARD
+  Each start of the app is counted in boot.txt, and the count is cleared
+  once the app has been open for two minutes. After two starts in a row
+  that did not reach two minutes, the recorder does nothing at all until
+  boot.txt is deleted.
+
+  This is your rule from the brief, kept as written. On this console a
+  "start" is now a start of the game, not of the console. So leaving a
+  game twice in a row between 30 seconds and two minutes after starting
+  it switches the recorder off. That will happen in normal use. Before
+  stage 2 I would like your say on whether to keep it this strict.
+
+
+REMOVING IT
+  Delete from Hdd1 > PeerPressure > SideLoading :
+    57473336.ini
+    NightsilkStats.xex
+  Delete the folder Hdd1 > Nightsilk .
+  Nothing else on the console was touched.
+
+
+WHAT WAS TESTED (on GitHub's computers, commit 1b2f920; none on a console)
+  - The logic, against a pretend console: first start, many starts in a
+    row, missing hard drive, off.txt, damaged boot.txt and log.txt, two
+    failed starts, failed file writes, no clock, odd program names.
+    502,027 checks passed, also under a memory-error detector.
+  - The real PowerPC code from the .xex, run in the unicorn emulator
+    against a pretend kernel: the same situations, 9 of 9 passed. It made
+    one thread, as a title thread. It wrote no memory outside its own
+    data and stack, touched no file outside Hdd1:\Nightsilk\ , and
+    touched nothing for the first 30 seconds.
+  - Every instruction in the file (1,786): no floating point, no vector
+    code, no atomics, no system instructions, no use of the system's
+    registers.
+  - Xenon Forge's "reservations" check: passed.
+  - The finished .xex: a title DLL (flags TITLE and DLL), 64 KB pages,
+    load address 0x8A5D0000, usable in any region and from any media,
+    and exactly 10 imports from xboxkrnl.exe (9 functions, 1 variable).
+
+WHAT I COMPARED ON YOUR CONSOLE (read-only, nothing changed)
+  - AuroraFixer.xex, the sideload DLL PeerPressure itself put on your
+    hard drive: flags TITLE and DLL, 64 KB pages, address 0x88000000.
+    Ours has the same flags and page size and sits in the same range, at
+    a different address.
+  - WeatherGuru 360's default.xex: title id 0x57473336, loads at
+    0x82000000 and ends at 0x841B0000, far below ours. It is not
+    encrypted, like ours, and it runs on your console.
+  - Two differences from AuroraFixer.xex that I cannot rule out as
+    mattering: it is encrypted and ours is not, and ours carries a small
+    "execution info" header (title id 0) that it does not have.
+
+WHAT WAS NOT TESTED
+  - Whether PeerPressure loads this file at all. Its source code is not
+    published, and I found no sample DLL built with open tools.
+  - Whether the console really stops the recorder's thread when you
+    leave the app. That is how the console treats a game's own threads,
+    and it is why the thread is a title thread, but nobody has watched
+    this file do it. Steps 4 and 5 are the test.
+  - Whether a file inside an app can read and write Hdd1:\Nightsilk\ .
+  - The real kernel. The pretend one follows the Xenon Forge headers.
+  - The 64-bit register saves in the two entry stubs (Xenon Forge's own
+    code). The emulator could not run a 64-bit CPU in 32-bit mode, so
+    for the emulated run only they were swapped for 32-bit saves.
+  - A game that uses nearly all of its memory. 450 KB less could matter
+    to one. I can make the file smaller if this shows up.
+  - Any real game. This test is one app.
