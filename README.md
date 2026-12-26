@@ -7,7 +7,7 @@ which loads it into one game when that game starts. Built with
 open-source tools only (clang, LLD and [Xenon Forge](https://github.com/landaire/xenon-forge));
 no Microsoft SDK.
 
-**Status: sideload stage 1 ran on the console on 27 December 2026 and did its job. Stage 2 has not run on a console.**
+**Status: sideload stage 1 ran on the console on 27 December 2026 and did its job, including being left while its thread was alive. Sideload stage 2 is built and tested on GitHub and is waiting for its first console test (`release/sideload-stage2/`).**
 
 It began as a DashLaunch plugin (stages 1 and 2 below). On 27 December 2026
 the target console turned out to run PeerPressure, which has no DashLaunch
@@ -16,8 +16,8 @@ started again from a load-only stage.
 
 | Form | Stage | What it does | State |
 |---|---|---|---|
-| Sideload DLL | 1 | Loads with one game, waits 30 seconds, writes one log line, finishes | ran on the console: loaded, wrote its log line, cleared its count at two minutes, unloaded with the app. Leaving the app while its thread is still running is not yet tested |
-| Sideload DLL | 2 | Temperatures, memory, network and game every 5 seconds; `games.txt` | logic built and tested; not yet adapted to the sideload form |
+| Sideload DLL | 1 | Loads with one game, waits 30 seconds, writes one log line, finishes | ran on the console three times: loaded, wrote its log line, cleared its count at two minutes, unloaded with the app, also when left after one minute with its thread still alive |
+| Sideload DLL | 2 | Reads the sensors every 5 seconds; one write a minute: the game's line in `games.txt`, or `now.txt` every tenth minute. Does not touch Aurora's ticker file | built, all checks pass on GitHub; not yet run on a console |
 | Sideload DLL | 3 | Aurora Lua scripts list past games from `games.txt` | not started |
 | DashLaunch plugin | 1, 2 | The same, loaded by DashLaunch | built and tested off-console; never run; kept as a record |
 

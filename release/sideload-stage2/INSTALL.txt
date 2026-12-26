@@ -1,0 +1,174 @@
+NIGHTSILK STATS - SIDELOAD STAGE 2 - INSTALL AND TEST
+=====================================================
+
+Stage 1 is done: on 27 December 2026 it loaded into WeatherGuru 360
+three times, wrote its log line each time, cleared its count at two
+minutes, and the console was fine when the app was left while the
+recorder's thread was still alive (boot.txt ended at fails=0
+boots=000003, as expected).
+
+This is stage 2: the same recorder, now reading the sensors and keeping
+the files. It still loads into WeatherGuru 360 only.
+
+NOTHING IN THIS BUILD HAS RUN ON A REAL CONSOLE YET. The four sensor
+calls in particular are new to your console. Read "THE FIRST RUN" below
+before you start.
+
+
+FILES IN THIS FOLDER
+  NightsilkStats.xex   the recorder, stage 2
+                       102,400 bytes
+                       SHA-256 f66eb0d99387272f76c09a3c0ab38d36ff192c5548b207941506af2c27c93068
+  57473336.ini         unchanged; the one on your console is this file
+  TEST-REPORT.txt      what was tested before handing over
+
+
+WHAT IT DOES, BY TIME SINCE THE APP WAS STARTED
+  0:00   loaded with the app. Does nothing.
+  0:30   start-up: checks off.txt and the boot guard, writes boot.txt
+         and one line of log.txt (as stage 1 did).
+         The first time only: tries each of the four sensors once,
+         marking sens.txt before each, and makes a blank games.txt.
+  0:35   from here, a reading every 5 seconds: temperatures, memory,
+         network counters. Readings touch no file.
+  2:00   boot.txt: this start was good.
+  3:00   the app's line in games.txt, then again at 5:00, 6:00, 7:00 ...
+  4:00   now.txt, then again at 14:00, 24:00 ... (in place of that
+         minute's games.txt line)
+
+  So after the start-up at 0:30 there is one write a minute at most.
+
+FILES IT KEEPS IN Hdd1:\Nightsilk\ (none of them ever grows)
+  boot.txt     32 bytes   the boot guard's count
+  log.txt   4,096 bytes   one line per start, last 32
+  sens.txt     32 bytes   which sensors work on this console
+  games.txt 32,000 bytes  one 160-byte line per session, last 200
+  now.txt     720 bytes   one reading in full, with the raw numbers
+
+
+WHERE THIS DIFFERS FROM YOUR BRIEF, AND WHY
+  These follow from the recorder living inside one game instead of in
+  the system. Say if you want any of them done differently.
+
+  1. It does not update Aurora's nightsilk.xml ticker file. The recorder
+     never runs while Aurora is on screen, so it cannot. Stage 3's
+     scripts will have to build what Aurora shows from games.txt and
+     now.txt.
+  2. "One small write a minute during games": kept from 2:00 on. The
+     start-up at 0:30 is two small writes close together (boot.txt and
+     the log line), as in stage 1. The very first run also writes
+     sens.txt five times (32 bytes each) and a blank games.txt (32,000
+     bytes, once ever).
+  3. now.txt is 720 bytes, bigger than the 160-byte line. It is written
+     at 4:00 and then every ten minutes.
+  4. A run shorter than three minutes gets no line in games.txt.
+  5. Nothing tells the recorder that a game is closing, so nothing is
+     written then. A line shows the game as it was at its last minute
+     mark: the length and totals can be up to two minutes short.
+  6. now.txt is not "now" when you read it in Aurora: it is the last
+     reading written during the last game.
+  The boot guard is unchanged, as you asked: two starts in a row that do
+  not reach two minutes switch the recorder off until boot.txt is
+  deleted.
+
+
+INSTALL
+  1. Copy NightsilkStats.xex from this folder to
+         Hdd1 > PeerPressure > SideLoading
+     replacing the one there. Leave 57473336.ini as it is.
+  That is the only file to copy. I do not copy anything to the console.
+
+
+THE FIRST RUN: THE SENSOR CHECK
+  The first time, at 0:30, the recorder calls each sensor once:
+    1 temperatures (the one SMC query, command 0x07)
+    2 memory
+    3 wired network counters
+    4 wireless network counters
+  Before each call it writes that sensor's number into sens.txt and
+  takes it out again when the call comes back.
+
+  If the console freezes or the app dies about 30 seconds after
+  starting, on the first run:
+    - Turn the console off and on. It starts normally: the recorder
+      loads only with WeatherGuru 360, never at power-on.
+    - Start WeatherGuru 360 again. The recorder finds the number left
+      in sens.txt, switches that one sensor off for good, and carries
+      on with the others.
+    - If it happens twice in a row the boot guard switches the whole
+      recorder off, and the app runs as if it were not there.
+  Tell me if any of this happens; sens.txt will say which sensor it was.
+
+
+TEST
+  1. Start WeatherGuru 360 from Aurora.
+  2. Keep it open for at least FIVE minutes. Use it as you like.
+  3. Go back to Aurora and tell me. I will read the files myself
+     (read-only, as before).
+  A longer run is welcome but not needed: 15 minutes would also show
+  now.txt being rewritten at 14:00.
+
+WHAT I WILL LOOK FOR
+  log.txt    a new line: "#000004 ... NS stage2 ok off=0 img=..."
+             off=0 means no sensor was switched off.
+  sens.txt   "NSSENS1 try=0 off=0 ok=F"
+  boot.txt   "NSBOOT1 fails=0 boots=000004"
+  games.txt  32,000 bytes, one line, starting
+             "G1|000001|57473336|<date and time>|000300|R|"
+             then the temperatures, memory and network totals. 000300 is
+             the length in seconds at the last whole minute before you
+             left (here, five minutes).
+  now.txt    nine lines. The temperature and memory lines are the ones
+             I most need to see: they carry the raw numbers, so I can
+             check that I am reading them the right way round. I expect
+             to adjust how they are shown once I have seen real ones.
+  The app's own log: frame rate and free memory compared with the runs
+  without the sensors.
+
+
+TO SWITCH IT OFF OR REMOVE IT
+  Off, keeping everything: put an empty file called off.txt in
+      Hdd1 > Nightsilk
+  Stop it loading: delete 57473336.ini from
+      Hdd1 > PeerPressure > SideLoading
+  Remove it: delete NightsilkStats.xex from that folder too, and the
+      Hdd1 > Nightsilk folder if you do not want the records.
+  Back to stage 1: copy release/sideload-stage1b/NightsilkStats.xex
+      over it.
+  None of this touches PeerPressure or Aurora.
+
+
+WHAT WAS TESTED (all on GitHub, not on a console; see TEST-REPORT.txt)
+  - The logic, compiled for a PC against a pretend console: 952,500
+    checks passed, none failed, with and without the memory-error
+    checker. This covers the timing above, the file contents byte for
+    byte, 450 sessions through the 200-line file, each sensor failing or
+    never answering, damaged and unwritable files, the boot guard, and
+    1,500 random runs checked against the rules (nothing before 30
+    seconds, one write a minute, fixed sizes, no file outside its
+    folder).
+  - The real PowerPC code in an emulator with pretend console functions:
+    9 of 9 scenarios passed (1,065 checks), including a 45-minute game
+    checked write by write. Deepest stack use 1,648 bytes of 65,536.
+  - The code: 4,367 instructions, none of the kinds the console's loader
+    rejects; the reservations check found nothing unprotected.
+  - The finished file: title DLL (flags 0x9), load address 0x8A5D0000,
+    384 KB, same header layout as the stage 1 file that loaded on your
+    console, 14 imports and no others: the 10 of stage 1 plus
+    HalSendSMCMessage, MmQueryStatistics, NicGetStats and
+    XamGetCurrentTitleId.
+
+WHAT WAS NOT TESTED
+  - This file on a console. Stage 1's file loaded; this one is built
+    the same way but is not the same file.
+  - The four sensor calls on real hardware, from inside a game. The
+    emulator only shows that the code calls them with the arguments the
+    Xenon Forge headers give. What the console answers, and whether any
+    of them misbehaves, is what the first run finds out.
+  - How the readings should be read: which temperature is which, and
+    whether memory is counted in 4 KB or 64 KB pages. The code takes
+    whichever page size gives a sensible total; now.txt keeps the raw
+    numbers so this can be checked.
+  - Any effect on a game's frame rate or memory. The recorder takes
+    384 KB plus a 64 KB stack from the game and wakes every 5 seconds.
+  - Any game other than WeatherGuru 360.
