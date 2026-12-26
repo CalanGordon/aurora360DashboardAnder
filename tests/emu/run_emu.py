@@ -937,8 +937,10 @@ def scenario_first_run(elf, r):
     # A second run tries no sensor again, makes no file and takes the next line.
     r.check(boot(elf, con, r, power_cut_ms=200000, what="second run") == "cut", "second run: did not run")
     r.check(con.get(BOOT) == boot_line(0, 2), "second run: boot.txt is %r" % con.get(BOOT))
-    r.check(not [e for e in con.journal if e[1].lower() == SENS.lower() or e[0] in ("create", "truncate")],
-            "second run: wrote sens.txt or made a file again")
+    # boot.txt is written whole at each start, as in stage 1; nothing else is made or emptied.
+    r.check(not [e for e in con.journal if e[1].lower() == SENS.lower() or
+                 (e[0] in ("create", "truncate") and e[1].lower() != BOOT.lower())],
+            "second run: wrote sens.txt or made a file again: %r" % con.journal[:8])
     r.check((con.get(LOG) or b"")[256:384] == log_line(2, con.unix_at_load + 30, HALO), "second run: log line")
     r.check(con.get(GAMES) == with_lines(blank_games(), {1: line1, 2: expect_line(con, 2, HALO_TITLE, HALO, 30)}),
             "second run: line 2 is %r" % games_line(con, 2))
