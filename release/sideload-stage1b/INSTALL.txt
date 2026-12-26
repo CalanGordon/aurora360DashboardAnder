@@ -12,8 +12,10 @@ WHAT IS DIFFERENT IN THIS BUILD
   title id 0. PeerPressure's own sideload file on your console
   (AuroraFixer.xex) has no such header, and PeerPressure's list of the
   checks it removes does not mention one on that header. This build has
-  the header taken out. The code inside is byte for byte the same as the
-  first build; 281 bytes of the file's headers differ.
+  the header taken out. Taking it out changes the headers' checksum, so
+  that was worked out again, and the file's signature, which no longer
+  fitted, is now zeros. The code inside is byte for byte the same as
+  the first build; 281 bytes of the file's headers differ.
 
   This is my best guess at why it did not load, not a known cause. If
   this build does not load either, the next things to try are listed at
