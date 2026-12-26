@@ -26,11 +26,22 @@ BEFORE YOU CHANGE ANYTHING
        - on your PC
      Do NOT leave a file called launch.ini in the top folder of the USB
      stick unless you mean to: DashLaunch would use that one instead.
-  3. Open launch.ini and look for this line under [Settings]:
+  3. Open launch.ini and look for these two lines under [Settings]:
        fatalfreeze = false
-     With false, a fatal error restarts or powers off the console rather
-     than leaving it frozen. If yours says true, consider changing it
-     for this test. (Source: the comments in launch.ini itself.)
+       fatalreboot = false
+     With both false, a fatal error switches the console OFF. That is
+     what you want for this test: a frozen console tells you nothing,
+     and one that restarts by itself could loop while the stick is in.
+     Both are false by default. If yours differ, consider setting them
+     to false for this test and putting them back afterwards.
+     (Source: the comments in launch.ini itself. The ConsoleMods wiki
+     also recommends leaving fatalreboot off.)
+  4. Optional, and only useful if something goes wrong: under [Paths]
+       Dumpfile = Usb:\crashlog.txt
+     makes DashLaunch write the details of a crash it catches to the
+     stick, which I could then read. It does nothing if exchandler is
+     false, and the stick must be in at power-on. (Source: the comments
+     in launch.ini. I have not seen what such a file looks like.)
 
 
 INSTALL
@@ -39,6 +50,12 @@ INSTALL
      If plugin1 is in use and plugin2 is empty:
        plugin2 = Usb:\NightsilkStats.xex
      Change nothing else. Leave your other plugins as they are.
+
+     The same thing from the console, without a PC: start DashLaunch,
+     go to the Plugins page (LB/RB change page), set the empty slot to
+     the file on the stick, then go to "Save \ Load launch.ini",
+     highlight HDD and press X. Without that save the change is lost.
+     (Source: ConsoleMods wiki, DashLaunch 3.21.)
   3. Put the stick in the console and switch the console fully off and
      on again (not just a restart of Aurora).
   4. Let Aurora sit for three minutes. Do not start a game yet.
@@ -85,11 +102,17 @@ IF SOMETHING GOES WRONG
     on the stick. DashLaunch should then use that file.
     (Same source and same caveat as the search order above.)
 
-  I could NOT find a documented "start without plugins" button or
-  setting in DashLaunch. Forum posts mention pressing eject after power,
-  but they disagree with each other and I could not confirm it, so do
-  not rely on it. The wiki page that might settle it sits behind a
-  security check I could not pass.
+  STARTING WITHOUT PLUGINS: there is no documented way.
+    I read the ConsoleMods wiki page for DashLaunch 3.21 (the Internet
+    Archive's copy; the page was last edited on 27 September 2026) and
+    the comments in launch.ini. Neither describes a button, a key held
+    at power-on or a setting that skips plugins. The only documented
+    way to stop a plugin is to clear its line (Y on the Plugins page of
+    DashLaunch, then save), and that needs a console that starts.
+    Forum posts mention pressing eject after power, but they disagree
+    with each other and I could not confirm it, so do not rely on it.
+    That is why this stage loads from a USB stick: pulling the stick
+    out is the "start without this plugin" switch.
 
 
 SWITCHING IT OFF WITHOUT REMOVING IT
@@ -109,6 +132,8 @@ THE BOOT GUARD
 
 REMOVING IT
   1. Delete the plugin2 line from launch.ini (or restore your backup).
+     From the console: DashLaunch, Plugins page, press Y on the line,
+     then "Save \ Load launch.ini", highlight HDD, press X.
   2. Delete NightsilkStats.xex from the stick.
   3. Delete the folder Hdd1:\Nightsilk\ .
 
