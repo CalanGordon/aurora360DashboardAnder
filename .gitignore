@@ -1,0 +1,16 @@
+# Never publish these
+gitkey.rtf
+*.rtf
+*.zip
+.DS_Store
+.claude/
+
+# Local build output and downloaded tools
+/out/
+/build/
+/tools/dl/
+/tools/llvm/
+/tools/rust/
+/tools/venv/
+/tools/xenon-forge/
+__pycache__/

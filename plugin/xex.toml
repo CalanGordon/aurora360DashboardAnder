@@ -1,0 +1,9 @@
+# xex-link manifest of NightsilkStats.xex, a DashLaunch plugin.
+#
+# A DLL in the system modules' range (0x90000000-0x9FFFFFFF, 4 KB pages).
+# The address must differ from every other plugin and system module.
+# ToyPortal360 uses 0x9B000000 and Xenon Forge's examples 0x91D00000 and
+# 0x91E00000, so this one is well away from all three.
+load_address = 0x98c40000
+module_flags = ["DLL"]
+version = "0.1.0.0"

@@ -1,0 +1,105 @@
+name: Build and test
+
+# Builds NightsilkStats.xex with open-source tools only and runs every
+# check: the logic tests, the real PowerPC code in an emulator, and the
+# checks on the finished file. The results, logs and the .xex are then
+# published to the ci-results branch of this repository.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # only for the last step, which pushes the ci-results branch
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # Xenon Forge (headers, import stubs, xex-link, xbox360-asm-rewrite).
+  FORGE_COMMIT: 336116a5e57e73e762e9fe2d09ef6b35055362e8
+  # The Rust release Xenon Forge pins; used only to build its two tools.
+  RUST_VERSION: "1.100.0"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install compilers and the emulator
+        run: |
+          mkdir -p "$RUNNER_TEMP/results/logs"
+          exec > >(tee "$RUNNER_TEMP/results/logs/setup-1-install.log") 2>&1
+          sudo apt-get update -q
+          sudo apt-get install -y -q clang-18 lld-18 llvm-18 gcc python3-venv
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet unicorn==2.1.4 capstone==5.0.9
+          "$RUNNER_TEMP/venv/bin/pip" list
+
+      - name: Fetch Xenon Forge at the pinned commit
+        run: |
+          exec > >(tee "$RUNNER_TEMP/results/logs/setup-2-xenon-forge.log") 2>&1
+          git init -q "$RUNNER_TEMP/xenon-forge"
+          cd "$RUNNER_TEMP/xenon-forge"
+          git remote add origin https://github.com/landaire/xenon-forge.git
+          git fetch -q --depth 1 origin "$FORGE_COMMIT"
+          git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$FORGE_COMMIT"
+          git log -1 --format='%H %cd %s'
+
+      - name: Cache the built Xenon Forge tools
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/forge-tools
+          key: forge-tools-${{ env.FORGE_COMMIT }}-rust-${{ env.RUST_VERSION }}
+
+      - name: Build xex-link and xbox360-asm-rewrite
+        run: |
+          exec > >(tee "$RUNNER_TEMP/results/logs/setup-3-forge-tools.log") 2>&1
+          tools=$RUNNER_TEMP/forge-tools
+          if [ -x "$tools/xex-link" ] && [ -x "$tools/xbox360-asm-rewrite" ]; then
+            echo "using the cached tools"
+          else
+            rustup toolchain install "$RUST_VERSION" --profile minimal --no-self-update
+            cd "$RUNNER_TEMP/xenon-forge"
+            cargo "+$RUST_VERSION" build --release --locked -p xex-link -p xbox360-asm-rewrite
+            mkdir -p "$tools"
+            cp target/release/xex-link target/release/xbox360-asm-rewrite "$tools/"
+          fi
+          "$tools/xex-link" --help | head -5
+
+      - name: Build the plugin and run every check
+        run: |
+          XEX_LINK=$RUNNER_TEMP/forge-tools/xex-link \
+          ASM_REWRITE=$RUNNER_TEMP/forge-tools/xbox360-asm-rewrite \
+          PYTHON=$RUNNER_TEMP/venv/bin/python \
+          tools/ci.sh "$RUNNER_TEMP/xenon-forge" "$RUNNER_TEMP/results"
+
+      - name: Publish the results to the ci-results branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/results"
+          cd "$RUNNER_TEMP/results"
+          {
+            echo "commit: $GITHUB_SHA"
+            echo "status before publishing: $JOB_STATUS"
+            echo "run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            echo "finished: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+          } > RUN.txt
+          git init -q -b ci-results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Results of $GITHUB_SHA"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-results
