@@ -10,7 +10,8 @@ module's entry point (which calls DllMain) and, if DllMain asked for a
 thread, calls that thread's start routine, as the kernel would.
 
 The pretend console has a hard drive, a clock, sensors that follow a known
-formula and a schedule of which program is on screen when. The contents
+formula and the one program the recorder was loaded into; that program
+closing is the thread stopping where it is. The contents
 the files should end up with are worked out here in Python, separately
 from the plugin's C, and compared byte for byte.
 
@@ -52,7 +53,6 @@ OFF = FOLDER + "\\off.txt"
 SENS = FOLDER + "\\sens.txt"
 GAMES = FOLDER + "\\games.txt"
 NOW = FOLDER + "\\now.txt"
-TICKER_TAIL = "\\Plugins\\WebRoot\\nightsilk.xml"
 FIXED_SIZES = {BOOT.lower(): 32, LOG.lower(): 4096, SENS.lower(): 32, GAMES.lower(): 32000, NOW.lower(): 720}
 
 STATUS_SUCCESS = 0
@@ -97,7 +97,6 @@ EXPECTED_FUNCTIONS = {
 EXPECTED_VARIABLES = {(0, 0x1AF): "ExLoadedImageName"}
 
 AURORA = "\\Device\\Harddisk0\\Partition1\\Aurora\\Aurora.xex"
-AURORA_TICKER = "\\Device\\Harddisk0\\Partition1\\Aurora" + TICKER_TAIL
 AURORA_TITLE = 0xFFFF0055
 HALO = "\\Device\\Harddisk0\\Partition1\\Games\\Halo 3\\default.xex"
 HALO_TITLE = 0x4D5307E6
@@ -177,8 +176,9 @@ class Console:
         self.files = {}   # lower-case path -> bytearray
         self.dirs = set()
         self.unix_at_load = 1798318981  # 2026-12-26 21:03:01 UTC
-        # (from ms, title id, kernel's name of the program, is it a game)
-        self.programs = [(0, AURORA_TITLE, AURORA, False)]
+        # (from ms, title id, kernel's name of the program, is it a game): the one program
+        # the recorder was loaded into. A run of the thread is a run of that program.
+        self.programs = [(0, HALO_TITLE, HALO, True)]
         self.fail_writes = set()        # lower-case paths whose writes fail
         self.fail_thread = False
         self.smc_hang = False           # the temperature query never comes back
@@ -226,17 +226,9 @@ class Console:
         image = image[:256]
         return image + b"\xEE" * (256 - len(image))
 
-    def ticker_path(self):
-        """The one path outside its own folder the plugin may name: Aurora's ticker file."""
-        image = self.image_bytes().split(b"\0")[0][:255].decode("latin-1")
-        cut = image.rfind("\\")
-        if not image.startswith("\\") or cut < 1:
-            return None
-        return (image[:cut] + TICKER_TAIL).lower()
-
     def _allowed(self, path):
         lower = path.lower()
-        return lower == FOLDER.lower() or lower.startswith(FOLDER.lower() + "\\") or lower == self.ticker_path()
+        return lower == FOLDER.lower() or lower.startswith(FOLDER.lower() + "\\")
 
     def _path(self, emu, attributes):
         root, name, _flags = struct.unpack(">III", emu.read(attributes, 12))
@@ -245,7 +237,7 @@ class Console:
             self.problems.append("a file was opened relative to a handle")
         path = emu.read(buffer, length).decode("latin-1")
         if not self._allowed(path):
-            self.problems.append("named a path that is neither in its folder nor Aurora's ticker file: " + path)
+            self.problems.append("named a path outside its own folder: " + path)
         return path
 
     def _inside(self, path):
@@ -728,6 +720,12 @@ class Results:
             self.failures.append(what)
 
 
+def minute_is_now(ms):
+    """Is the write at this whole minute now.txt's turn (4:00, 14:00, 24:00 ...)?"""
+    slot = (ms - 120000) // 60000
+    return slot >= 2 and (slot - 2) % 10 == 0
+
+
 def check_rules(console, results, what):
     """The rules that hold after any run at all."""
     results.check(not console.problems, "%s: %s" % (what, "; ".join(console.problems[:6])))
@@ -736,16 +734,24 @@ def check_rules(console, results, what):
         if path in console.files:
             results.check(len(console.files[path]) == size,
                           "%s: %s is %d bytes, not %d" % (what, path, len(console.files[path]), size))
-    # While a game is on screen: small writes in place, a minute apart (start-up at 30 s aside).
-    last = None
-    for kind, path, _offset, length, when in console.journal:
-        if when == 30000 or not console.program(when)[3]:
+    # After the start-up writes at 30 s: nothing until 2:00, then one write at each whole minute.
+    # boot.txt at 2:00, now.txt on its minutes, otherwise one 160-byte line of games.txt in place.
+    write_times = []
+    for kind, path, offset, length, when in console.journal:
+        if when == 30000:
             continue
-        results.check(kind == "write" and length <= 160 and path.lower() in (GAMES.lower(), BOOT.lower()),
-                      "%s: in a game at %d ms: %s of %d bytes to %s" % (what, when, kind, length, path))
-        results.check(last is None or when - last >= 60000,
-                      "%s: writes in a game at %r and %d ms" % (what, last, when))
-        last = when
+        lower = path.lower()
+        ok = when >= 120000 and (when - 120000) % 60000 == 0
+        if ok and when == 120000:
+            ok = (kind, lower, offset, length) == ("write", BOOT.lower(), 0, 32)
+        elif ok and minute_is_now(when):
+            ok = lower == NOW.lower() and (kind in ("create", "truncate") or (kind, offset, length) == ("write", 0, 720))
+        elif ok:
+            ok = kind == "write" and lower == GAMES.lower() and length == 160 and offset % 160 == 0
+        results.check(ok, "%s: at %d ms: %s of %d bytes at %d to %s" % (what, when, kind, length, offset, path))
+        if kind == "write":
+            write_times.append(when)
+    results.check(len(write_times) == len(set(write_times)), "%s: more than one write in the same minute" % what)
 
 
 def boot(elf, console, results, power_cut_ms=None, what="boot"):
@@ -807,24 +813,24 @@ def blank_games():
     return (b" " * 158 + b"\r\n") * 200
 
 
-def ticks_between(first, end):
-    """How many readings (one every 5 s) fall in [first, end)."""
-    return 0 if end <= first else (end - first + 4999) // 5000
+def ticks_at(ms):
+    """How many readings (one every 5 s from 35 s) there have been by a write at `ms`."""
+    return (ms - 30000) // 5000
 
 
-def expect_line(console, number, title, image, first_ms, ticks, state, working=15, clock=True):
-    """The games.txt line of a session whose first reading was at first_ms and has had `ticks` readings."""
+def expect_line(console, number, title, image, ticks, working=15, clock=True):
+    """The games.txt line of a program after `ticks` readings, the first at 35 s."""
     sums, peaks = [0] * 4, [0] * 4
     mem_peak = mem_total = 0
     for k in range(ticks):
-        smc, pages, _net = sensors(first_ms + k * 5000)
+        smc, pages, _net = sensors(35000 + k * 5000)
         for i in range(4):
             degrees = smc[2 + 2 * i] + (1 if smc[1 + 2 * i] >= 128 else 0)
             sums[i] += degrees
             peaks[i] = max(peaks[i], degrees)
         mem_peak = max(mem_peak, (pages[0] - min(pages[1], pages[0])) >> 8)
         mem_total = pages[0] >> 8
-    first, last = sensors(first_ms)[2], sensors(first_ms + (ticks - 1) * 5000)[2]
+    first, last = sensors(35000)[2], sensors(35000 + (ticks - 1) * 5000)[2]
     received = sent = 0
     for device in range(2):
         if working & (4 << device):
@@ -837,9 +843,10 @@ def expect_line(console, number, title, image, first_ms, ticks, state, working=1
     name = image[8:] if image.startswith("\\Device\\") else image
     name = "".join(c if " " <= c <= "~" and c != "|" else "?" for c in name[-48:])
     temps = "|".join("%03d %03d" % ((sums[i] + ticks // 2) // ticks, peaks[i]) for i in range(4))
-    text = "G1|%06d|%08X|%s|%06d|%s|%s|%04d %04d|%09d|%09d|%s" % (
-        number, title, stamp(console.unix_at_load + first_ms // 1000) if clock else "0000-00-00 00:00:00",
-        ticks * 5, state, temps, mem_peak, mem_total, received, sent, name)
+    # The date is when the program was loaded; the length runs from there to this write.
+    text = "G1|%06d|%08X|%s|%06d|R|%s|%04d %04d|%09d|%09d|%s" % (
+        number, title, stamp(console.unix_at_load) if clock else "0000-00-00 00:00:00",
+        30 + ticks * 5, temps, mem_peak, mem_total, received, sent, name)
     return (text.ljust(158) + "\r\n").encode("latin-1")
 
 
@@ -864,30 +871,38 @@ def now_lines(console):
     return [data[i:i + 80].decode("latin-1").rstrip() for i in range(0, len(data), 80)]
 
 
-def ticker_tail(data):
-    return data[:-2].rstrip(b" ")[-37:]
+def with_lines(base, lines):
+    """games.txt `base` with the given {slot: line} put in."""
+    data = bytearray(base)
+    for slot, line in lines.items():
+        data[slot * 160:(slot + 1) * 160] = line
+    return bytes(data)
 
 
 # ---- scenarios ---------------------------------------------------------------------
 
-def scenario_first_boot(elf, r):
+def scenario_first_run(elf, r):
     con = Console()
-    r.check(boot(elf, con, r, power_cut_ms=600000) == "cut", "first boot: did not run until the power cut")
-    r.check(con.get(BOOT) == boot_line(0, 1), "first boot: boot.txt is %r" % con.get(BOOT))
-    r.check(con.get(SENS) == sens_line(0, 0, 15), "first boot: sens.txt is %r" % con.get(SENS))
+    r.check(boot(elf, con, r, power_cut_ms=600000) == "cut", "first run: did not run until the game closed")
+    r.check(con.get(BOOT) == boot_line(0, 1), "first run: boot.txt is %r" % con.get(BOOT))
+    r.check(con.get(SENS) == sens_line(0, 0, 15), "first run: sens.txt is %r" % con.get(SENS))
     want = bytearray(blank_log())
-    want[128:256] = log_line(1, con.unix_at_load + 30, AURORA)
-    r.check(con.get(LOG) == bytes(want), "first boot: log.txt is not one line in slot 1: %r" % (con.get(LOG) or b"")[128:256])
-    r.check(con.get(GAMES) == blank_games(), "first boot: games.txt is not 200 blank lines")
+    want[128:256] = log_line(1, con.unix_at_load + 30, HALO)
+    r.check(con.get(LOG) == bytes(want), "first run: log.txt is not one line in slot 1: %r" % (con.get(LOG) or b"")[128:256])
+    # The line was last written at 9:00, after the 102 readings from 0:35 to 9:00.
+    line1 = expect_line(con, 1, HALO_TITLE, HALO, 102)
+    r.check(line1.startswith(b"G1|000001|4D5307E6|2026-12-26 21:03:01|000540|R|"), "the test's own line is wrong: %r" % line1)
+    r.check(con.get(GAMES) == with_lines(blank_games(), {1: line1}),
+            "first run: games.txt is not one line in slot 1: %r" % games_line(con, 1))
     r.check(sorted(con.files) == sorted(p.lower() for p in (BOOT, SENS, LOG, GAMES, NOW)),
-            "first boot: files are %r" % sorted(con.files))
+            "first run: files are %r" % sorted(con.files))
 
-    # now.txt was last written at 585 s, the last reading that is a multiple of 15 s.
-    smc, pages, net = sensors(585000)
+    # now.txt was written once, at 4:00.
+    smc, pages, net = sensors(240000)
     want_now = [
-        "NSNOW1 #000001 %sZ up=585 s" % stamp(con.unix_at_load + 585),
-        "title=FFFF0055 home=1 aurora=1 ticker=0",
-        "img=" + AURORA,
+        "NSNOW1 #000001 %sZ run=240 s" % stamp(con.unix_at_load + 240),
+        "title=4D5307E6 record=1 session=000001",
+        "img=" + HALO,
         "temp cpu=%03d.%d gpu=%03d.%d ram=%03d.%d case=%03d.%d fan=%03d" % (
             smc[2], smc[1] * 10 // 256, smc[4], smc[3] * 10 // 256, smc[6], smc[5] * 10 // 256,
             smc[8], smc[7] * 10 // 256, smc[9]),
@@ -895,13 +910,13 @@ def scenario_first_boot(elf, r):
         "mem used=%04d total=0512 MB pages=%08X,%08X,%08X" % ((pages[0] - pages[1]) >> 8, pages[0], pages[1], pages[2]),
         "net wired rx=%09d tx=%09d kB wifi rx=%09d tx=%09d kB" % (
             net[0][0] >> 10, net[0][1] >> 10, net[1][0] >> 10, net[1][1] >> 10),
-        "sensors off=0 games=1 next=000001",
-        speed_line(585000),
+        "sensors off=0 games=1 next=000002",
+        speed_line(240000),
     ]
     got_now = now_lines(con)
     for index, line in enumerate(want_now):
         r.check(index < len(got_now) and got_now[index] == line,
-                "first boot: now.txt line %d is %r, expected %r" % (index, got_now[index:index + 1], line))
+                "first run: now.txt line %d is %r, expected %r" % (index, got_now[index:index + 1], line))
 
     start = [(e[0], e[1].lower(), e[2], e[3]) for e in con.journal if e[4] == 30000]
     r.check(start == [
@@ -910,98 +925,81 @@ def scenario_first_boot(elf, r):
         ("create", SENS.lower(), 0, 0)] + [("write", SENS.lower(), 0, 32)] * 5 + [
         ("create", LOG.lower(), 0, 0), ("write", LOG.lower(), 0, 4096),
         ("create", GAMES.lower(), 0, 0), ("write", GAMES.lower(), 0, 32000)],
-        "first boot: drive activity at 30 s was %r" % start)
+        "first run: drive activity at 30 s was %r" % start)
     later = [(e[0], e[1].lower(), e[2], e[3], e[4]) for e in con.journal if e[4] > 30000]
-    want_later = [("create", NOW.lower(), 0, 0, 35000), ("write", NOW.lower(), 0, 720, 35000)]
-    for when in range(45000, 600000, 15000):
-        want_later.append(("write", NOW.lower(), 0, 720, when))
-        if when == 120000:
-            want_later.insert(len(want_later) - 1, ("write", BOOT.lower(), 0, 32, 120000))
-    r.check(later == want_later, "first boot: drive activity after 30 s was not now.txt every 15 s: %r" % later[:8])
-    r.check(con.calls.count("HalSendSMCMessage") == 114, "first boot: %d temperature queries, expected 114"
+    want_later = [("write", BOOT.lower(), 0, 32, 120000), ("write", GAMES.lower(), 160, 160, 180000),
+                  ("create", NOW.lower(), 0, 0, 240000), ("write", NOW.lower(), 0, 720, 240000)]
+    want_later += [("write", GAMES.lower(), 160, 160, when) for when in range(300000, 600000, 60000)]
+    r.check(later == want_later, "first run: drive activity after 30 s was %r" % later)
+    r.check(con.calls.count("HalSendSMCMessage") == 114, "first run: %d temperature queries, expected 114"
             % con.calls.count("HalSendSMCMessage"))
 
-    # A second start tries no sensor again and makes no file.
-    r.check(boot(elf, con, r, power_cut_ms=200000, what="second boot") == "cut", "second boot: did not run")
-    r.check(con.get(BOOT) == boot_line(0, 2), "second boot: boot.txt is %r" % con.get(BOOT))
-    r.check(not [e for e in con.journal if e[1].lower() in (SENS.lower(), GAMES.lower())],
-            "second boot: wrote sens.txt or games.txt again")
-    r.check((con.get(LOG) or b"")[256:384] == log_line(2, con.unix_at_load + 30, AURORA), "second boot: log line")
+    # A second run tries no sensor again, makes no file and takes the next line.
+    r.check(boot(elf, con, r, power_cut_ms=200000, what="second run") == "cut", "second run: did not run")
+    r.check(con.get(BOOT) == boot_line(0, 2), "second run: boot.txt is %r" % con.get(BOOT))
+    r.check(not [e for e in con.journal if e[1].lower() == SENS.lower() or e[0] in ("create", "truncate")],
+            "second run: wrote sens.txt or made a file again")
+    r.check((con.get(LOG) or b"")[256:384] == log_line(2, con.unix_at_load + 30, HALO), "second run: log line")
+    r.check(con.get(GAMES) == with_lines(blank_games(), {1: line1, 2: expect_line(con, 2, HALO_TITLE, HALO, 30)}),
+            "second run: line 2 is %r" % games_line(con, 2))
+    later = [(e[0], e[1].lower(), e[2], e[3], e[4]) for e in con.journal if e[4] > 30000]
+    r.check(later == [("write", BOOT.lower(), 0, 32, 120000), ("write", GAMES.lower(), 320, 160, 180000)],
+            "second run: drive activity after 30 s was %r" % later)
 
 
-def scenario_game_and_back(elf, r):
+def scenario_long_game(elf, r):
     con = Console()
-    con.put(AURORA_TICKER, b"old")
-    end = 200000 + 45 * 60000
-    con.programs = [(0, AURORA_TITLE, AURORA, False), (200000, HALO_TITLE, HALO, True), (end, AURORA_TITLE, AURORA, False)]
+    # Closed at 14:30: the line is from 13:00, because 14:00 was now.txt's turn.
+    r.check(boot(elf, con, r, power_cut_ms=870000, what="closed at 14:30") == "cut", "closed at 14:30: did not run")
+    line1 = expect_line(con, 1, HALO_TITLE, HALO, ticks_at(780000))
+    r.check(games_line(con, 1) == line1, "closed at 14:30: line is %r, expected %r" % (games_line(con, 1), line1))
+    r.check(now_lines(con)[0] == "NSNOW1 #000001 %sZ run=840 s" % stamp(con.unix_at_load + 840) and
+            now_lines(con)[8] == speed_line(840000), "closed at 14:30: now.txt is %r" % now_lines(con))
 
-    # Power lost 20 minutes into the game: the line is at most a minute old and marked R.
-    r.check(boot(elf, con, r, power_cut_ms=200000 + 20 * 60000 + 7000, what="cut in game") == "cut", "cut in game")
-    want_cut = expect_line(con, 1, HALO_TITLE, HALO, 200000, 240, "R")
-    r.check(games_line(con, 1) == want_cut, "cut in game: line is %r, expected %r" % (games_line(con, 1), want_cut))
-    r.check([e[0] for e in con.journal if e[1].lower() == AURORA_TICKER.lower()].count("truncate") == 1,
-            "the ticker file was not replaced exactly once")
-    r.check(not [e for e in con.journal if e[1].lower() == AURORA_TICKER.lower() and e[0] == "create"],
-            "the ticker file was created")
-
-    # The whole evening.
-    r.check(boot(elf, con, r, power_cut_ms=end + 300000, what="evening") == "cut", "evening: did not run")
-    r.check(games_line(con, 1) == want_cut, "evening: the interrupted session's line changed")
-    want = expect_line(con, 2, HALO_TITLE, HALO, 200000, 540, "E")
-    r.check(games_line(con, 2) == want, "evening: line is %r, expected %r" % (games_line(con, 2), want))
-    games = con.get(GAMES)
-    r.check(games[:160] + games[480:] == blank_games()[:160] + blank_games()[480:], "evening: other lines changed")
-    in_game = [(e[0], e[1].lower(), e[2], e[3]) for e in con.journal if con.program(e[4])[3]]
-    r.check(in_game == [("write", GAMES.lower(), 320, 160)] * 45,
-            "evening: in the game the drive saw %d writes: %r" % (len(in_game), in_game[:4]))
-    ticker = con.get(AURORA_TICKER)
-    r.check(len(ticker) == 1024, "evening: the ticker file is %d bytes" % len(ticker))
-    r.check(ticker.startswith(
-        b'<?xml version="1.0" encoding="UTF-8"?>\r\n<rss version="2.0"><channel><title>Xbox stats</title>'
-        b"<link>http://127.0.0.1/</link><description>NIGHTSILK-OK</description><item><title>Now: CPU "),
-        "evening: the ticker file starts %r" % ticker[:200])
-    peaks = [max(sensors(200000 + k * 5000)[0][2 + 2 * i] + (sensors(200000 + k * 5000)[0][1 + 2 * i] >= 128)
-                 for k in range(540)) for i in range(2)]
-    item = "<item><title>Last game 4D5307E6: 0 h 45 min, peak CPU %d C, GPU %d C</title>" % (peaks[0], peaks[1])
-    r.check(item.encode() in ticker, "evening: the ticker file lacks %r: %r" % (item, ticker[400:900]))
-    last = end + 295000  # the last reading before the power cut; it is a multiple of 15 s
-    down, up = speed(last)
-    net = sensors(last)[2]
-    item = "<item><title>Network: %d.%d kB/s down, %d.%d kB/s up, since power on %d MB down, %d MB up</title>" % (
-        down // 10, down % 10, up // 10, up % 10,
-        (net[0][0] >> 20) + (net[1][0] >> 20), (net[0][1] >> 20) + (net[1][1] >> 20))
-    r.check(item.encode() in ticker, "evening: the ticker file lacks %r: %r" % (item, ticker[380:700]))
-    r.check(ticker_tail(ticker) == b"</description></item></channel></rss>" and ticker.endswith(b"\r\n"),
-            "evening: the ticker file ends %r" % ticker[-80:])
-    r.check(all(c in (13, 10) or (32 <= c <= 126 and c != 38) for c in ticker), "evening: odd bytes in the ticker file")
-    ticker_writes = [(e[0], e[2], e[3]) for e in con.journal if e[1].lower() == AURORA_TICKER.lower()]
-    r.check(ticker_writes and all(w == ("write", 0, 1024) for w in ticker_writes),
-            "evening: the ticker file was not rewritten in place: %r" % ticker_writes[:4])
-
-    r.check(boot(elf, con, r, power_cut_ms=60000, what="next day") == "cut", "next day: did not run")
-    r.check(now_lines(con)[7:] == ["sensors off=0 games=1 next=000003", speed_line(45000)], "next day: %r" % now_lines(con)[7:])
-    r.check(b"<item><title>Last game 4D5307E6: 0 h 45 min" in con.get(AURORA_TICKER), "next day: last game forgotten")
+    # 45 minutes.
+    r.check(boot(elf, con, r, power_cut_ms=45 * 60000 + 7000, what="45 minutes") == "cut", "45 minutes: did not run")
+    line2 = expect_line(con, 2, HALO_TITLE, HALO, ticks_at(45 * 60000))
+    r.check(b"|002700|R|" in line2, "the test's own line is wrong: %r" % line2)
+    r.check(con.get(GAMES) == with_lines(blank_games(), {1: line1, 2: line2}),
+            "45 minutes: line 2 is %r, expected %r" % (games_line(con, 2), line2))
+    later = [(e[0], e[1].lower(), e[2], e[3], e[4]) for e in con.journal if e[4] > 30000]
+    want_later = [("write", BOOT.lower(), 0, 32, 120000)]
+    for when in range(180000, 45 * 60000 + 1, 60000):
+        want_later.append(("write", NOW.lower(), 0, 720, when) if minute_is_now(when)
+                          else ("write", GAMES.lower(), 320, 160, when))
+    r.check(later == want_later, "45 minutes: the drive saw %d writes, not one a minute as expected: %r" % (len(later), later[:6]))
+    r.check(now_lines(con)[1] == "title=4D5307E6 record=1 session=000002" and
+            now_lines(con)[7] == "sensors off=0 games=1 next=000003", "45 minutes: now.txt is %r" % now_lines(con))
 
 
-def scenario_back_to_back(elf, r):
+def scenario_what_gets_a_line(elf, r):
     con = Console()
+    con.programs = [(0, 0x11111111, HALO, True)]
+    r.check(boot(elf, con, r, power_cut_ms=179000, what="closed before 3:00") == "cut", "closed before 3:00: did not run")
+    r.check(con.get(GAMES) == blank_games() and con.get(BOOT) == boot_line(0, 1), "closed before 3:00: a line was written")
+    con.programs = [(0, 0x22222222, HALO, True)]
+    r.check(boot(elf, con, r, power_cut_ms=181000, what="closed after 3:00") == "cut", "closed after 3:00: did not run")
+    line1 = expect_line(con, 1, 0x22222222, HALO, 30)
+    r.check(con.get(GAMES) == with_lines(blank_games(), {1: line1}), "closed after 3:00: line is %r" % games_line(con, 1))
+
+    # The official dashboard, and Aurora by name: no line, but now.txt is kept.
+    for title, image in ((0xFFFE07D1, "\\Device\\Flash\\dash.xex"),
+                         (AURORA_TITLE, "\\Device\\Harddisk0\\Partition1\\Aurora\\AURORA.XEX")):
+        con.programs = [(0, title, image, False)]
+        r.check(boot(elf, con, r, power_cut_ms=400000, what="a dashboard") == "cut", "a dashboard: did not run")
+        r.check(con.get(GAMES) == with_lines(blank_games(), {1: line1}), "a dashboard got a line")
+        r.check(now_lines(con)[1] == "title=%08X record=0 session=000000" % title, "a dashboard: now.txt is %r" % now_lines(con)[1:2])
+        r.check([(e[1].lower(), e[4]) for e in con.journal if e[4] > 30000 and e[0] == "write"] ==
+                [(BOOT.lower(), 120000), (NOW.lower(), 240000)], "a dashboard: writes were %r" % con.journal)
+    r.check(now_lines(con)[2] == "img=" + AURORA.replace("Aurora.xex", "AURORA.XEX"), "a dashboard: %r" % now_lines(con)[2:3])
+
+    # No title id: recorded by its path. Odd characters are replaced.
     disc = "\\Device\\Cdrom0\\de|fault\x01.xex"
-    con.programs = [
-        (0, 0xFFFE07D1, "\\Device\\Flash\\dash.xex", False),                               # the official dashboard
-        (60000, 0x11111111, HALO, True),                                                      # 55 s: no line
-        (115000, AURORA_TITLE, "\\Device\\Harddisk0\\Partition1\\Aurora\\AURORA.XEX", False),
-        (200000, 0x22222222, HALO, True),                                                     # 100 s
-        (300000, 0x33333333, "\\Device\\Harddisk0\\Partition1\\Games\\Other\\game.xex", True),  # 40 s: no line
-        (340000, 0x44444444, disc, True),                                                     # to the end
-    ]
-    r.check(boot(elf, con, r, power_cut_ms=940000) == "cut", "back to back: did not run")
-    want = expect_line(con, 1, 0x22222222, HALO, 200000, 20, "E")
-    r.check(games_line(con, 1) == want, "back to back: line 1 is %r, expected %r" % (games_line(con, 1), want))
-    want = expect_line(con, 2, 0x44444444, disc, 340000, 120, "R")
-    r.check(games_line(con, 2) == want, "back to back: line 2 is %r, expected %r" % (games_line(con, 2), want))
-    games = con.get(GAMES)
-    r.check(games[:160] + games[480:] == blank_games()[:160] + blank_games()[480:], "back to back: other lines changed")
-    r.check(now_lines(con)[1:2] == ["title=FFFF0055 home=1 aurora=1 ticker=0"], "back to back: %r" % now_lines(con)[1:2])
+    con.programs = [(0, 0, disc, True)]
+    r.check(boot(elf, con, r, power_cut_ms=200000, what="odd name") == "cut", "odd name: did not run")
+    line2 = expect_line(con, 2, 0, disc, 30)
+    r.check(b"|Cdrom0\\de?fault?.xex " in line2, "the test's own line is wrong: %r" % line2)
+    r.check(con.get(GAMES) == with_lines(blank_games(), {1: line1, 2: line2}), "odd name: line is %r" % games_line(con, 2))
 
 
 def scenario_guards(elf, r):
@@ -1025,7 +1023,7 @@ def scenario_guards(elf, r):
 
     con = Console()
     r.check(boot(elf, con, r, power_cut_ms=60000) == "cut" and con.get(BOOT) == boot_line(1, 1), "failed start 1")
-    r.check(boot(elf, con, r, power_cut_ms=119000) == "cut" and con.get(BOOT) == boot_line(2, 2), "failed start 2")
+    r.check(boot(elf, con, r, power_cut_ms=120000) == "cut" and con.get(BOOT) == boot_line(2, 2), "failed start 2")
     files_before = {path: bytes(data) for path, data in con.files.items()}
     for attempt in range(3):
         r.check(boot(elf, con, r, power_cut_ms=600000, what="guarded start") == "done", "guarded start: kept running")
@@ -1037,7 +1035,7 @@ def scenario_guards(elf, r):
     del con.files[BOOT.lower()]
     r.check(boot(elf, con, r, power_cut_ms=300000) == "cut" and con.get(BOOT) == boot_line(0, 1), "boot.txt deleted: did not run again")
     r.check(boot(elf, con, r, power_cut_ms=10000) == "cut" and not con.journal and con.calls == ["ExCreateThread", "NtClose", "KeDelayExecutionThread"],
-            "power lost in the first 30 s: something was done: %r" % con.calls)
+            "closed in the first 30 s: something was done: %r" % con.calls)
 
     con = Console()
     con.fail_writes.add(BOOT.lower())
@@ -1049,11 +1047,12 @@ def scenario_guards(elf, r):
     r.check(boot(elf, con, r, what="no thread") == "no thread", "failed ExCreateThread: a thread ran")
     r.check(not con.journal and not con.files, "failed ExCreateThread: something was written")
 
-    # Started straight into a game: the count is still cleared, as that minute's one write.
+    # The count is cleared at two minutes exactly, and a short run between good ones does no harm.
     con = Console()
-    con.programs = [(0, HALO_TITLE, HALO, True)]
-    r.check(boot(elf, con, r, power_cut_ms=151000, what="boot into a game") == "cut" and con.get(BOOT) == boot_line(0, 1),
-            "boot into a game: boot.txt is %r" % con.get(BOOT))
+    r.check(boot(elf, con, r, power_cut_ms=121000, what="two minutes") == "cut" and con.get(BOOT) == boot_line(0, 1),
+            "two minutes: boot.txt is %r" % con.get(BOOT))
+    r.check(boot(elf, con, r, power_cut_ms=60000, what="short run") == "cut" and con.get(BOOT) == boot_line(1, 2), "short run")
+    r.check(boot(elf, con, r, power_cut_ms=121000, what="good run") == "cut" and con.get(BOOT) == boot_line(0, 3), "good run after a short one")
 
 
 def scenario_sensor_never_answers(elf, r):
@@ -1070,10 +1069,12 @@ def scenario_sensor_never_answers(elf, r):
     r.check(con.calls.count("MmQueryStatistics") > 100 and con.calls.count("NicGetStats") > 200, "after that: other sensors unused")
     r.check(con.get(SENS) == sens_line(0, 1, 14), "after that: sens.txt is %r" % con.get(SENS))
     r.check(con.get(BOOT) == boot_line(0, 2), "after that: boot.txt is %r" % con.get(BOOT))
-    r.check((con.get(LOG) or b"")[256:384] == log_line(2, con.unix_at_load + 30, AURORA, off=1), "after that: log line")
+    r.check((con.get(LOG) or b"")[256:384] == log_line(2, con.unix_at_load + 30, HALO, off=1), "after that: log line")
     lines = now_lines(con)
     r.check(lines[3:5] == ["temp none", "smc=none"] and lines[5].startswith("mem used=") and
-            lines[7] == "sensors off=1 games=1 next=000001", "after that: now.txt is %r" % lines)
+            lines[7] == "sensors off=1 games=1 next=000002", "after that: now.txt is %r" % lines)
+    want = expect_line(con, 1, HALO_TITLE, HALO, 102, working=14)
+    r.check(games_line(con, 1) == want, "after that: line is %r, expected %r" % (games_line(con, 1), want))
     r.check(boot(elf, con, r, power_cut_ms=100000, what="third") == "cut" and "HalSendSMCMessage" not in con.calls and
             not [e for e in con.journal if e[1].lower() == SENS.lower()], "third start: touched the sensor or sens.txt")
 
@@ -1082,9 +1083,8 @@ def scenario_failed_sensors(elf, r):
     con = Console()
     con.smc_bad = True
     con.mm_fail = True
-    con.programs = [(0, AURORA_TITLE, AURORA, False), (40000, HALO_TITLE, HALO, True), (640000, AURORA_TITLE, AURORA, False)]
     r.check(boot(elf, con, r, power_cut_ms=700000) == "cut", "failed sensors: did not run")
-    want = expect_line(con, 1, HALO_TITLE, HALO, 40000, 120, "E", working=12)
+    want = expect_line(con, 1, HALO_TITLE, HALO, ticks_at(660000), working=12)
     r.check(games_line(con, 1) == want, "failed sensors: line is %r, expected %r" % (games_line(con, 1), want))
     lines = now_lines(con)
     r.check(lines[3:6] == ["temp none", "smc=none", "mem none"], "failed sensors: now.txt is %r" % lines[3:6])
@@ -1092,68 +1092,57 @@ def scenario_failed_sensors(elf, r):
 
     for path in (LOG, GAMES, NOW):
         con = Console()
-        con.programs = [(0, AURORA_TITLE, AURORA, False), (40000, HALO_TITLE, HALO, True), (640000, AURORA_TITLE, AURORA, False)]
         con.fail_writes = {path.lower()}
-        r.check(boot(elf, con, r, power_cut_ms=700000, what="unwritable " + path) == "cut", "unwritable file: stopped")
+        r.check(boot(elf, con, r, power_cut_ms=300000, what="unwritable " + path) == "cut", "unwritable file: stopped")
         r.check(con.get(path) is None and con.get(BOOT) == boot_line(0, 1), "unwritable %s: exists, or the start was not counted good" % path)
+        r.check(path == GAMES or games_line(con, 1) == expect_line(con, 1, HALO_TITLE, HALO, 30),
+                "unwritable %s: the game's line is %r" % (path, games_line(con, 1)))
 
 
 def scenario_damaged_files(elf, r):
     rubbish = bytes((i * 131 + 17) & 0xFF for i in range(40000))
-    programs = [(0, AURORA_TITLE, AURORA, False), (40000, HALO_TITLE, HALO, True), (160000, AURORA_TITLE, AURORA, False)]
     for size in (0, 1, 160, 31999, 32001):
         con = Console()
-        con.programs = programs
         con.put(GAMES, rubbish[:size])
         con.put(NOW, rubbish[:size % 2000])
         con.put(SENS, rubbish[:size % 77])
         con.put(BOOT, rubbish[:size % 50])
-        con.put(AURORA_TICKER, rubbish[:5000])
         r.check(boot(elf, con, r, power_cut_ms=300000, what="damaged files") == "cut", "damaged files: did not run")
-        want = bytearray(blank_games())
-        want[160:320] = expect_line(con, 1, HALO_TITLE, HALO, 40000, 24, "E")
-        r.check(con.get(GAMES) == bytes(want), "games.txt of %d bytes was not replaced: %r" % (size, games_line(con, 1)))
+        want = with_lines(blank_games(), {1: expect_line(con, 1, HALO_TITLE, HALO, 30)})
+        r.check(con.get(GAMES) == want, "games.txt of %d bytes was not replaced: %r" % (size, games_line(con, 1)))
         r.check(con.get(SENS) == sens_line(0, 0, 15) and con.get(BOOT) == boot_line(0, 1), "damaged sens.txt or boot.txt")
-        ticker = con.get(AURORA_TICKER)
-        r.check(len(ticker) == 1024 and b"NIGHTSILK-OK" in ticker and ticker_tail(ticker) == b"</description></item></channel></rss>",
-                "damaged ticker file was not replaced")
         r.check(len(now_lines(con)) == 9 and now_lines(con)[0].startswith("NSNOW1 #000001 "), "damaged now.txt")
     con = Console()
-    con.programs = programs
     con.put(GAMES, rubbish[:32000])
     boot(elf, con, r, power_cut_ms=300000, what="rubbish games.txt")
-    want = bytearray(rubbish[:32000])
-    want[160:320] = expect_line(con, 1, HALO_TITLE, HALO, 40000, 24, "E")
-    r.check(con.get(GAMES) == bytes(want), "rubbish games.txt of the right size: more than one line changed")
+    r.check(con.get(GAMES) == with_lines(rubbish[:32000], {1: expect_line(con, 1, HALO_TITLE, HALO, 30)}),
+            "rubbish games.txt of the right size: more than one line changed")
 
     # Old sessions are found again: the highest number in its own line decides the next one.
     con = Console()
-    con.programs = programs
-    old = bytearray(blank_games())
-    old[37 * 160:38 * 160] = expect_line(con, 37, 0xAAAAAAAA, HALO, 40000, 24, "E")
-    old[5 * 160:6 * 160] = expect_line(con, 999, 0xBBBBBBBB, HALO, 40000, 24, "E")  # 999 does not belong in line 5
-    con.put(GAMES, bytes(old))
+    old = with_lines(blank_games(), {37: expect_line(con, 37, 0xAAAAAAAA, HALO, 24),
+                                     5: expect_line(con, 999, 0xBBBBBBBB, HALO, 24)})  # 999 does not belong in line 5
+    con.put(GAMES, old)
     boot(elf, con, r, power_cut_ms=300000, what="old sessions")
-    want = bytearray(old)
-    want[38 * 160:39 * 160] = expect_line(con, 38, HALO_TITLE, HALO, 40000, 24, "E")
-    r.check(con.get(GAMES) == bytes(want), "old sessions: line 38 is %r" % games_line(con, 38))
+    r.check(con.get(GAMES) == with_lines(old, {38: expect_line(con, 38, HALO_TITLE, HALO, 30)}),
+            "old sessions: line 38 is %r" % games_line(con, 38))
+    r.check(now_lines(con)[7] == "sensors off=0 games=1 next=000039", "old sessions: now.txt says %r" % now_lines(con)[7:8])
 
 
 def scenario_odd_names_and_clocks(elf, r):
     con = Console()
     con.programs = [(0, 0x12345678, b"A" * 256, True)]  # no terminator: reading byte 257 would leave the kernel's page
     r.check(boot(elf, con, r, power_cut_ms=200000, what="unterminated name") == "cut", "unterminated name: did not run")
-    want = expect_line(con, 1, 0x12345678, "A" * 255, 35000, 12, "R")
+    want = expect_line(con, 1, 0x12345678, "A" * 255, 30)
     r.check(games_line(con, 1) == want, "unterminated name: line is %r, expected %r" % (games_line(con, 1), want))
     r.check((con.get(LOG) or b"")[128:256] == log_line(1, con.unix_at_load + 30, "A" * 255), "unterminated name: log line")
 
     for unix in (-11644473600 + 5, 0x1_0000_0000):  # the year 1601, and past 2106
         con = Console()
         con.unix_at_load = unix
-        con.programs = [(0, AURORA_TITLE, AURORA, False), (40000, HALO_TITLE, HALO, True)]
         r.check(boot(elf, con, r, power_cut_ms=200000, what="odd clock") == "cut", "odd clock: did not run")
-        r.check((con.get(LOG) or b"")[128:256] == log_line(1, None, AURORA), "odd clock: log line")
-        want = expect_line(con, 1, HALO_TITLE, HALO, 40000, 12, "R", clock=False)
+        r.check((con.get(LOG) or b"")[128:256] == log_line(1, None, HALO), "odd clock: log line")
+        want = expect_line(con, 1, HALO_TITLE, HALO, 30, clock=False)
         r.check(games_line(con, 1) == want, "odd clock: line is %r, expected %r" % (games_line(con, 1), want))
 
 
@@ -1166,9 +1155,9 @@ def scenario_unload(elf, r):
 
 
 SCENARIOS = [
-    ("first boot, Aurora only", scenario_first_boot),
-    ("a game and back to Aurora", scenario_game_and_back),
-    ("games back to back", scenario_back_to_back),
+    ("first run of a game, then a second", scenario_first_run),
+    ("a long game: one write a minute", scenario_long_game),
+    ("what gets a line in games.txt", scenario_what_gets_a_line),
     ("missing drive, off.txt, boot guard", scenario_guards),
     ("temperature query never answered", scenario_sensor_never_answers),
     ("failed sensors and writes", scenario_failed_sensors),

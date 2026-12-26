@@ -263,11 +263,6 @@ int ns_plat_image_name(char *buffer, ns_u32 capacity) {
 
 /* ---- ns_platform.h, stage 2 ------------------------------------------------------ */
 
-int ns_plat_write_existing(const char *path, const void *buffer, ns_u32 length) {
-    /* FILE_OVERWRITE empties a file that exists and fails if there is none. */
-    return ns_write(path, FILE_OVERWRITE, 0, buffer, length);
-}
-
 int ns_plat_temps(ns_u8 reply[16]) {
     SMC_MESSAGE request;
     SMC_MESSAGE answer;

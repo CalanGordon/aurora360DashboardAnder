@@ -36,7 +36,7 @@ NAME=NightsilkStats
 
 # Which stage the .xex is built as. 1: start, wait, write one log line and
 # finish. 2: sensors and files. The logic tests always cover both.
-STAGE=${STAGE:-1}
+STAGE=${STAGE:-2}
 case "$STAGE" in
 1) SOURCES="ns_core ns_x360 ns_rt" EMULATOR=tests/emu/run_emu_stage1.py ;;
 2) SOURCES="ns_core ns_stage2 ns_x360 ns_rt" EMULATOR=tests/emu/run_emu.py ;;

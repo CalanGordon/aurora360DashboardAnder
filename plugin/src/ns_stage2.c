@@ -5,20 +5,32 @@
  * memory but the static data below and the thread's stack. Every sensor
  * or file call that fails is skipped; nothing here can stop the loop.
  *
- * Writing to the drive:
- *   at start (30 s after power-on)  boot.txt, log.txt, and the first time
- *                                   only sens.txt and a blank games.txt
- *   in a game                       at most one 160-byte write a minute
- *   away from games                 now.txt and the ticker every 15 s
- * A file is only ever overwritten in place at the size it already has, or
- * replaced whole at its one fixed size, so none of them can grow.
+ * The recorder is loaded into one game and lives only as long as that
+ * game runs, so one run of this thread is one session. Nothing says when
+ * the game closes: the thread just stops. What is on the drive is
+ * therefore whatever was last written.
+ *
+ * Writing to the drive, by time since the game was loaded:
+ *   0:30            boot.txt and one line of log.txt; the first time only,
+ *                   also sens.txt and a blank games.txt
+ *   2:00            boot.txt: this start was good
+ *   3:00, 5:00 ...  the game's 160-byte line in games.txt, once a minute
+ *   4:00, 14:00 ... now.txt (720 bytes) instead of that minute's line
+ * So after the start there is one write a minute at most. A file is only
+ * ever overwritten in place at the size it already has, or replaced whole
+ * at its one fixed size, so none of them can grow.
  */
 #include "ns_stage2.h"
 #include "ns_platform.h"
 #include "ns_text.h"
 
 #define NS_IMAGE_MAX 256u
-#define NS_PENDING_MAX 4u
+
+/* The first write of the loop is at two minutes after loading; then one a minute. */
+#define NS_SLOT_FIRST ((NS_GOOD_AFTER_MS - NS_START_DELAY_MS) / NS_TICK_MS)
+/* Which of those writes are now.txt: the third, then every tenth after it. */
+#define NS_NOW_SLOT  2u
+#define NS_NOW_EVERY 10u
 
 typedef struct ns_reading {
     ns_u32 have;                /* bit (sensor - 1) set: it answered this time */
@@ -35,12 +47,11 @@ typedef struct ns_reading {
 } ns_reading;
 
 typedef struct ns_session {
-    int active;
     int numbered;               /* has a line in games.txt */
     ns_u32 number;
     ns_u32 title;
     char image[NS_IMAGE_MAX];
-    ns_u32 start;
+    ns_u32 start;               /* when the game was loaded */
     int have_start;
     ns_u32 ticks;
     ns_u32 temp_sum[4];
@@ -57,19 +68,10 @@ static struct {
     ns_u32 boots;
     ns_u32 tick;
     ns_u32 sensors_off;         /* bits, as in sens.txt */
-    int good;                   /* the boot guard has been cleared */
-
-    int program_known;
-    int program_changed;
-    char image[NS_IMAGE_MAX];
-    ns_u32 title;
-    int aurora;
-    int ticker;                 /* Aurora's nightsilk.xml exists */
-    int home;                   /* not a game: nothing to record */
-    char ticker_path[NS_IMAGE_MAX + sizeof(NS_XML_TAIL)];
 
     ns_reading now;
     ns_session session;
+    int record;                 /* the program is a game: it gets a line */
 
     /* Network speed: the counters of the reading before, and what they gained since. */
     ns_u32 before_have;
@@ -79,23 +81,11 @@ static struct {
 
     int games_ok;
     ns_u32 next_number;
-    int have_last;
-    ns_u32 last_title;
-    ns_u32 last_seconds;
-    ns_u32 last_peak[2];
-
-    ns_u32 pending_count;
-    ns_u32 pending_slot[NS_PENDING_MAX];
-    ns_u8 pending_line[NS_PENDING_MAX][NS_GAME_LINE];
-
-    int game_wrote;
-    ns_u32 game_write_tick;
 } st;
 
 /* Whole files are built here before they are written. */
 static ns_u8 ns_games_file[NS_GAMES_SIZE + 1u];
 static ns_u8 ns_now_file[NS_NOW_SIZE];
-static ns_u8 ns_xml_file[NS_XML_SIZE];
 
 /* ---- small helpers --------------------------------------------------------- */
 
@@ -115,14 +105,6 @@ static ns_u32 text_length(const char *text) {
         length++;
     }
     return length;
-}
-
-static int text_equal(const char *a, const char *b) {
-    while (*a != 0 && *a == *b) {
-        a++;
-        b++;
-    }
-    return *a == *b;
 }
 
 static void text_copy(char *to, const char *from, ns_u32 capacity) {
@@ -473,43 +455,7 @@ static int name_is_aurora(const char *image) {
     return *want == 0 && *name == 0;
 }
 
-/* "<the program's folder>\Plugins\WebRoot\nightsilk.xml", if it has a folder. */
-static int ticker_path_of(const char *image) {
-    ns_u32 folder = file_part(image);
-    const char *tail = NS_XML_TAIL;
-    ns_u32 index;
-
-    st.ticker_path[0] = 0;
-    if (image[0] != '\\' || folder < 2u) {
-        return 1;
-    }
-    for (index = 0; index + 1u < folder; index++) {
-        st.ticker_path[index] = image[index];
-    }
-    text_copy(st.ticker_path + index, tail, (ns_u32)sizeof(st.ticker_path) - index);
-    return 0;
-}
-
-static void look_at_program(const char *image) {
-    ns_u32 size = 0;
-
-    if (st.program_known && st.title == st.now.title && text_equal(st.image, image)) {
-        return;
-    }
-    st.program_known = 1;
-    st.program_changed = 1;
-    st.title = st.now.title;
-    text_copy(st.image, image, NS_IMAGE_MAX);
-    st.aurora = name_is_aurora(image);
-    st.ticker = 0;
-    /* One look, when the program changes, and only ever at this one name. */
-    if (ticker_path_of(image) == 0 && ns_plat_size(st.ticker_path, &size) == 0) {
-        st.ticker = 1;
-    }
-    st.home = st.aurora || st.ticker || st.title == NS_TITLE_DASHBOARD || (image[0] == 0 && st.title == 0u);
-}
-
-/* ---- sessions and games.txt ------------------------------------------------------ */
+/* ---- the session and games.txt -------------------------------------------------- */
 
 static void blank_line(ns_u8 *line) {
     ns_out out;
@@ -520,7 +466,12 @@ static void blank_line(ns_u8 *line) {
     ns_end_line(&out, NS_GAME_LINE);
 }
 
-static void session_line(ns_u8 *line, const ns_session *s, char state) {
+/* Seconds since the game was loaded, as of the latest reading. */
+static ns_u32 seconds_run(ns_u32 ticks) {
+    return NS_START_DELAY_MS / 1000u + ticks * (NS_TICK_MS / 1000u);
+}
+
+static void session_line(ns_u8 *line, const ns_session *s) {
     ns_out out;
     ns_time start;
     const char *name = s->image;
@@ -542,10 +493,8 @@ static void session_line(ns_u8 *line, const ns_session *s, char state) {
         ns_put_time(&out, 0);
     }
     ns_put_char(&out, '|');
-    ns_put_number(&out, at_most(s->ticks * (NS_TICK_MS / 1000u), 999999u), 6);
-    ns_put_char(&out, '|');
-    ns_put_char(&out, state);
-    ns_put_char(&out, '|');
+    ns_put_number(&out, at_most(seconds_run(s->ticks), 999999u), 6);
+    ns_put_text(&out, "|R|");
     for (index = 0; index < 4u; index++) {
         ns_u32 average = s->temp_count != 0u ? (s->temp_sum[index] + s->temp_count / 2u) / s->temp_count : 0u;
 
@@ -580,26 +529,8 @@ static void session_line(ns_u8 *line, const ns_session *s, char state) {
     ns_end_line(&out, NS_GAME_LINE);
 }
 
-static void session_number(ns_session *s) {
-    if (!s->numbered) {
-        s->numbered = 1;
-        s->number = st.next_number;
-        st.next_number = st.next_number >= 999999u ? 1u : st.next_number + 1u;
-    }
-}
-
-static void session_begin(void) {
-    ns_session *s = &st.session;
-
-    zero(s, (ns_u32)sizeof(*s));
-    s->active = 1;
-    s->title = st.title;
-    text_copy(s->image, st.image, NS_IMAGE_MAX);
-    s->start = st.now.unix_time;
-    s->have_start = st.now.have_time;
-}
-
-static void session_add(void) {
+/* Adds the latest reading to the session. `image` is the program's name as just read. */
+static void session_add(const char *image) {
     ns_session *s = &st.session;
     const ns_reading *r = &st.now;
     ns_u32 device;
@@ -607,6 +538,18 @@ static void session_add(void) {
     ns_u32 index;
 
     s->ticks++;
+    /* The program does not change while this thread lives: keep what was last readable. */
+    if (r->title != 0u) {
+        s->title = r->title;
+    }
+    if (image[0] != 0) {
+        text_copy(s->image, image, NS_IMAGE_MAX);
+    }
+    st.record = !(name_is_aurora(s->image) || s->title == NS_TITLE_DASHBOARD || (s->image[0] == 0 && s->title == 0u));
+    if (!s->have_start && r->have_time && r->unix_time >= seconds_run(s->ticks)) {
+        s->start = r->unix_time - seconds_run(s->ticks);
+        s->have_start = 1;
+    }
     if ((r->have & 1u) != 0u) {
         s->temp_count++;
         for (index = 0; index < 4u; index++) {
@@ -644,105 +587,35 @@ static void session_add(void) {
     }
 }
 
-static int session_differs(void) {
-    const ns_session *s = &st.session;
-
-    if (s->title != st.title) {
-        return 1;
-    }
-    /* No title id to go by: go by the program's path. */
-    return st.title == 0u && !text_equal(s->image, st.image);
-}
-
-static void pending_add(ns_u32 slot, const ns_u8 *line) {
-    ns_u32 index;
-    ns_u32 byte;
-
-    if (st.pending_count == NS_PENDING_MAX) {
-        /* Full: the oldest waiting line is given up. */
-        for (index = 1; index < NS_PENDING_MAX; index++) {
-            st.pending_slot[index - 1u] = st.pending_slot[index];
-            for (byte = 0; byte < NS_GAME_LINE; byte++) {
-                st.pending_line[index - 1u][byte] = st.pending_line[index][byte];
-            }
-        }
-        st.pending_count--;
-    }
-    st.pending_slot[st.pending_count] = slot;
-    for (byte = 0; byte < NS_GAME_LINE; byte++) {
-        st.pending_line[st.pending_count][byte] = line[byte];
-    }
-    st.pending_count++;
-}
-
-/* Writes the oldest waiting line. A failed write is given up, not retried. */
-static void pending_write_one(void) {
-    ns_u32 index;
-    ns_u32 byte;
-
-    if (st.pending_count == 0u) {
-        return;
-    }
-    if (st.games_ok) {
-        (void)put_in_place(NS_PATH_GAMES, NS_GAMES_SIZE, st.pending_slot[0] * NS_GAME_LINE, st.pending_line[0],
-                           NS_GAME_LINE);
-    }
-    for (index = 1; index < st.pending_count; index++) {
-        st.pending_slot[index - 1u] = st.pending_slot[index];
-        for (byte = 0; byte < NS_GAME_LINE; byte++) {
-            st.pending_line[index - 1u][byte] = st.pending_line[index][byte];
-        }
-    }
-    st.pending_count--;
-}
-
-static void session_end(void) {
+/* The session's line as it stands now, written over its own place in games.txt. */
+static void session_write(void) {
     ns_session *s = &st.session;
     ns_u8 line[NS_GAME_LINE];
 
-    s->active = 0;
-    /* Under a minute: a loader or a quick look, not worth a line. */
-    if (s->ticks < NS_GAME_EVERY) {
+    if (!st.games_ok) {
         return;
     }
-    session_number(s);
-    session_line(line, s, 'E');
-    pending_add(s->number % NS_GAME_LINES, line);
-    st.have_last = 1;
-    st.last_title = s->title;
-    st.last_seconds = s->ticks * (NS_TICK_MS / 1000u);
-    st.last_peak[0] = s->temp_peak[0];
-    st.last_peak[1] = s->temp_peak[1];
-}
-
-static void session_write_running(void) {
-    ns_session *s = &st.session;
-    ns_u8 line[NS_GAME_LINE];
-
-    session_number(s);
-    session_line(line, s, 'R');
-    if (st.games_ok) {
-        (void)put_in_place(NS_PATH_GAMES, NS_GAMES_SIZE, (s->number % NS_GAME_LINES) * NS_GAME_LINE, line,
-                           NS_GAME_LINE);
+    if (!s->numbered) {
+        s->numbered = 1;
+        s->number = st.next_number;
+        st.next_number = st.next_number >= 999999u ? 1u : st.next_number + 1u;
     }
+    session_line(line, s);
+    (void)put_in_place(NS_PATH_GAMES, NS_GAMES_SIZE, (s->number % NS_GAME_LINES) * NS_GAME_LINE, line, NS_GAME_LINE);
 }
 
 /*
- * Reads games.txt once at start to find the next session number and the
- * last finished game. A missing file or one of the wrong size is replaced
- * by a blank one; lines that are not session lines are left alone and
- * ignored.
+ * Reads games.txt once at start to find the next session number. A
+ * missing file or one of the wrong size is replaced by a blank one; lines
+ * that are not session lines are left alone and ignored.
  */
 static void games_load(void) {
     ns_u32 got = 0;
     ns_u32 best = 0;
-    ns_u32 best_line = 0;
     int found = 0;
     ns_u32 line;
-    ns_u32 index;
 
     st.next_number = 1;
-    st.have_last = 0;
     if (ns_plat_read(NS_PATH_GAMES, ns_games_file, NS_GAMES_SIZE + 1u, &got) != 0 || got != NS_GAMES_SIZE) {
         for (line = 0; line < NS_GAME_LINES; line++) {
             blank_line(ns_games_file + line * NS_GAME_LINE);
@@ -763,34 +636,10 @@ static void games_load(void) {
         if (!found || number > best) {
             found = 1;
             best = number;
-            best_line = line;
         }
     }
     if (found) {
-        const ns_u8 *text = ns_games_file + best_line * NS_GAME_LINE;
-        ns_u32 title = 0;
-        ns_u32 seconds = 0;
-        ns_u32 cpu = 0;
-        ns_u32 gpu = 0;
-        int good = 1;
-
         st.next_number = best >= 999999u ? 1u : best + 1u;
-        for (index = 0; index < 8u; index++) {
-            ns_u32 nibble = 0;
-
-            if (hex_value(text[10u + index], &nibble) != 0) {
-                good = 0;
-            }
-            title = (title << 4) | nibble;
-        }
-        if (good && read_number(text + 39, 6, &seconds) == 0 && read_number(text + 52, 3, &cpu) == 0 &&
-            read_number(text + 60, 3, &gpu) == 0) {
-            st.have_last = 1;
-            st.last_title = title;
-            st.last_seconds = seconds;
-            st.last_peak[0] = cpu;
-            st.last_peak[1] = gpu;
-        }
     }
 }
 
@@ -811,11 +660,7 @@ static void put_tenths(ns_out *out, const char *label, ns_u32 index) {
 
 /* A speed as kB per second with one decimal place. */
 static void put_speed(ns_out *out, ns_u32 tenths, ns_u32 digits) {
-    if (digits != 0u) {
-        ns_put_number(out, tenths / 10u, digits);
-    } else {
-        ns_put_decimal(out, tenths / 10u);
-    }
+    ns_put_number(out, tenths / 10u, digits);
     ns_put_char(out, '.');
     ns_put_number(out, tenths % 10u, 1);
 }
@@ -824,7 +669,7 @@ static void write_now(void) {
     const ns_reading *r = &st.now;
     ns_out out;
     ns_time when;
-    const char *image = st.image;
+    const char *image = st.session.image;
     ns_u32 index;
 
     now_line(&out, 0);
@@ -837,20 +682,18 @@ static void write_now(void) {
     } else {
         ns_put_time(&out, 0);
     }
-    ns_put_text(&out, "Z up=");
-    ns_put_decimal(&out, NS_START_DELAY_MS / 1000u + st.tick * (NS_TICK_MS / 1000u));
+    ns_put_text(&out, "Z run=");
+    ns_put_decimal(&out, seconds_run(st.tick));
     ns_put_text(&out, " s");
     ns_end_line(&out, NS_NOW_LINE);
 
     now_line(&out, 1);
     ns_put_text(&out, "title=");
-    ns_put_hex(&out, st.title, 8);
-    ns_put_text(&out, " home=");
-    ns_put_number(&out, st.home ? 1u : 0u, 1);
-    ns_put_text(&out, " aurora=");
-    ns_put_number(&out, st.aurora ? 1u : 0u, 1);
-    ns_put_text(&out, " ticker=");
-    ns_put_number(&out, st.ticker ? 1u : 0u, 1);
+    ns_put_hex(&out, st.session.title, 8);
+    ns_put_text(&out, " record=");
+    ns_put_number(&out, st.record ? 1u : 0u, 1);
+    ns_put_text(&out, " session=");
+    ns_put_number(&out, st.session.numbered ? st.session.number : 0u, 6);
     ns_end_line(&out, NS_NOW_LINE);
 
     now_line(&out, 2);
@@ -948,173 +791,28 @@ static void write_now(void) {
     }
 }
 
-/* ---- Aurora's ticker file ------------------------------------------------------------ */
-
-static void put_item(ns_out *out, const ns_out *text) {
-    ns_u32 twice;
-    ns_u32 index;
-
-    ns_put_text(out, "<item><title>");
-    for (twice = 0; twice < 2u; twice++) {
-        for (index = 0; index < text->at; index++) {
-            ns_put_char(out, (char)text->text[index]);
-        }
-        if (twice == 0u) {
-            ns_put_text(out, "</title><link>http://127.0.0.1/</link><description>");
-        }
-    }
-    ns_put_text(out, "</description></item>");
-}
-
-static void put_degrees(ns_out *out, const char *label, ns_u32 degrees) {
-    ns_put_text(out, label);
-    ns_put_decimal(out, degrees);
-    ns_put_text(out, " C");
-}
-
-/*
- * The same RSS file Main.lua writes, with the NIGHTSILK-OK mark its
- * scripts look for. Only letters, digits and plain punctuation go in, so
- * nothing needs escaping. Written only over a file that already exists.
- */
-static void write_ticker(void) {
-    const ns_reading *r = &st.now;
-    ns_out out;
-    ns_out text;
-    ns_u8 words[120];
-    ns_u32 size = 0;
-
-    if (!st.ticker || ns_plat_size(st.ticker_path, &size) != 0) {
-        return;
-    }
-    out.text = ns_xml_file;
-    out.at = 0;
-    out.capacity = NS_XML_SIZE - 2u;
-    text.text = words;
-    text.capacity = (ns_u32)sizeof(words);
-    ns_put_text(&out, "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<rss version=\"2.0\"><channel>"
-                      "<title>Xbox stats</title><link>http://127.0.0.1/</link>"
-                      "<description>NIGHTSILK-OK</description>");
-
-    text.at = 0;
-    ns_put_text(&text, "Now: ");
-    if ((r->have & 1u) != 0u) {
-        put_degrees(&text, "CPU ", r->degrees[0]);
-        put_degrees(&text, ", GPU ", r->degrees[1]);
-        put_degrees(&text, ", RAM ", r->degrees[2]);
-        put_degrees(&text, ", case ", r->degrees[3]);
-    }
-    if ((r->have & 2u) != 0u) {
-        ns_put_text(&text, (r->have & 1u) != 0u ? ", memory " : "memory ");
-        ns_put_decimal(&text, r->mem_used_mb);
-        ns_put_text(&text, " of ");
-        ns_put_decimal(&text, r->mem_total_mb);
-        ns_put_text(&text, " MB");
-    }
-    if ((r->have & 3u) == 0u) {
-        ns_put_text(&text, "no sensor readings");
-    }
-    put_item(&out, &text);
-
-    if ((r->have & 12u) != 0u) {
-        text.at = 0;
-        ns_put_text(&text, "Network: ");
-        if (st.have_speed) {
-            put_speed(&text, st.speed_tenths[0], 0);
-            ns_put_text(&text, " kB/s down, ");
-            put_speed(&text, st.speed_tenths[1], 0);
-            ns_put_text(&text, " kB/s up, ");
-        }
-        ns_put_text(&text, "since power on ");
-        ns_put_decimal(&text, add_capped(to_kb(r->net[0][0]) >> 10, to_kb(r->net[1][0]) >> 10));
-        ns_put_text(&text, " MB down, ");
-        ns_put_decimal(&text, add_capped(to_kb(r->net[0][1]) >> 10, to_kb(r->net[1][1]) >> 10));
-        ns_put_text(&text, " MB up");
-        put_item(&out, &text);
-    }
-
-    if (st.have_last) {
-        text.at = 0;
-        ns_put_text(&text, "Last game ");
-        ns_put_hex(&text, st.last_title, 8);
-        ns_put_text(&text, ": ");
-        ns_put_decimal(&text, st.last_seconds / 3600u);
-        ns_put_text(&text, " h ");
-        ns_put_number(&text, (st.last_seconds % 3600u) / 60u, 2);
-        ns_put_text(&text, " min");
-        if (st.last_peak[0] != 0u || st.last_peak[1] != 0u) {
-            put_degrees(&text, ", peak CPU ", st.last_peak[0]);
-            put_degrees(&text, ", GPU ", st.last_peak[1]);
-        }
-        put_item(&out, &text);
-    }
-    ns_put_text(&out, "</channel></rss>");
-    ns_end_line(&out, NS_XML_SIZE);
-
-    if (size == NS_XML_SIZE) {
-        (void)ns_plat_write_at(st.ticker_path, 0, ns_xml_file, NS_XML_SIZE);
-    } else {
-        (void)ns_plat_write_existing(st.ticker_path, ns_xml_file, NS_XML_SIZE);
-    }
-}
-
 /* ---- the loop ------------------------------------------------------------------------ */
 
 static void tick(void) {
     char image[NS_IMAGE_MAX];
-    int good_due;
+    ns_u32 slot;
 
     take_reading(image);
     work_out_speed();
-    look_at_program(image);
+    session_add(image);
 
-    if (st.home) {
-        if (st.session.active) {
-            session_end();
-        }
-    } else {
-        if (st.session.active && session_differs()) {
-            session_end();
-        }
-        if (!st.session.active) {
-            session_begin();
-        }
-        session_add();
+    /* Writing: only at two minutes after loading and each whole minute after. */
+    if (st.tick < NS_SLOT_FIRST || (st.tick - NS_SLOT_FIRST) % NS_GAME_EVERY != 0u) {
+        return;
     }
-
-    good_due = !st.good && NS_START_DELAY_MS + st.tick * NS_TICK_MS >= NS_GOOD_AFTER_MS;
-    if (st.home) {
-        if (good_due) {
-            ns_mark_good(st.boots);
-            st.good = 1;
-        }
-        while (st.pending_count != 0u) {
-            pending_write_one();
-        }
-        if (st.program_changed || st.tick % NS_HOME_EVERY == 0u) {
-            write_now();
-            write_ticker();
-        }
-    } else if (!st.game_wrote || st.tick - st.game_write_tick >= NS_GAME_EVERY) {
-        /* In a game: one write at most, then nothing for a minute. */
-        int wrote = 1;
-
-        if (good_due) {
-            ns_mark_good(st.boots);
-            st.good = 1;
-        } else if (st.pending_count != 0u) {
-            pending_write_one();
-        } else if (st.session.ticks >= NS_GAME_EVERY) {
-            session_write_running();
-        } else {
-            wrote = 0;
-        }
-        if (wrote) {
-            st.game_wrote = 1;
-            st.game_write_tick = st.tick;
-        }
+    slot = (st.tick - NS_SLOT_FIRST) / NS_GAME_EVERY;
+    if (slot == 0u) {
+        ns_mark_good(st.boots);
+    } else if (slot >= NS_NOW_SLOT && (slot - NS_NOW_SLOT) % NS_NOW_EVERY == 0u) {
+        write_now();
+    } else if (st.record) {
+        session_write();
     }
-    st.program_changed = 0;
 }
 
 int ns_run_stage2(void) {

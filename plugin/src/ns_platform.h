@@ -39,12 +39,6 @@ int ns_plat_image_name(char *buffer, ns_u32 capacity);
 /* ---- stage 2 ---------------------------------------------------------------- */
 
 /*
- * Replaces the contents of a file that already exists. Never makes a
- * file: non-zero if there is none.
- */
-int ns_plat_write_existing(const char *path, const void *buffer, ns_u32 length);
-
-/*
  * The 16-byte reply of the one temperature query (SMC command 0x07).
  * Non-zero if the reply is not an answer to that query.
  */
