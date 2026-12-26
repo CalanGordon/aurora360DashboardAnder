@@ -7,6 +7,10 @@ no Microsoft SDK.
 
 **Status: stage 2 of 3 built. Nothing here has run on a real console yet.**
 
+**On hold (27 December 2026):** the target console turned out to run the
+PeerPressure softmod, which has no DashLaunch and does not load DashLaunch
+plugins. The plugin as built here has nothing to load it on that console.
+
 | Stage | What it does | State |
 |---|---|---|
 | 1 | Loads, waits 30 seconds, writes one log line, exits | built and tested off-console; not yet run on a console |
