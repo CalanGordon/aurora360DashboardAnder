@@ -16,7 +16,7 @@ started again from a load-only stage.
 
 | Form | Stage | What it does | State |
 |---|---|---|---|
-| Sideload DLL | 1 | Loads with one game, waits 30 seconds, writes one log line, finishes | built and tested off-console; waiting for a console test |
+| Sideload DLL | 1 | Loads with one game, waits 30 seconds, writes one log line, finishes | first build was not loaded by PeerPressure on the console; second build (no execution info header) is waiting for a console test |
 | Sideload DLL | 2 | Temperatures, memory, network and game every 5 seconds; `games.txt` | logic built and tested; not yet adapted to the sideload form |
 | Sideload DLL | 3 | Aurora Lua scripts list past games from `games.txt` | not started |
 | DashLaunch plugin | 1, 2 | The same, loaded by DashLaunch | built and tested off-console; never run; kept as a record |
@@ -48,7 +48,9 @@ started again from a load-only stage.
 - `tests/emu/run_emu_stage1.py`, `tests/emu/run_emu.py` - the real PowerPC code of stage 1 and of stage 2 in the unicorn emulator
 - `tools/check_code.py`, `tools/check_xex.py` - checks on the finished code and file
 - `tools/ci.sh`, `.github/workflows/build.yml` - build and run everything; `STAGE` in `ci.sh` picks which stage the `.xex` is
-- `release/sideload-stage1/` - install steps, the sideload settings file and the test report
+- `release/sideload-stage1b/` - install steps, the sideload settings file and the test report of the current build
+- `release/sideload-stage1/` - the first sideload build's, which did not load
+- `tools/strip_exec_info.py` - takes the execution info header out of the `.xex` after `xex-link`
 - `release/stage1/`, `release/stage2/` - the DashLaunch form's install steps and test reports
 
 ## Building and testing

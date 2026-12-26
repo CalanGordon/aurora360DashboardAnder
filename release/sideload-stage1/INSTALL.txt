@@ -1,3 +1,9 @@
+*** SUPERSEDED (27 December 2026) ***
+PeerPressure did not load this build on the console: no notification and
+no Nightsilk folder. Use release/sideload-stage1b/ instead. The rest of
+this file is kept as a record.
+
+
 NIGHTSILK STATS - SIDELOAD STAGE 1 - INSTALL AND TEST
 =====================================================
 
