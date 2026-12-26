@@ -2,23 +2,28 @@
  * Nightsilk Stats - the Xbox 360 side: DllMain, the thread, and the
  * functions of ns_platform.h made from kernel calls.
  *
- * Every kernel call here is declared in the Xenon Forge headers
- * (src/sdk/include/xbox360, commit 336116a5). Imports of stage 1, all from
- * xboxkrnl.exe:
+ * Every call here is declared in the Xenon Forge headers
+ * (src/sdk/include/xbox360, commit 336116a5). The imports, from
+ * xboxkrnl.exe unless marked:
  *
  *   0x00D ExCreateThread              0x0DB NtFlushBuffersFile
  *   0x05A KeDelayExecutionThread      0x0E7 NtQueryFullAttributesFile
  *   0x084 KeQuerySystemTime           0x0F0 NtReadFile
  *   0x0CF NtClose                     0x0FF NtWriteFile
  *   0x0D2 NtCreateFile                0x1AF ExLoadedImageName (variable)
+ *   stage 2:
+ *   0x029 HalSendSMCMessage           0x209 NicGetStats
+ *   0x0C6 MmQueryStatistics           0x1CF XamGetCurrentTitleId (xam.xex)
  *
  * Read-only toward the system: nothing is hooked or patched, and the only
  * memory written is this module's own data and its thread's stack.
  */
 #include <xbox360/xboxkrnl.h>
+#include <xbox360/xam.h>
 
 #include "ns_core.h"
 #include "ns_platform.h"
+#include "ns_stage2.h"
 
 /* Values the headers leave out. */
 #define NS_FILE_LIST_DIRECTORY 0x0001u       /* same bit as FILE_READ_ACCESS */
@@ -235,12 +240,93 @@ int ns_plat_image_name(char *buffer, ns_u32 capacity) {
     return 0;
 }
 
+/* ---- ns_platform.h, stage 2 ------------------------------------------------------ */
+
+int ns_plat_write_existing(const char *path, const void *buffer, ns_u32 length) {
+    /* FILE_OVERWRITE empties a file that exists and fails if there is none. */
+    return ns_write(path, FILE_OVERWRITE, 0, buffer, length);
+}
+
+int ns_plat_temps(ns_u8 reply[16]) {
+    SMC_MESSAGE request;
+    SMC_MESSAGE answer;
+    ns_u32 index;
+
+    request.Command = 0;
+    answer.Command = 0;
+    for (index = 0; index < SMC_MESSAGE_LENGTH - 1u; index++) {
+        request.Data[index] = 0;
+        answer.Data[index] = 0;
+    }
+    /*
+     * The one query this plugin ever sends. The SMC answers it on every
+     * console; a query it does not know would never be answered.
+     */
+    request.Command = SMC_COMMAND_QUERY_TEMPERATURES;
+    HalSendSMCMessage(&request, &answer);
+    if (answer.Command != SMC_COMMAND_QUERY_TEMPERATURES) {
+        return 1;
+    }
+    reply[0] = answer.Command;
+    for (index = 0; index < SMC_MESSAGE_LENGTH - 1u; index++) {
+        reply[index + 1u] = answer.Data[index];
+    }
+    return 0;
+}
+
+int ns_plat_memory(ns_u32 *total, ns_u32 *title_free, ns_u32 *system_free) {
+    MM_STATISTICS statistics;
+    ns_u8 *bytes = (ns_u8 *)&statistics;
+    ns_u32 index;
+
+    for (index = 0; index < (ns_u32)sizeof(statistics); index++) {
+        bytes[index] = 0;
+    }
+    statistics.Length = (ULONG)sizeof(statistics);
+    if (!NT_SUCCESS(MmQueryStatistics(&statistics))) {
+        return 1;
+    }
+    *total = (ns_u32)statistics.TotalPhysicalPages;
+    *title_free = (ns_u32)statistics.TitleAvailablePages;
+    *system_free = (ns_u32)statistics.SystemAvailablePages;
+    return 0;
+}
+
+int ns_plat_net(ns_u32 device, ns_u32 received[2], ns_u32 sent[2]) {
+    NIC_STATS statistics;
+    ns_u8 *bytes = (ns_u8 *)&statistics;
+    ULONGLONG total = 0;
+    ns_u32 index;
+
+    for (index = 0; index < (ns_u32)sizeof(statistics); index++) {
+        bytes[index] = 0;
+    }
+    /* What the function returns is not stated in the headers, so it is not used. */
+    (void)NicGetStats(device == 1u ? NIC_DEVICE_EMAC : NIC_DEVICE_WIRELESS, &statistics);
+    for (index = 0; index < (ns_u32)NicFrameClassCount; index++) {
+        total += statistics.RecvBytes[index];
+    }
+    received[0] = (ns_u32)(total >> 32);
+    received[1] = (ns_u32)total;
+    sent[0] = (ns_u32)(statistics.XmitBytes >> 32);
+    sent[1] = (ns_u32)statistics.XmitBytes;
+    return 0;
+}
+
+int ns_plat_title(ns_u32 *title) {
+    *title = (ns_u32)XamGetCurrentTitleId();
+    return 0;
+}
+
 /* ---- the module ----------------------------------------------------------------- */
 
 VOID ns_thread_main(PVOID StartContext) {
     (void)StartContext;
-    (void)ns_run_stage1();
-    /* Returning ends the thread. The module stays loaded and does nothing. */
+    (void)ns_run_stage2();
+    /*
+     * Reached only when the start-up checks said stop. Returning ends the
+     * thread; the module stays loaded and does nothing.
+     */
 }
 
 BOOL DllMain(HANDLE Module, DWORD Reason, PVOID Reserved) {

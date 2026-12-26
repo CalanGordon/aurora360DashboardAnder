@@ -72,12 +72,18 @@ host_tests_sanitized() {
 	"$CLANG" -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all \
 		-Iplugin/src tests/host/test_stage1.c plugin/src/ns_core.c -o "$B/host_tests_sanitized"
 	"$B/host_tests_sanitized"
+	"$CLANG" -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all \
+		-Iplugin/src tests/host/test_stage2.c plugin/src/ns_core.c plugin/src/ns_stage2.c -o "$B/host_tests2_sanitized"
+	"$B/host_tests2_sanitized"
 }
 
 host_tests_optimized() {
 	"$HOSTCC" -std=c11 -O2 -Wall -Wextra -Werror \
 		-Iplugin/src tests/host/test_stage1.c plugin/src/ns_core.c -o "$B/host_tests_optimized"
 	"$B/host_tests_optimized"
+	"$HOSTCC" -std=c11 -O2 -Wall -Wextra -Werror \
+		-Iplugin/src tests/host/test_stage2.c plugin/src/ns_core.c plugin/src/ns_stage2.c -o "$B/host_tests2_optimized"
+	"$B/host_tests2_optimized"
 }
 
 compile_plugin() {
@@ -85,7 +91,7 @@ compile_plugin() {
 	local flags="$target -O2 -ffreestanding -fno-builtin -msoft-float -fno-stack-protector \
  -ffunction-sections -fdata-sections -Wall -Wextra -I$SDK/include -Iplugin/src"
 	rm -f "$B"/*.o
-	for source in ns_core ns_x360 ns_rt; do
+	for source in ns_core ns_stage2 ns_x360 ns_rt; do
 		"$CLANG" $flags -c "plugin/src/$source.c" -o "$B/$source.o"
 	done
 	# Our thread entry, Xenon Forge's DLL entry (_start calls DllMain) and its import stubs.

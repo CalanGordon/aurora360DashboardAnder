@@ -7,29 +7,23 @@
  */
 #include "ns_core.h"
 #include "ns_platform.h"
+#include "ns_text.h"
 
-/* ---- writing text into a fixed buffer ---------------------------------- */
+/* ---- writing text into a fixed buffer (ns_text.h) ---------------------------- */
 
-typedef struct ns_out {
-    ns_u8 *text;
-    ns_u32 at;
-    ns_u32 capacity;
-} ns_out;
-
-static void put_char(ns_out *out, char c) {
+void ns_put_char(ns_out *out, char c) {
     if (out->at < out->capacity) {
         out->text[out->at++] = (ns_u8)c;
     }
 }
 
-static void put_text(ns_out *out, const char *text) {
+void ns_put_text(ns_out *out, const char *text) {
     while (*text != 0) {
-        put_char(out, *text++);
+        ns_put_char(out, *text++);
     }
 }
 
-/* The lowest `digits` decimal digits of `value`, zero padded. */
-static void put_number(ns_out *out, ns_u32 value, ns_u32 digits) {
+void ns_put_number(ns_out *out, ns_u32 value, ns_u32 digits) {
     char reversed[10];
     ns_u32 count = 0;
 
@@ -41,15 +35,59 @@ static void put_number(ns_out *out, ns_u32 value, ns_u32 digits) {
         value /= 10u;
     }
     while (count > 0u) {
-        put_char(out, reversed[--count]);
+        ns_put_char(out, reversed[--count]);
     }
 }
 
-/* Fills the rest of a `size`-byte line with spaces and ends it with CR LF. */
-static void end_line(ns_out *out, ns_u32 size) {
+void ns_put_decimal(ns_out *out, ns_u32 value) {
+    ns_u32 digits = 1;
+    ns_u32 rest = value;
+
+    while (rest >= 10u) {
+        rest /= 10u;
+        digits++;
+    }
+    ns_put_number(out, value, digits);
+}
+
+void ns_put_hex(ns_out *out, ns_u32 value, ns_u32 digits) {
+    if (digits > 8u) {
+        digits = 8u;
+    }
+    while (digits > 0u) {
+        ns_u32 nibble = (value >> ((digits - 1u) * 4u)) & 15u;
+
+        ns_put_char(out, (char)(nibble < 10u ? '0' + (char)nibble : 'A' + (char)(nibble - 10u)));
+        digits--;
+    }
+}
+
+void ns_put_time(ns_out *out, const ns_time *when) {
+    ns_time zero;
+
+    if (when == 0) {
+        zero.year = zero.month = zero.day = 0;
+        zero.hour = zero.minute = zero.second = 0;
+        when = &zero;
+    }
+    ns_put_number(out, when->year, 4);
+    ns_put_char(out, '-');
+    ns_put_number(out, when->month, 2);
+    ns_put_char(out, '-');
+    ns_put_number(out, when->day, 2);
+    ns_put_char(out, ' ');
+    ns_put_number(out, when->hour, 2);
+    ns_put_char(out, ':');
+    ns_put_number(out, when->minute, 2);
+    ns_put_char(out, ':');
+    ns_put_number(out, when->second, 2);
+}
+
+void ns_end_line(ns_out *out, ns_u32 size) {
     while (out->at < size - 2u) {
         out->text[out->at++] = (ns_u8)' ';
     }
+    out->at = size;
     out->text[size - 2u] = (ns_u8)'\r';
     out->text[size - 1u] = (ns_u8)'\n';
 }
@@ -125,11 +163,11 @@ void ns_boot_format(ns_u8 out[NS_BOOT_SIZE], ns_u32 fails, ns_u32 boots) {
     line.text = out;
     line.at = 0;
     line.capacity = NS_BOOT_SIZE - 2u;
-    put_text(&line, "NSBOOT1 fails=");
-    put_number(&line, fails > 9u ? 9u : fails, 1);
-    put_text(&line, " boots=");
-    put_number(&line, boots % 1000000u, 6);
-    end_line(&line, NS_BOOT_SIZE);
+    ns_put_text(&line, "NSBOOT1 fails=");
+    ns_put_number(&line, fails > 9u ? 9u : fails, 1);
+    ns_put_text(&line, " boots=");
+    ns_put_number(&line, boots % 1000000u, 6);
+    ns_end_line(&line, NS_BOOT_SIZE);
 }
 
 static int is_digit(ns_u8 c) {
@@ -170,40 +208,33 @@ int ns_boot_parse(const ns_u8 *text, ns_u32 length, ns_u32 *fails, ns_u32 *boots
 
 /* ---- log.txt ---------------------------------------------------------------- */
 
-void ns_log_format(ns_u8 out[NS_LOG_LINE], ns_u32 boots, const ns_time *when, const char *image) {
+static void log_format(ns_u8 *out, ns_u32 boots, const ns_time *when, const char *what, const char *image) {
     ns_out line;
-    ns_time zero;
 
-    if (when == 0) {
-        zero.year = zero.month = zero.day = 0;
-        zero.hour = zero.minute = zero.second = 0;
-        when = &zero;
-    }
     line.text = out;
     line.at = 0;
     line.capacity = NS_LOG_LINE - 2u;
-    put_char(&line, '#');
-    put_number(&line, boots % 1000000u, 6);
-    put_char(&line, ' ');
-    put_number(&line, when->year, 4);
-    put_char(&line, '-');
-    put_number(&line, when->month, 2);
-    put_char(&line, '-');
-    put_number(&line, when->day, 2);
-    put_char(&line, ' ');
-    put_number(&line, when->hour, 2);
-    put_char(&line, ':');
-    put_number(&line, when->minute, 2);
-    put_char(&line, ':');
-    put_number(&line, when->second, 2);
-    put_text(&line, "Z NS stage");
-    put_number(&line, NS_STAGE, 1);
-    put_text(&line, " ok img=");
+    ns_put_char(&line, '#');
+    ns_put_number(&line, boots % 1000000u, 6);
+    ns_put_char(&line, ' ');
+    ns_put_time(&line, when);
+    ns_put_text(&line, what);
     while (image != 0 && *image != 0) {
         char c = *image++;
-        put_char(&line, (c >= ' ' && c <= '~') ? c : '?');
+        ns_put_char(&line, (c >= ' ' && c <= '~') ? c : '?');
     }
-    end_line(&line, NS_LOG_LINE);
+    ns_end_line(&line, NS_LOG_LINE);
+}
+
+void ns_log_format(ns_u8 out[NS_LOG_LINE], ns_u32 boots, const ns_time *when, const char *image) {
+    log_format(out, boots, when, "Z NS stage1 ok img=", image);
+}
+
+void ns_log_format2(ns_u8 out[NS_LOG_LINE], ns_u32 boots, const ns_time *when, ns_u32 off, const char *image) {
+    char what[] = "Z NS stage2 ok off=0 img=";
+
+    what[19] = (char)((off & 15u) < 10u ? '0' + (char)(off & 15u) : 'A' + (char)((off & 15u) - 10u));
+    log_format(out, boots, when, what, image);
 }
 
 /* ---- the thread ---------------------------------------------------------------- */
@@ -211,7 +242,7 @@ void ns_log_format(ns_u8 out[NS_LOG_LINE], ns_u32 boots, const ns_time *when, co
 /* A whole fresh log.txt is built here before it is written in one go. */
 static ns_u8 ns_log_file[NS_LOG_SIZE];
 
-static void write_log_line(ns_u32 boots) {
+void ns_write_log_line(ns_u32 boots, int stage, ns_u32 off) {
     ns_u8 line[NS_LOG_LINE];
     char image[100];
     ns_time now;
@@ -232,7 +263,11 @@ static void write_log_line(ns_u32 boots) {
         ns_unix_to_time(seconds, &now);
         when = &now;
     }
-    ns_log_format(line, boots, when, image);
+    if (stage == 1) {
+        ns_log_format(line, boots, when, image);
+    } else {
+        ns_log_format2(line, boots, when, off, image);
+    }
 
     /* The usual case: the file is the right size, so change one line in place. */
     if (ns_plat_size(NS_PATH_LOG, &size) == 0 && size == NS_LOG_SIZE) {
@@ -253,7 +288,7 @@ static void write_log_line(ns_u32 boots) {
     (void)ns_plat_write_all(NS_PATH_LOG, ns_log_file, NS_LOG_SIZE);
 }
 
-int ns_run_stage1(void) {
+int ns_start(ns_u32 *boots_out) {
     ns_u8 boot[NS_BOOT_SIZE + 1u];
     ns_u32 got = 0;
     ns_u32 size = 0;
@@ -292,17 +327,33 @@ int ns_run_stage1(void) {
         /* Without a saved count there is no guard, so stop here. */
         return NS_RUN_GUARD_WRITE;
     }
+    *boots_out = boots;
+    return NS_RUN_OK;
+}
 
+void ns_mark_good(ns_u32 boots) {
+    ns_u8 boot[NS_BOOT_SIZE];
+
+    ns_boot_format(boot, 0, boots);
+    if (ns_plat_write_at(NS_PATH_BOOT, 0, boot, NS_BOOT_SIZE) != 0) {
+        (void)ns_plat_write_all(NS_PATH_BOOT, boot, NS_BOOT_SIZE);
+    }
+}
+
+int ns_run_stage1(void) {
+    ns_u32 boots = 0;
+    int result = ns_start(&boots);
+
+    if (result != NS_RUN_OK) {
+        return result;
+    }
     /* The one job of stage 1. Any failure inside is skipped. */
-    write_log_line(boots);
+    ns_write_log_line(boots, 1, 0);
 
     /* Still running two minutes after loading: this start was good. */
     if (ns_plat_sleep_ms(NS_GOOD_AFTER_MS - NS_START_DELAY_MS) != 0) {
         return NS_RUN_INTERRUPTED;
     }
-    ns_boot_format(boot, 0, boots);
-    if (ns_plat_write_at(NS_PATH_BOOT, 0, boot, NS_BOOT_SIZE) != 0) {
-        (void)ns_plat_write_all(NS_PATH_BOOT, boot, NS_BOOT_SIZE);
-    }
+    ns_mark_good(boots);
     return NS_RUN_OK;
 }

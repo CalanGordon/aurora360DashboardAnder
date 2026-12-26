@@ -36,4 +36,30 @@ int ns_plat_write_at(const char *path, ns_u32 offset, const void *buffer, ns_u32
 /* The kernel's name of the running program, NUL-terminated. */
 int ns_plat_image_name(char *buffer, ns_u32 capacity);
 
+/* ---- stage 2 ---------------------------------------------------------------- */
+
+/*
+ * Replaces the contents of a file that already exists. Never makes a
+ * file: non-zero if there is none.
+ */
+int ns_plat_write_existing(const char *path, const void *buffer, ns_u32 length);
+
+/*
+ * The 16-byte reply of the one temperature query (SMC command 0x07).
+ * Non-zero if the reply is not an answer to that query.
+ */
+int ns_plat_temps(ns_u8 reply[16]);
+
+/* Memory, in pages as the kernel counts them. */
+int ns_plat_memory(ns_u32 *total, ns_u32 *title_free, ns_u32 *system_free);
+
+/*
+ * Bytes received and sent since power-on by one network device (1 wired,
+ * 2 wireless), each as the two halves of a 64-bit count, high half first.
+ */
+int ns_plat_net(ns_u32 device, ns_u32 received[2], ns_u32 sent[2]);
+
+/* The title id of the running program, 0 for none. */
+int ns_plat_title(ns_u32 *title);
+
 #endif

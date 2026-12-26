@@ -9,7 +9,7 @@ Checks: it is a XEX2, a DLL and not a title, with 4 KB pages, at the load
 address asked for; its entry point is the linked image's; the image inside
 is a PowerPC PE whose code and data are byte for byte the linked image's
 (the import stubs aside, which xex-link rewrites); and it imports exactly
-the functions stage 1 needs and nothing else.
+the functions the plugin needs and nothing else.
 """
 
 import os
@@ -24,9 +24,12 @@ MODULE_FLAGS = {0x01: "TITLE", 0x02: "EXPORTS_TO_TITLE", 0x04: "SYSTEM_DEBUGGER"
 IMAGE_FLAG_SMALL_PAGES = 0x10000000
 
 EXPECTED_IMPORTS = """
+xam.xex 0x01cf function
 xboxkrnl.exe 0x000d function
+xboxkrnl.exe 0x0029 function
 xboxkrnl.exe 0x005a function
 xboxkrnl.exe 0x0084 function
+xboxkrnl.exe 0x00c6 function
 xboxkrnl.exe 0x00cf function
 xboxkrnl.exe 0x00d2 function
 xboxkrnl.exe 0x00db function
@@ -34,6 +37,7 @@ xboxkrnl.exe 0x00e7 function
 xboxkrnl.exe 0x00f0 function
 xboxkrnl.exe 0x00ff function
 xboxkrnl.exe 0x01af variable
+xboxkrnl.exe 0x0209 function
 """.split("\n")
 
 
@@ -74,7 +78,7 @@ def main():
     check(0x90000000 <= load_address and load_address + image_size <= 0xA0000000,
           "the image is not inside the system modules' range 0x90000000-0x9FFFFFFF")
     check(image_flags & IMAGE_FLAG_SMALL_PAGES, "the 4 KB pages flag is not set")
-    check(image_size % 0x1000 == 0 and 0 < image_size <= 0x20000, "odd image size %#x" % image_size)
+    check(image_size % 0x1000 == 0 and 0 < image_size <= 0x40000, "odd image size %#x" % image_size)
 
     entry = optional.get(0x00010100)
     base_header = optional.get(0x00010201)
