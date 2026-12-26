@@ -1,0 +1,141 @@
+NIGHTSILK STATS - STAGE 1 - INSTALL AND TEST
+============================================
+
+Stage 1 only proves that loading the plugin is safe. It loads, waits 30
+seconds, writes one line to a log file, waits until two minutes have
+passed, and stops. It reads no sensors yet.
+
+THIS FILE HAS NOT RUN ON A REAL XBOX 360. See "What was tested" at the end.
+
+File:    NightsilkStats.xex   (28,672 bytes)
+SHA-256: 52f4ce6c57d6964a07a48c7e5fa109f67edf228f398f63d46e7d21d94b4a767c
+
+
+WHAT YOU NEED
+  - A USB stick the console can read (FAT32).
+  - A way to edit launch.ini: a PC, or DashLaunch's own settings program.
+
+
+BEFORE YOU CHANGE ANYTHING
+  1. Find the launch.ini your console uses. DashLaunch takes the first
+     one it finds, in this order: USB, hard drive, memory unit, flash.
+     (Source: the DashLaunch readme, version 2.27. I could not confirm
+     the order for your exact version.)
+  2. Make two copies of it:
+       - next to the original, named launch.before-nightsilk.ini
+       - on your PC
+     Do NOT leave a file called launch.ini in the top folder of the USB
+     stick unless you mean to: DashLaunch would use that one instead.
+  3. Open launch.ini and look for this line under [Settings]:
+       fatalfreeze = false
+     With false, a fatal error restarts or powers off the console rather
+     than leaving it frozen. If yours says true, consider changing it
+     for this test. (Source: the comments in launch.ini itself.)
+
+
+INSTALL
+  1. Copy NightsilkStats.xex to the top folder of the USB stick.
+  2. In launch.ini, under [Plugins], put this in the first empty slot.
+     If plugin1 is in use and plugin2 is empty:
+       plugin2 = Usb:\NightsilkStats.xex
+     Change nothing else. Leave your other plugins as they are.
+  3. Put the stick in the console and switch the console fully off and
+     on again (not just a restart of Aurora).
+  4. Let Aurora sit for three minutes. Do not start a game yet.
+
+
+CHECK IT WORKED
+  In Aurora's file manager open Hdd1:\Nightsilk\ . You should see:
+
+    boot.txt   32 bytes, containing:
+                 NSBOOT1 fails=0 boots=000001
+
+    log.txt    4,096 bytes. It is 32 lines long and mostly blank. The
+               second line should look like this:
+                 #000001 2026-12-27 09:15:42Z NS stage1 ok img=\Device\...
+
+  The time is UTC, not your local time. "img=" is the kernel's name for
+  the program that was running, normally Aurora.
+
+  PLEASE SEND ME the whole "#000001" line. I need the img= part to find
+  Aurora's folder in stage 2.
+
+  Then try, in this order, checking the console still behaves normally:
+    a. Start a game, play a minute, go back to Aurora.
+    b. Switch off and on twice more. Each start adds one line
+       (#000002, #000003) and boot.txt counts up.
+    c. Leave the stick in for a normal session.
+
+  If the folder never appears: the console did not load the plugin, or
+  the plugin could not reach the hard drive. Nothing else was changed.
+  Tell me, and tell me whether your other plugins still work.
+
+
+IF SOMETHING GOES WRONG
+  The console freezes, shows a black screen or restarts by itself:
+    1. Hold the power button until it switches off.
+    2. PULL THE USB STICK OUT.
+    3. Switch on. With the stick out there is no plugin file to load.
+    4. Put your launch.before-nightsilk.ini back as launch.ini.
+
+  It still will not start with the stick out:
+    This should not be the plugin, because nothing of it is on the
+    console except three small text files. Copy your backup to the top
+    folder of a USB stick, named launch.ini, with no NightsilkStats.xex
+    on the stick. DashLaunch should then use that file.
+    (Same source and same caveat as the search order above.)
+
+  I could NOT find a documented "start without plugins" button or
+  setting in DashLaunch. Forum posts mention pressing eject after power,
+  but they disagree with each other and I could not confirm it, so do
+  not rely on it. The wiki page that might settle it sits behind a
+  security check I could not pass.
+
+
+SWITCHING IT OFF WITHOUT REMOVING IT
+  Make an empty file called off.txt in Hdd1:\Nightsilk\ . From the next
+  start the plugin does nothing. Delete off.txt to switch it back on.
+
+
+THE BOOT GUARD
+  Each start is counted in boot.txt and the count is cleared once the
+  console has been on for two minutes. After two starts in a row that did
+  not reach two minutes, the plugin does nothing at all.
+
+  This also triggers if YOU switch the console off twice in a row between
+  30 seconds and two minutes after switching on. To reset it, delete
+  boot.txt.
+
+
+REMOVING IT
+  1. Delete the plugin2 line from launch.ini (or restore your backup).
+  2. Delete NightsilkStats.xex from the stick.
+  3. Delete the folder Hdd1:\Nightsilk\ .
+
+
+WHAT WAS TESTED (all on GitHub's computers, none on a console)
+  - The logic, against a pretend console: first boot, 100 boots in a row,
+    missing hard drive, off.txt, damaged boot.txt and log.txt, two failed
+    starts, failed file writes, no clock, odd program names.
+    502,027 checks passed, also under a memory-error detector.
+  - The real PowerPC code from the .xex, run in the unicorn emulator
+    against a pretend kernel: the same situations, 9 of 9 passed. It
+    wrote no memory outside its own data and stack, touched no file
+    outside Hdd1:\Nightsilk\ , and touched nothing for the first 30 s.
+  - Every instruction in the file: no floating point, no vector code, no
+    atomics, no system instructions, no use of the system's registers.
+  - Xenon Forge's "reservations" check: passed.
+  - The finished .xex: a DLL, 4 KB pages, load address 0x98C40000, and
+    exactly 10 imports from xboxkrnl.exe (9 functions, 1 variable).
+
+WHAT WAS NOT TESTED
+  - Whether a real console and DashLaunch load this file at all. It is
+    unsigned and built without Microsoft's tools.
+  - Whether address 0x98C40000 is free on your console. If it is taken I
+    expect the load to fail cleanly, but that is an expectation.
+  - The real kernel. The pretend one follows the Xenon Forge headers.
+  - The 64-bit register saves in the two entry stubs (Xenon Forge's own
+    code). The emulator could not run a 64-bit CPU in 32-bit mode, so for
+    the emulated run only they were swapped for 32-bit saves.
+  - Loading from Usb: at boot. If the stick is not ready when DashLaunch
+    loads plugins, the plugin will simply not load.

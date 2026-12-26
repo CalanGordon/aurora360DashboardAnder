@@ -1,0 +1,10 @@
+PASS  versions
+PASS  host_tests_sanitized
+PASS  host_tests_optimized
+PASS  compile_plugin
+PASS  link_plugin
+PASS  reservations
+PASS  check_code
+PASS  pack_xex
+PASS  check_xex
+PASS  emulation

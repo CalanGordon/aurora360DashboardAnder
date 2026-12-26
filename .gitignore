@@ -14,3 +14,6 @@ gitkey.rtf
 /tools/venv/
 /tools/xenon-forge/
 __pycache__/
+
+# The tested .xex is copied here from the ci-results branch, not kept in main
+/release/**/*.xex
