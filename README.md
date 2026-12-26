@@ -5,12 +5,12 @@ system stats while games run, for the Nightsilk Aurora scripts. Built with
 open-source tools only (clang, LLD and [Xenon Forge](https://github.com/landaire/xenon-forge));
 no Microsoft SDK.
 
-**Status: stage 1 of 3. Nothing here has run on a real console yet.**
+**Status: stage 2 of 3 built. Nothing here has run on a real console yet.**
 
 | Stage | What it does | State |
 |---|---|---|
-| 1 | Loads, waits 30 seconds, writes one log line, exits | built and tested off-console |
-| 2 | Temperatures, memory, network and game every 5 seconds; `games.txt`, `now.txt` | not started |
+| 1 | Loads, waits 30 seconds, writes one log line, exits | built and tested off-console; console test under way |
+| 2 | Temperatures, memory, network and game every 5 seconds; `games.txt`, `now.txt` | built and tested off-console |
 | 3 | Aurora Lua scripts list past games from `games.txt` | not started |
 
 ## Safety rules the plugin keeps
@@ -23,16 +23,22 @@ no Microsoft SDK.
   After two in a row the plugin does nothing until `boot.txt` is deleted.
 - A file called `off.txt` in `Hdd1:\Nightsilk\` switches it off.
 - Integer maths only, no compiler atomics, fixed-size files.
+- The only SMC message ever sent is the temperature query, 0x07.
+- Each sensor's first call is marked in `sens.txt` beforehand; a call that
+  never returns switches that sensor off at the next start.
+- During a game: at most one write of 160 bytes a minute.
 
 ## Layout
 
-- `plugin/src/ns_core.c` - the logic, plain C that also builds on a PC
+- `plugin/src/ns_core.c` - start-up, boot guard and log; plain C that also builds on a PC
+- `plugin/src/ns_stage2.c` - readings, sessions and the files; also plain C
 - `plugin/src/ns_x360.c` - `DllMain`, the thread and the kernel calls
 - `plugin/xex.toml` - load address and flags for `xex-link`
 - `tests/host/` - the logic against a pretend console
 - `tests/emu/run_emu.py` - the real PowerPC code in the unicorn emulator
 - `tools/check_code.py`, `tools/check_xex.py` - checks on the finished code and file
 - `tools/ci.sh`, `.github/workflows/build.yml` - build and run everything
+- `release/stage1/`, `release/stage2/` - install steps and test reports
 
 ## Building and testing
 

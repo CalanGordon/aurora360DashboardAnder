@@ -1,0 +1,179 @@
+NIGHTSILK STATS - STAGE 2 - INSTALL AND TEST
+============================================
+
+Stage 2 is the recorder. Every 5 seconds it reads the temperatures,
+memory, network counters and which program is running, and keeps small
+files of fixed size in Hdd1:\Nightsilk\ .
+
+DO NOT INSTALL THIS UNTIL STAGE 1 HAS RUN CLEANLY ON YOUR CONSOLE.
+THIS FILE HAS NOT RUN ON A REAL XBOX 360. See "What was tested" at the end.
+
+File:    NightsilkStats.xex   (45,056 bytes)
+SHA-256: 31718b8153d5a015631da1bcaf4c54ecc67bc7c84f578d60f1b16b0b818c9c50
+
+
+INSTALL
+  It installs exactly like stage 1 and uses the same launch.ini line.
+  1. Keep your launch.ini backup from stage 1.
+  2. On the USB stick, replace NightsilkStats.xex with this one.
+  3. Leave the line as it is:
+       plugin2 = Usb:\NightsilkStats.xex
+  4. Switch the console fully off and on. Leave it in Aurora for three
+     minutes before starting a game.
+  Everything in the stage 1 notes about backing up, the crash settings
+  and pulling the stick out still applies.
+
+
+THE FILES IT KEEPS   (all in Hdd1:\Nightsilk\ , none of them ever grows)
+  boot.txt    32 bytes    the boot guard, as in stage 1
+  log.txt     4,096       one line per start; now says "stage2 ok off=0"
+  sens.txt    32          which sensors are in use (see below)
+  games.txt   32,000      the last 200 play sessions, one line each
+  now.txt     640         the latest reading, 8 short lines
+
+  It also rewrites Aurora's own ticker file,
+  Aurora\Plugins\WebRoot\nightsilk.xml, every 15 seconds while Aurora is
+  on screen, but ONLY if that file already exists. It never creates it.
+  The file exists once you have chosen "Show stats along the bottom" in
+  your System Monitor script.
+
+
+FIRST CHECK: IN AURORA, AFTER THREE MINUTES
+  1. sens.txt should read:
+       NSSENS1 try=0 off=0 ok=F
+     "ok=F" means all four sensors answered. Anything else, send it to me.
+  2. Open now.txt. It looks like this:
+       NSNOW1 #000004 2026-12-27 09:20:15Z up=180 s
+       title=FFFF0055 home=1 aurora=1 ticker=0
+       img=\Device\Harddisk0\Partition1\Aurora\Aurora.xex
+       temp cpu=052.3 gpu=048.1 ram=045.0 case=038.2 fan=035
+       smc=07 4D 34 1A 30 00 2D 33 26 23 00 00 00 00 00 00
+       mem used=0212 total=0512 MB pages=00020000,0000B200,00000BB8
+       net wired rx=000012345 tx=000001234 kB wifi none
+       sensors off=0 games=1 next=000001
+  3. At the same moment open System Monitor > Right now in Aurora and
+     compare:
+       - Do cpu, gpu, ram and case match Aurora's CPU, GPU, RAM and BRD?
+         The ORDER of the four is my best reading of the headers, not a
+         confirmed fact. If two are swapped, tell me which.
+       - Does "mem used" roughly match Aurora's memory figure? It may
+         not: the two can count differently. Tell me both numbers.
+       - Line 2 should say home=1 aurora=1. If it says home=0 while you
+         are sitting in Aurora, the plugin has not recognised Aurora and
+         will log it as a game. Send me the "img=" line.
+  PLEASE SEND ME the whole of now.txt and what Aurora showed.
+
+
+SECOND CHECK: A GAME
+  1. Play any game for at least five minutes, then return to Aurora.
+  2. Open games.txt. Line 2 (the first line is blank) should look like:
+       G1|000001|4D5307E6|2026-12-27 09:31:05|000325|E|061 068|058 066|049 052|040 041|0301 0512|000004512|000000311|Harddisk0\Partition1\Games\Halo 3\default.xex
+     Fields, separated by | :
+       G1          format version
+       000001      session number
+       4D5307E6    the game's title id
+       date time   when it started, UTC (not your local time)
+       000325      how long, in seconds
+       E           E = ended normally, R = was still running (power cut)
+       061 068     CPU: average and peak, degrees C
+       058 066     GPU
+       049 052     memory chips
+       040 041     case
+       0301 0512   peak memory used and total, MB
+       000004512   kB received over the network during the session
+       000000311   kB sent
+       the rest    the end of the game's path
+  3. Check the console behaved normally in the game: no stutter you
+     would not normally see, no freeze on starting or leaving it.
+  PLEASE SEND ME that line.
+
+  Real game names come in stage 3, from Aurora's own game list.
+
+
+WHAT IT DOES AND DOES NOT DO
+  - During a game it writes at most 160 bytes to the hard drive once a
+    minute. now.txt and the ticker are only updated while you are NOT in
+    a game.
+  - A session shorter than one minute is not recorded.
+  - If the power goes during a game, the line stays marked R and is at
+    most a minute out of date.
+  - Any program that is not Aurora or the official dashboard counts as a
+    game, including XeXMenu and DashLaunch's own program.
+  - Network figures are whatever the console's network driver counts,
+    wired plus wireless. I could not confirm exactly what it includes.
+  - Times are UTC.
+
+
+SENSOR SAFETY (sens.txt)
+  The first time each sensor is used, the plugin first writes its number
+  into sens.txt ("try=1" temperatures, 2 memory, 3 wired network,
+  4 wireless). If the console freezes or dies inside that call, the
+  number is still there at the next start, and the plugin switches that
+  one sensor off for good instead of trying it again. So:
+
+    The console freezes about 30 seconds after power-on:
+      1. Hold the power button until it is off, then switch on again.
+      2. The plugin should now skip that sensor. sens.txt will show it,
+         for example "off=1" for temperatures.
+      3. Tell me. Do not delete sens.txt.
+    It freezes like that twice in a row:
+      The boot guard then stops the plugin completely (boot.txt says
+      fails=2). Nothing more will happen until you delete boot.txt.
+    If in doubt, pull the USB stick out. With the stick out there is
+    nothing to load.
+
+  To make it try every sensor again, delete sens.txt.
+  off.txt still switches the whole plugin off, as in stage 1.
+
+
+REMOVING IT
+  As in stage 1: clear the plugin2 line, delete the file from the stick,
+  delete Hdd1:\Nightsilk\ . If the ticker was on, use your System Monitor
+  script's "Put Aurora's own ticker back".
+
+
+WHAT WAS TESTED (all on GitHub's computers, none on a console)
+  This exact file was built and checked by GitHub run of commit 3870cc8.
+  All 10 steps passed (TEST-REPORT.txt has the output):
+  - The logic, built for a PC against a pretend console: 334,973 checks
+    passed, with and without memory-error detection. It covers Aurora
+    only, a game and back, sessions back to back, more than 200 sessions
+    (the file wraps round), a missing drive, off.txt, two failed starts,
+    each sensor failing or never answering, damaged and wrong-sized
+    files, failed writes, and 400 random power-ons with power cuts.
+    On every run it checks: nothing before 30 seconds, no file changes
+    size, and in a game no more than one write of 160 bytes a minute.
+  - The real PowerPC code in the unicorn emulator with a pretend kernel:
+    9 of 9 scenarios passed (1,044 checks), including a temperature
+    query that never returns and a 45-minute game. Any write outside the
+    plugin's own memory, any other SMC command and any file outside its
+    folder (bar Aurora's ticker) would have failed the run. The thread
+    used 1,680 bytes of its 65,536-byte stack.
+    The emulator's CPU is 32-bit, so the 64-bit register saves in the
+    two entry stubs were swapped for 32-bit ones for that run only.
+  - The code: 5,201 instructions, integer only, none of the reserved
+    atomic instructions (Xenon Forge "reservations" check passed).
+  - The .xex: DLL flag, 4 KB pages, load address 0x98C40000, and exactly
+    14 imports: the 10 from stage 1 plus HalSendSMCMessage,
+    MmQueryStatistics, NicGetStats and XamGetCurrentTitleId.
+
+WHAT WAS NOT TESTED
+  - Anything on a real console, including everything listed as untested
+    for stage 1 (loading at all, the load address, the real kernel).
+  - The four sensor calls against a real kernel. Their names, numbers
+    and data layouts come from the Xenon Forge headers, and the pretend
+    kernel in the tests was written from the same headers, so a mistake
+    in the headers would pass every test here.
+  - Which temperature is which. The headers only establish the third
+    (memory chips). CPU, GPU, memory, case is the believed order.
+  - How the kernel counts memory pages. The plugin works out the page
+    size from the total, expecting 512 MB.
+  - What the network call returns, and what it does on a console with no
+    wireless adapter. The first call of each is guarded by sens.txt.
+  - Asking for temperatures at the same moment as Aurora or DashLaunch.
+    Both already do this themselves, so the kernel must cope with more
+    than one caller, but I have not seen it.
+  - That a plugin loaded at start-up may use xam.xex (for the title id).
+    Other DashLaunch plugins do; this one has not been tried.
+  - Whether Aurora's ticker picks up the file more often than it did
+    with your script alone.
