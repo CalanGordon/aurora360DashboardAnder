@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Checks the finished NightsilkStats.xex.
 
-    check_xex.py <file.xex> <file.elf> <imports.txt> <load address>
+    check_xex.py <file.xex> <file.elf> <imports.txt> <load address> <stage>
 
 imports.txt is the output of `xex-link imports <file.xex>`.
 
-Checks: it is a XEX2, a DLL and not a title, with 4 KB pages, at the load
-address asked for; its entry point is the linked image's; the image inside
-is a PowerPC PE whose code and data are byte for byte the linked image's
-(the import stubs aside, which xex-link rewrites); and it imports exactly
-the functions the plugin needs and nothing else.
+Checks: it is a XEX2 and a title DLL (the TITLE and DLL flags and no
+others), with 64 KB pages, at the load address asked for, inside the range
+where games and their DLLs load; it may be used from any media and in any
+region; its entry point is the linked image's; the image inside is a
+PowerPC PE whose code and data are byte for byte the linked image's (the
+import stubs aside, which xex-link rewrites); and it imports exactly the
+functions its stage needs and nothing else.
 """
 
 import os
@@ -23,13 +25,16 @@ MODULE_FLAGS = {0x01: "TITLE", 0x02: "EXPORTS_TO_TITLE", 0x04: "SYSTEM_DEBUGGER"
                 0x10: "MODULE_PATCH", 0x20: "PATCH_FULL", 0x40: "PATCH_DELTA", 0x80: "USER_MODE"}
 IMAGE_FLAG_SMALL_PAGES = 0x10000000
 
-EXPECTED_IMPORTS = """
-xam.xex 0x01cf function
+# Where the console loads images with 64 KB pages that are not encrypted:
+# the kernel and system files at the bottom, games from 0x82000000.
+TITLE_RANGE = (0x82000000, 0x8C000000)
+LARGE_PAGE = 0x10000
+
+# Stage 1: a thread, a wait, the clock, files, and the running program's name.
+STAGE1_IMPORTS = """
 xboxkrnl.exe 0x000d function
-xboxkrnl.exe 0x0029 function
 xboxkrnl.exe 0x005a function
 xboxkrnl.exe 0x0084 function
-xboxkrnl.exe 0x00c6 function
 xboxkrnl.exe 0x00cf function
 xboxkrnl.exe 0x00d2 function
 xboxkrnl.exe 0x00db function
@@ -37,15 +42,26 @@ xboxkrnl.exe 0x00e7 function
 xboxkrnl.exe 0x00f0 function
 xboxkrnl.exe 0x00ff function
 xboxkrnl.exe 0x01af variable
+""".split()
+# Stage 2 adds the title id, temperatures, memory and network counters.
+STAGE2_IMPORTS = STAGE1_IMPORTS + """
+xam.xex 0x01cf function
+xboxkrnl.exe 0x0029 function
+xboxkrnl.exe 0x00c6 function
 xboxkrnl.exe 0x0209 function
-""".split("\n")
+""".split()
+
+
+def lines_of(words):
+    return sorted(" ".join(words[at:at + 3]) for at in range(0, len(words), 3))
 
 
 def main():
-    if len(sys.argv) != 5:
+    if len(sys.argv) != 6 or sys.argv[5] not in ("1", "2"):
         raise SystemExit(__doc__)
-    xex_path, elf_path, imports_path, wanted_base = sys.argv[1:]
+    xex_path, elf_path, imports_path, wanted_base, stage = sys.argv[1:]
     wanted_base = int(wanted_base, 0)
+    expected = lines_of(STAGE1_IMPORTS if stage == "1" else STAGE2_IMPORTS)
     with open(xex_path, "rb") as handle:
         xex = handle.read()
     elf = Elf(elf_path)
@@ -60,7 +76,7 @@ def main():
     names = [name for bit, name in MODULE_FLAGS.items() if module_flags & bit]
     print("file size        %d bytes" % len(xex))
     print("module flags     %#010x (%s)" % (module_flags, ", ".join(names) or "none"))
-    check(module_flags == 0x08, "module flags are %#x, expected 0x8 (a DLL and nothing else)" % module_flags)
+    check(module_flags == 0x09, "module flags are %#x, expected 0x9 (TITLE and DLL: a title DLL)" % module_flags)
 
     optional = {}
     for index in range(count):
@@ -70,27 +86,36 @@ def main():
 
     _info_size, image_size = struct.unpack_from(">II", xex, security)
     image_flags, load_address = struct.unpack_from(">II", xex, security + 0x10C)
-    print("image size       %#x" % image_size)
-    print("image flags      %#010x%s" % (image_flags, " (4 KB pages)" if image_flags & IMAGE_FLAG_SMALL_PAGES else ""))
+    regions, media = struct.unpack_from(">II", xex, security + 0x178)
+    print("image size       %#x (%d KB of the game's memory)" % (image_size, image_size // 1024))
+    print("image flags      %#010x (%s pages)" % (image_flags, "4 KB" if image_flags & IMAGE_FLAG_SMALL_PAGES else "64 KB"))
     print("load address     %#010x" % load_address)
+    print("regions, media   %#010x, %#010x (all ones: any region, any media)" % (regions, media))
     check(load_address == wanted_base, "load address is %#x, expected %#x" % (load_address, wanted_base))
     check(load_address != 0x9B000000, "load address is ToyPortal360's")
-    check(0x90000000 <= load_address and load_address + image_size <= 0xA0000000,
-          "the image is not inside the system modules' range 0x90000000-0x9FFFFFFF")
-    check(image_flags & IMAGE_FLAG_SMALL_PAGES, "the 4 KB pages flag is not set")
-    check(image_size % 0x1000 == 0 and 0 < image_size <= 0x40000, "odd image size %#x" % image_size)
+    check(TITLE_RANGE[0] + 0x04000000 <= load_address and load_address + image_size <= TITLE_RANGE[1],
+          "the image is not well above where games load, inside %#x-%#x" % (TITLE_RANGE[0], TITLE_RANGE[1] - 1))
+    check(not image_flags & IMAGE_FLAG_SMALL_PAGES, "the 4 KB pages flag is set; this range takes 64 KB pages")
+    check(load_address % LARGE_PAGE == 0, "the load address is not on a 64 KB page")
+    check(image_size % LARGE_PAGE == 0 and 0 < image_size <= 0x60000, "odd image size %#x" % image_size)
+    check(regions == 0xFFFFFFFF and media == 0xFFFFFFFF, "the file is limited to some regions or media")
 
     entry = optional.get(0x00010100)
     base_header = optional.get(0x00010201)
     print("entry point      %s" % ("%#010x" % entry if entry is not None else "missing"))
     print("image base       %s" % ("%#010x" % base_header if base_header is not None else "not given"))
     check(entry == elf.entry, "entry point differs from the linked image's %#x" % elf.entry)
-    check(entry is not None and load_address + 0x1000 <= entry < load_address + image_size,
+    check(entry is not None and load_address + LARGE_PAGE <= entry < load_address + image_size,
           "entry point is outside the image")
     check(base_header in (None, wanted_base), "image base header is %r" % base_header)
-    for key, name in ((0x000080FF, "a bounding path"), (0x00020104, "TLS"), (0x00040006, "execution info")):
+    for key, name in ((0x000080FF, "a bounding path"), (0x00040006, "an execution info")):
         if key in optional:
             print("note: the file has %s header" % name)
+    check(0x00020104 not in optional, "the file has a thread-local storage header")
+    if 0x00040006 in optional:
+        (title_id,) = struct.unpack_from(">I", xex, optional[0x00040006] + 0x0C)
+        print("title id         %#010x" % title_id)
+        check(title_id == 0, "the file names a title id, so it would belong to one game only")
 
     # The image inside: only the plain, unencrypted form is understood here.
     image = None
@@ -134,7 +159,6 @@ def main():
 
     with open(imports_path) as handle:
         listed = sorted(line.strip() for line in handle if line.strip())
-    expected = sorted(line for line in EXPECTED_IMPORTS if line)
     print("imports (%d):" % len(listed))
     for line in listed:
         print("    " + line)

@@ -1,9 +1,19 @@
-# xex-link manifest of NightsilkStats.xex, a DashLaunch plugin.
+# xex-link manifest of NightsilkStats.xex, a title DLL for PeerPressure's
+# DLL sideloading.
 #
-# A DLL in the system modules' range (0x90000000-0x9FFFFFFF, 4 KB pages).
-# The address must differ from every other plugin and system module.
-# ToyPortal360 uses 0x9B000000 and Xenon Forge's examples 0x91D00000 and
-# 0x91E00000, so this one is well away from all three.
-load_address = 0x98c40000
-module_flags = ["DLL"]
-version = "0.1.0.0"
+# TITLE and DLL: a DLL that belongs to the running game. The console
+# unloads it when the game ends. Without TITLE it would be a system module,
+# which PeerPressure's notes say a sideloaded DLL must not be.
+#
+# The address is in the range where games and their DLLs load
+# (0x82000000-0x8BFFFFFF, 64 KB pages). Games load at 0x82000000 and grow
+# upward; RB3Enhanced, the sideload DLL PeerPressure's notes name, sits at
+# 0x84000000. This one is far above both. It must not be an address the
+# game uses for a DLL of its own. ToyPortal360 uses 0x9B000000.
+#
+# tls_slots = 0: no thread-local storage header. xex-link adds one to
+# every TITLE module unless told not to, and this module uses none.
+load_address = 0x8a5d0000
+module_flags = ["TITLE", "DLL"]
+tls_slots = 0
+version = "0.2.0.0"

@@ -2,6 +2,13 @@
  * Nightsilk Stats - the Xbox 360 side: DllMain, the thread, and the
  * functions of ns_platform.h made from kernel calls.
  *
+ * The module is a title DLL that the PeerPressure softmod loads into one
+ * game ("DLL sideloading"): it is loaded after the game's own file and
+ * before the game starts, and the console unloads it when the game ends.
+ * So its thread is a title thread, the kind a game makes for itself: the
+ * console stops title threads when the game ends, before it unloads the
+ * game's modules. A system thread would carry on in code that is gone.
+ *
  * Every call here is declared in the Xenon Forge headers
  * (src/sdk/include/xbox360, commit 336116a5). The imports, from
  * xboxkrnl.exe unless marked:
@@ -11,13 +18,18 @@
  *   0x084 KeQuerySystemTime           0x0F0 NtReadFile
  *   0x0CF NtClose                     0x0FF NtWriteFile
  *   0x0D2 NtCreateFile                0x1AF ExLoadedImageName (variable)
- *   stage 2:
+ *   stage 2 only:
  *   0x029 HalSendSMCMessage           0x209 NicGetStats
  *   0x0C6 MmQueryStatistics           0x1CF XamGetCurrentTitleId (xam.xex)
  *
- * Read-only toward the system: nothing is hooked or patched, and the only
- * memory written is this module's own data and its thread's stack.
+ * Read-only toward the system and the game: nothing is hooked or patched,
+ * and the only memory written is this module's own data and its thread's
+ * stack.
  */
+#ifndef NS_STAGE
+#error "build with -DNS_STAGE=1 (start, wait, one log line) or -DNS_STAGE=2 (sensors and files)"
+#endif
+
 #include <xbox360/xboxkrnl.h>
 #include <xbox360/xam.h>
 
@@ -31,6 +43,13 @@
 
 /* The thread's stack. File calls run on it. */
 #define NS_STACK_SIZE 0x10000u
+
+/*
+ * ExCreateThread's flags. None: a title thread that starts at once, as
+ * Xenon Forge's own titles make theirs. Never EX_CREATE_FLAG_SYSTEM: a
+ * system thread is not stopped when the game ends.
+ */
+#define NS_THREAD_FLAGS 0u
 
 /* ns_entry.S: saves the registers the kernel expects back, then calls ns_thread_main. */
 extern VOID ns_thread_entry(PVOID StartContext);
@@ -240,6 +259,8 @@ int ns_plat_image_name(char *buffer, ns_u32 capacity) {
     return 0;
 }
 
+#if NS_STAGE >= 2
+
 /* ---- ns_platform.h, stage 2 ------------------------------------------------------ */
 
 int ns_plat_write_existing(const char *path, const void *buffer, ns_u32 length) {
@@ -318,14 +339,21 @@ int ns_plat_title(ns_u32 *title) {
     return 0;
 }
 
+#endif /* NS_STAGE >= 2 */
+
 /* ---- the module ----------------------------------------------------------------- */
 
 VOID ns_thread_main(PVOID StartContext) {
     (void)StartContext;
+#if NS_STAGE >= 2
     (void)ns_run_stage2();
+#else
+    (void)ns_run_stage1();
+#endif
     /*
-     * Reached only when the start-up checks said stop. Returning ends the
-     * thread; the module stays loaded and does nothing.
+     * Reached when stage 1 has finished, or when the start-up checks said
+     * stop. Returning ends the thread; the module stays loaded and does
+     * nothing more until the console unloads it with the game.
      */
 }
 
@@ -341,12 +369,17 @@ BOOL DllMain(HANDLE Module, DWORD Reason, PVOID Reserved) {
             NULL,
             ns_thread_entry,
             NULL,
-            EX_CREATE_FLAG_SYSTEM);
+            NS_THREAD_FLAGS);
 
         if (NT_SUCCESS(status) && thread != NULL) {
             (void)NtClose(thread);
         }
     }
-    /* Always TRUE: a failed start must never look like a failed load. */
+    /*
+     * DLL_PROCESS_DETACH: nothing to do. The module holds nothing open
+     * between calls, and its thread is the console's to stop.
+     *
+     * Always TRUE: a failed start must never look like a failed load.
+     */
     return TRUE;
 }

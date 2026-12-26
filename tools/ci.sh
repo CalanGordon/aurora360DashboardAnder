@@ -34,6 +34,15 @@ MANIFEST=plugin/xex.toml
 LOAD_ADDRESS=$(sed -n 's/^load_address *= *\(0x[0-9a-fA-F]*\).*/\1/p' "$MANIFEST")
 NAME=NightsilkStats
 
+# Which stage the .xex is built as. 1: start, wait, write one log line and
+# finish. 2: sensors and files. The logic tests always cover both.
+STAGE=${STAGE:-1}
+case "$STAGE" in
+1) SOURCES="ns_core ns_x360 ns_rt" EMULATOR=tests/emu/run_emu_stage1.py ;;
+2) SOURCES="ns_core ns_stage2 ns_x360 ns_rt" EMULATOR=tests/emu/run_emu.py ;;
+*) echo "STAGE must be 1 or 2" >&2; exit 2 ;;
+esac
+
 REPORT=$OUT/REPORT.txt
 : > "$REPORT"
 FAILED=0
@@ -65,6 +74,7 @@ versions() {
 	"$HOSTCC" --version | head -1
 	"$PYTHON" -c 'import unicorn, capstone; print("unicorn", unicorn.__version__, "capstone", capstone.__version__)'
 	echo "load address: $LOAD_ADDRESS"
+	echo "stage: $STAGE"
 }
 
 # The portable logic against a pretend console, on this computer.
@@ -89,9 +99,9 @@ host_tests_optimized() {
 compile_plugin() {
 	local target=--target=powerpc-unknown-none-eabi
 	local flags="$target -O2 -ffreestanding -fno-builtin -msoft-float -fno-stack-protector \
- -ffunction-sections -fdata-sections -Wall -Wextra -I$SDK/include -Iplugin/src"
+ -ffunction-sections -fdata-sections -Wall -Wextra -DNS_STAGE=$STAGE -I$SDK/include -Iplugin/src"
 	rm -f "$B"/*.o
-	for source in ns_core ns_stage2 ns_x360 ns_rt; do
+	for source in $SOURCES; do
 		"$CLANG" $flags -c "plugin/src/$source.c" -o "$B/$source.o"
 	done
 	# Our thread entry, Xenon Forge's DLL entry (_start calls DllMain) and its import stubs.
@@ -126,12 +136,12 @@ pack_xex() {
 
 check_xex() {
 	"$XEX_LINK" imports "$OUT/$NAME.xex" > "$B/imports.txt"
-	"$PYTHON" tools/check_xex.py "$OUT/$NAME.xex" "$B/$NAME.elf" "$B/imports.txt" "$LOAD_ADDRESS"
+	"$PYTHON" tools/check_xex.py "$OUT/$NAME.xex" "$B/$NAME.elf" "$B/imports.txt" "$LOAD_ADDRESS" "$STAGE"
 }
 
 # The real PowerPC code, run in an emulator against a pretend kernel.
 emulation() {
-	"$PYTHON" tests/emu/run_emu.py "$B/$NAME.elf"
+	"$PYTHON" "$EMULATOR" "$B/$NAME.elf"
 }
 
 step versions versions

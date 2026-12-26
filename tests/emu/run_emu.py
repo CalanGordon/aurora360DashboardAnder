@@ -767,7 +767,7 @@ def boot(elf, console, results, power_cut_ms=None, what="boot"):
         start, context, stack, flags, system_routine = console.threads[0]
         results.check(len(console.threads) == 1, "%s: more than one thread" % what)
         results.check(start == thread_entry, "%s: the thread does not start at ns_thread_entry" % what)
-        results.check(flags == 2 and system_routine == 0 and context == 0 and stack == THREAD_STACK,
+        results.check(flags == 0 and system_routine == 0 and context == 0 and stack == THREAD_STACK,
                       "%s: thread made with flags %#x, stack %#x" % (what, flags, stack))
         returned = emu.call(start, [context], STACK_BASE + STACK_SIZE, thread=True)
         results.check(not emu.errors, "%s: thread: %s" % (what, "; ".join(emu.errors[:6])))
