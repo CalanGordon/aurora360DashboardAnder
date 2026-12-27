@@ -9,6 +9,18 @@ console stays as it is.
 This is stage 3: scripts for Aurora that show what the recorder saved, and
 that choose which games it is loaded into.
 
+THIRD VERSION (27 December 2026): THE LAST TEN MINUTES.
+Part A now has "Last 10 minutes of the last game" where "Last reading
+taken in a game" was. With the recorder from release/sideload-stage2c it
+lists the last ten minutes of the last game, one reading every 10 seconds:
+a summary, each minute's averages, then the 60 readings. With the older
+recorder it shows the one reading as before and says the ten minutes are
+missing. It is a list of numbers, not a drawn graph, and it shows a game
+that has finished: nothing is recorded while Aurora is on screen. Tested
+on GitHub (28,086 checks under each of Lua 5.1 to 5.4), not yet in Aurora.
+The second version, without this, did run in Aurora on 27 December: it
+was listed, opened, and wrote its names file correctly.
+
 SECOND TRY (27 December 2026). The first copy of part A did not show up in
 Aurora's list of scripts. The files were in the right place. Aurora's log
 had the reason:
@@ -105,8 +117,8 @@ INSTALL PART A
        Hdd1 > PeerPressure > Dashboard > User > Scripts > Utility
      so that it sits beside Weather, HomebrewStore and TempViewer. It
      holds three files:
-       main.lua           19,634 bytes
-       NightsilkLib.lua   27,972 bytes
+       main.lua           20,102 bytes
+       NightsilkLib.lua   33,249 bytes
        icon.png            1,892 bytes
   2. Nothing else. No setting to change, no restart needed beyond opening
      Aurora's list of utility scripts again.

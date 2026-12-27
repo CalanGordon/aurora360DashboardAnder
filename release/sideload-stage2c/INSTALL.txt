@@ -1,0 +1,86 @@
+NIGHTSILK STATS - RECORDER WITH THE LAST TEN MINUTES (stage 2c)
+================================================================
+
+WHAT IS NEW
+  The recorder still reads the sensors every 5 seconds. It now also keeps
+  the last ten minutes of the game in its memory, one point every 10
+  seconds (60 points): the four temperatures, memory used, and network
+  speed down and up. Every second minute it saves them to the drive
+  inside now.txt, so you can look at them in Aurora after the game:
+  System Monitor > Last 10 minutes of the last game.
+
+  NOT IN THIS BUILD, AND WHY
+  - Nothing is recorded while Aurora is on screen. PeerPressure only
+    loads the recorder into games, and its loader skips Aurora.
+  - Nothing shows on the Xbox button's menu or over a game. That menu
+    belongs to the system; adding to it means patching it, which your
+    safety rules forbid (no hooks, no patches, no on-screen drawing).
+  - It is a list of numbers, not a drawn graph. See the stage 3 notes.
+
+WHAT CHANGED IN WHAT IT WRITES (tell me if you object to either)
+  - now.txt is 5,600 bytes instead of 720 (70 lines of 80 bytes: the
+    nine lines as before, one heading line, 60 points).
+  - It is written every second minute (4:00, 6:00, 8:00 ...) instead of
+    every tenth. The game's line in games.txt is written in the minutes
+    between (3:00, 5:00, 7:00 ...). Still one write a minute at most,
+    still fixed-size files. The biggest write during a game went from
+    720 bytes every ten minutes to 5,600 bytes every second minute.
+  - Because nothing is saved when a game closes, the ten minutes you see
+    afterwards end up to two minutes before you left the game, and the
+    game's length in Past games can be up to two minutes short.
+  Everything else is as in stage 2: same folder, same boot guard, same
+  off.txt switch, same four system calls, same load address.
+
+FILE
+  NightsilkStats.xex   102,400 bytes
+  SHA-256 29fe86f6931ae647c1b1375007769c75df52c2ddd7b42beb851f8de9779e261e
+
+INSTALL (you copy; I never write to the console)
+  1. Copy NightsilkStats.xex from this folder over the one in
+       Hdd1 > PeerPressure > SideLoading
+     Keep 57473336.ini as it is.
+  2. Copy the SystemMonitor folder from release/stage3-scripts/part-A over
+     the one in Hdd1 > PeerPressure > Dashboard > User > Scripts > Utility
+     (main.lua and NightsilkLib.lua changed; the old scripts cannot read
+     the ten minutes).
+  The old now.txt (720 bytes) can stay: the recorder replaces it with the
+  new size the first time its turn comes, four minutes into a game.
+
+TEST
+  1. Start WeatherGuru 360 and leave it open at least 13 minutes, so the
+     ten minutes are full. Do not leave between 0:30 and 2:00 (boot guard).
+  2. Back in Aurora: System Monitor > Last 10 minutes of the last game.
+     You should get a list: a heading with the time and game, "60
+     readings, one every 10 seconds", a line each for CPU, GPU, RAM,
+     Case, memory and network, each minute's averages, then the 60
+     readings, newest first.
+  3. Tell me and I will read the files back (read only).
+
+UNDO
+  Copy NightsilkStats.xex from release/sideload-stage2 back over it (the
+  build that ran on 27 December). Its now.txt is 720 bytes; it replaces
+  the bigger file by itself.
+
+WHAT WAS TESTED (GitHub, commit b131336, run 52100816628: 11 of 11 steps)
+  - The recorder's logic with pretend console functions: 965,370 checks,
+    with and without the compiler's error detectors. They include every
+    point of the ten minutes against a separate calculation, the ring
+    after 45 minutes, sensors that fail (dashes), the old 720-byte file
+    being replaced, and 1,500 random runs held to the rules: nothing in
+    the first 30 seconds, fixed sizes, one write a minute at whole
+    minutes.
+  - The real PowerPC code in an emulator: 9 of 9 scenarios, including the
+    same ten-minute checks, no write outside its own memory.
+  - The finished .xex: structure, imports (the same 13 as before), no
+    atomic "reservation" instructions.
+  - The scripts: 28,086 checks under each of Lua 5.1 to 5.4.
+
+WHAT WAS NOT TESTED
+  - This build has not run on a console. The stage 2 build it grew from
+    ran once, for 27 minutes, in WeatherGuru 360 only.
+  - What a 5,600-byte write every second minute costs a game in frames.
+    One of the earlier 720-byte writes showed nothing in WeatherGuru's
+    own log, but that is one app and one size.
+  - The new list in Aurora: I do not know how many lines Aurora's list
+    shows at once or how wide a line it fits. It scrolls, so nothing
+    should be lost, but long lines may be cut.

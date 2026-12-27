@@ -1,0 +1,85 @@
+NIGHTSILK STATS - STAGE 2c - TEST REPORT
+========================================
+
+From the ci-results branch of the repository, as published by GitHub.
+
+commit: b131336af8c1046a80d7c04b9c4a2449c2b5669a
+status before publishing: success
+run: https://github.com/CalanGordon/aurora360DashboardAnder/actions/runs/52100816628
+finished: 2026-12-27 11:21:17 UTC
+
+PASS  versions
+PASS  host_tests_sanitized
+PASS  host_tests_optimized
+PASS  compile_plugin
+PASS  link_plugin
+PASS  reservations
+PASS  check_code
+PASS  pack_xex
+PASS  check_xex
+PASS  emulation
+PASS  scripts_tests
+
+--- logs/host_tests_sanitized.log (last lines) ---
+host tests: 502027 passed, 0 failed
+stage 2 host tests: 965370 passed, 0 failed
+
+--- logs/host_tests_optimized.log (last lines) ---
+host tests: 502027 passed, 0 failed
+stage 2 host tests: 965370 passed, 0 failed
+
+--- logs/emulation.log (last lines) ---
+image entry 0x8a5e0000, thread entry 0x8a5e1918
+PASS  first run of a game, then a second     138 checks    0.0 s
+PASS  a long game: one write a minute        108 checks    0.1 s
+PASS  what gets a line in games.txt          126 checks    0.0 s
+PASS  missing drive, off.txt, boot guard     306 checks    0.1 s
+PASS  temperature query never answered        79 checks    0.0 s
+PASS  failed sensors and writes              111 checks    0.1 s
+PASS  damaged files                          216 checks    0.1 s
+PASS  odd program names and clocks            72 checks    0.0 s
+PASS  module unload                            1 checks    0.0 s
+CPU: 32-bit PowerPC CPU; the 64-bit register saves in the two entry stubs were swapped for 32-bit ones for this run
+deepest stack use by the thread: 1664 bytes of 65536
+imports called: ExCreateThread, HalSendSMCMessage, KeDelayExecutionThread, KeQuerySystemTime, MmQueryStatistics, NicGetStats, NtClose, NtCreateFile, NtFlushBuffersFile, NtQueryFullAttributesFile, NtRe
+emulation: 9 of 9 scenarios passed
+
+--- logs/scripts_tests.log (last lines) ---
+Lua 5.1.5  Copyright (C) 1994-2012 Lua.org, PUC-Rio
+Lua 5.1: 28086 passed, 0 failed
+Lua 5.2.4  Copyright (C) 1994-2015 Lua.org, PUC-Rio
+Lua 5.2: 28086 passed, 0 failed
+Lua 5.3.6  Copyright (C) 1994-2020 Lua.org, PUC-Rio
+Lua 5.3: 28086 passed, 0 failed
+Lua 5.4.6  Copyright (C) 1994-2023 Lua.org, PUC-Rio
+Lua 5.4: 28086 passed, 0 failed
+
+--- logs/reservations.log (last lines) ---
+no unprotected reservations
+
+--- logs/check_xex.log (last lines) ---
+encryption 0, compression 1 (0 and 1 mean none and plain blocks)
+PE machine       0x01f2 (0x01f2 is big-endian PowerPC)
+section .text      0x8a5e0000  18916 bytes  identical
+section .xthunks   0x8a5e49e4    208 bytes  rewritten by xex-link
+section .rodata    0x8a5f0000    704 bytes  identical
+section .xvars     0x8a600000      4 bytes  identical
+imports (14):
+    xam.xex 0x01cf function
+    xboxkrnl.exe 0x000d function
+    xboxkrnl.exe 0x0029 function
+    xboxkrnl.exe 0x005a function
+    xboxkrnl.exe 0x0084 function
+    xboxkrnl.exe 0x00c6 function
+    xboxkrnl.exe 0x00cf function
+    xboxkrnl.exe 0x00d2 function
+    xboxkrnl.exe 0x00db function
+    xboxkrnl.exe 0x00e7 function
+    xboxkrnl.exe 0x00f0 function
+    xboxkrnl.exe 0x00ff function
+    xboxkrnl.exe 0x01af variable
+    xboxkrnl.exe 0x0209 function
+xex check: passed
+
+--- the file ---
+29fe86f6931ae647c1b1375007769c75df52c2ddd7b42beb851f8de9779e261e  NightsilkStats.xex
