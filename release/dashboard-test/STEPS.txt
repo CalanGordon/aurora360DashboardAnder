@@ -1,0 +1,53 @@
+NIGHTSILK STATS - DASHBOARD TEST
+================================
+
+THE QUESTION
+  Network readings on the dashboard are only possible if the recorder can
+  run inside Aurora. Aurora's scripts cannot read network traffic at all.
+  PeerPressure loads add-ons by a game's title id, and Aurora.xex has none
+  (checked on the copy from your console), so it may simply never load.
+  This test finds out without touching the Aurora your console starts into.
+
+HOW IT STAYS SAFE
+  You make a second copy of Aurora in its own folder and start that copy
+  from Aurora's file manager, like a game. Only the copy gets the test
+  files. If the copy crashes or freezes, turn the console off and on: it
+  starts into your normal Aurora, which has not been changed.
+  The recorder here is the stage 2 build that already ran for 27 minutes
+  in WeatherGuru 360 (SHA-256 f66eb0d9...), not the newer one.
+
+STEPS (you copy; I never write to the console)
+  1. In Aurora's file manager, copy the whole folder
+       Hdd1 > PeerPressure > Dashboard
+     to a new folder Hdd1 > AuroraTest (so it holds Aurora.xex, Data,
+     Media, Plugins, Skins, User).
+  2. Copy sideload.ini and NightsilkStats.xex from this folder into
+     Hdd1 > AuroraTest, beside the copied Aurora.xex.
+     DO NOT put either file in Hdd1 > PeerPressure > Dashboard.
+  3. In the file manager, start Hdd1 > AuroraTest > Aurora.xex.
+  4. Watch for PeerPressure's notification that a dll was loaded. Leave
+     that copy of Aurora open for at least five minutes (not between 0:30
+     and 2:00 only: that trips the recorder's start guard).
+  5. Press the Xbox button and go back to your normal Aurora ("Aurora
+     Home"), then tell me whether the notification came. I will read the
+     recorder's files (read only).
+
+WHAT THE RESULT MEANS
+  No notification, files unchanged: PeerPressure will not load anything
+  into Aurora. Network on the dashboard is then not possible on this
+  console, and the test files can be deleted.
+  Notification, and now.txt shows network numbers: it is possible in
+  principle. Putting it on your real dashboard would still be a separate
+  decision, because a fault there happens at every start. PeerPressure
+  has a safe mode for that (console off, hold the sync button, turn on
+  with the eject button, keep holding until the Microsoft dashboard
+  shows), but removing the file afterwards would need a way to reach the
+  drive without Aurora.
+
+UNDO
+  Delete the folder Hdd1 > AuroraTest.
+
+NOT KNOWN
+  - Whether the two title ids in sideload.ini are the right guesses.
+  - Whether a second copy of Aurora behaves exactly like the first (it
+    has its own copy of the settings and game list).
