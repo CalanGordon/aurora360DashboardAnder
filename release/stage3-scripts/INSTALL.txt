@@ -9,9 +9,25 @@ console stays as it is.
 This is stage 3: scripts for Aurora that show what the recorder saved, and
 that choose which games it is loaded into.
 
-NOTHING IN THIS STAGE HAS RUN IN AURORA YET. It is tested on GitHub against
-a stand-in for Aurora (see WHAT WAS TESTED). It comes in two parts so you
-can try the safe part first.
+SECOND TRY (27 December 2026). The first copy of part A did not show up in
+Aurora's list of scripts. The files were in the right place. Aurora's log
+had the reason:
+  LUAERROR> ...\SystemMonitor\NightsilkLib.lua:23: attempt to index a nil
+  value (global 'math')
+To build its list Aurora runs each script's file once in a bare Lua that
+has no maths library, and my shared file used that library as it loaded,
+so Aurora left the script off the list. My stand-in for Aurora did not
+model that step. Fixed: nothing runs any more while the two files load,
+the scripts no longer use the maths library at all, and the tests now
+load both files in a Lua with no libraries, as Aurora's list does.
+TO INSTALL THE FIX: copy the SystemMonitor folder from part-A over the one
+on the console again (main.lua and NightsilkLib.lua are replaced), then
+open Aurora's list of scripts again. If it is still missing, tell me and
+I will read the log.
+
+NOTHING IN THIS STAGE HAS RUN IN AURORA YET beyond that failed listing. It
+is tested on GitHub against a stand-in for Aurora (see WHAT WAS TESTED). It
+comes in two parts so you can try the safe part first.
 
   part-A\SystemMonitor   a script you open yourself from Aurora's list of
                          utility scripts. It does nothing unless opened.
@@ -89,8 +105,8 @@ INSTALL PART A
        Hdd1 > PeerPressure > Dashboard > User > Scripts > Utility
      so that it sits beside Weather, HomebrewStore and TempViewer. It
      holds three files:
-       main.lua           19,430 bytes
-       NightsilkLib.lua   27,612 bytes
+       main.lua           19,634 bytes
+       NightsilkLib.lua   27,972 bytes
        icon.png            1,892 bytes
   2. Nothing else. No setting to change, no restart needed beyond opening
      Aurora's list of utility scripts again.
@@ -169,9 +185,12 @@ UNDO
   the stage 2 notes.
 
 
-WHAT WAS TESTED (GitHub, commit f2368ee, run 52038455615)
-  27,341 checks, run four times: under Lua 5.1, 5.2, 5.3 and 5.4, all
+WHAT WAS TESTED (GitHub, commit 22c9f97, run 52039513918)
+  27,371 checks, run four times: under Lua 5.1, 5.2, 5.3 and 5.4, all
   passing each time. Aurora's own Lua is 5.2 or later. They cover:
+  - Both script files load in a Lua with no libraries and none of
+    Aurora's functions, and the title can be read, as when Aurora builds
+    its list. Main.lua's part also works with no maths library.
   - The real files from your console (games.txt, now.txt, boot.txt,
     sens.txt, log.txt as read on 27 December) give exactly the lines
     quoted above.
@@ -207,7 +226,11 @@ WHAT WAS TESTED (GitHub, commit f2368ee, run 52038455615)
     c93068).
 
 WHAT WAS NOT TESTED
-  - Nothing here has run in Aurora or on a console.
+  - Nothing here has run in Aurora or on a console, apart from Aurora
+    reading the first version's file for its list, which failed.
+  - Which of Lua's own libraries Aurora gives a script while it runs.
+    Aurora's own scripts use the text, table and maths ones when run;
+    mine now use only the text and table ones.
   - The stand-in only offers functions I found in scripts already on your
     console (Aurora's own Weather, Homebrew Store, Temperature Viewer) or
     in Aurora's published list, and the tests fail if a script calls

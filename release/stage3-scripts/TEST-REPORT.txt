@@ -3,10 +3,10 @@ NIGHTSILK STATS - STAGE 3 - TEST REPORT
 
 From the ci-results branch of the repository, as published by GitHub.
 
-commit: f2368eed18348c93b6113807017945e4c7e2300c
+commit: 22c9f97fa77072e8885aafd44d6373f6b4e1bc8f
 status before publishing: success
-run: https://github.com/CalanGordon/aurora360DashboardAnder/actions/runs/52038455615
-finished: 2026-12-27 01:32:12 UTC
+run: https://github.com/CalanGordon/aurora360DashboardAnder/actions/runs/52039513918
+finished: 2026-12-27 01:42:11 UTC
 
 PASS  versions
 PASS  host_tests_sanitized
@@ -22,20 +22,20 @@ PASS  scripts_tests
 
 --- logs/scripts_tests.log ---
 Lua 5.1.5  Copyright (C) 1994-2012 Lua.org, PUC-Rio
-Lua 5.1: 27341 passed, 0 failed
+Lua 5.1: 27371 passed, 0 failed
 Lua 5.2.4  Copyright (C) 1994-2015 Lua.org, PUC-Rio
-Lua 5.2: 27341 passed, 0 failed
+Lua 5.2: 27371 passed, 0 failed
 Lua 5.3.6  Copyright (C) 1994-2020 Lua.org, PUC-Rio
-Lua 5.3: 27341 passed, 0 failed
+Lua 5.3: 27371 passed, 0 failed
 Lua 5.4.6  Copyright (C) 1994-2023 Lua.org, PUC-Rio
-Lua 5.4: 27341 passed, 0 failed
+Lua 5.4: 27371 passed, 0 failed
 
 --- recorder rebuilt in the same run ---
 f66eb0d99387272f76c09a3c0ab38d36ff192c5548b207941506af2c27c93068  NightsilkStats.xex
 (the same SHA-256 as the file tested on the console on 27 December 2026)
 
 --- the script files tested (SHA-256) ---
-0aa950e3f1ec9e2c6052c8597c9f24827db7699c2b2406d9656bc081d724fa35  part-A/SystemMonitor/main.lua
-d58f912c8d4af5752b4a8dea07584d87fd6954444fccfb6601f1e6ec7f1bfd8d  part-A/SystemMonitor/NightsilkLib.lua
+41b8c180e9f337bf3364759b2f975bdc8de93c8082979845b843e779cf9258e4  part-A/SystemMonitor/main.lua
+8419df98ef6c83424de415e3196f821adda9f0296f2b90dfb89c0b89fb2eddbc  part-A/SystemMonitor/NightsilkLib.lua
 4e8f75c97c83ec2366baf66953997fce041f455f577d978e6a27f7a6332d71d9  part-A/SystemMonitor/icon.png
 1d9ca0283cb9e8a8f7ddec6f2e58eed434ba2dc3f60fe3f65bc07b0878cd94ed  part-B/Main.lua
