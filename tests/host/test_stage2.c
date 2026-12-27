@@ -424,12 +424,12 @@ static void game(uint32_t title, const char *image) {
 /*
  * When the recorder writes, by time since the program was loaded:
  * readings at 35 s, 40 s, ...; boot.txt at 2:00; then one write at each
- * whole minute, which is now.txt at 4:00, 14:00, 24:00 ... and the
- * program's line in games.txt otherwise.
+ * whole minute, taking turns: the program's line in games.txt at 3:00,
+ * 5:00 ... and now.txt at 4:00, 6:00 ...
  */
 static int minute_is_now(uint64_t ms) {
     uint64_t slot = (ms - 120000u) / 60000u;
-    return slot >= 2u && (slot - 2u) % 10u == 0u;
+    return slot >= 2u && slot % 2u == 0u;
 }
 
 /* The time of the last write of the line before the program closed at `cut`, or 0. */
@@ -482,6 +482,71 @@ static const char *expect_speed(uint64_t ms, unsigned devices) {
     snprintf(text, sizeof(text), "speed down=%06u.%u up=%06u.%u kB/s", (unsigned)(gained[0] * 10u / 5120u / 10u),
              (unsigned)(gained[0] * 10u / 5120u % 10u), (unsigned)(gained[1] * 10u / 5120u / 10u),
              (unsigned)(gained[1] * 10u / 5120u % 10u));
+    return text;
+}
+
+/* Network speed at the reading at `ms`, in tenths of a kB per second. */
+static void speed_at(uint64_t ms, unsigned devices, uint32_t out[2]) {
+    sensors_t now, before;
+    uint64_t gained[2] = {0, 0};
+
+    sensors_at(ms, &now);
+    sensors_at(ms - 5000u, &before);
+    for (unsigned device = 0; device < 2; device++) {
+        if (devices & (1u << device)) {
+            gained[0] += now.net[device][0] - before.net[device][0];
+            gained[1] += now.net[device][1] - before.net[device][1];
+        }
+    }
+    out[0] = (uint32_t)(gained[0] / 512u);
+    out[1] = (uint32_t)(gained[1] / 512u);
+}
+
+/*
+ * now.txt's line for the point of the last ten minutes taken at `ms` (a
+ * whole 10 seconds since loading). `sensors` is a mask of the sensors that
+ * work, as for expect_line. The speed is the average of the two readings
+ * the point covers; the reading at 35 s, the first, has no speed.
+ */
+static const char *expect_point(uint64_t ms, unsigned sensors) {
+    static char text[240];
+    char temps[4][32];
+    char memory[32];
+    char speed[2][32];
+    sensors_t s;
+    unsigned devices = (sensors >> 2) & 3u;
+
+    sensors_at(ms, &s);
+    for (int i = 0; i < 4; i++) {
+        if (sensors & 1u) {
+            snprintf(temps[i], sizeof(temps[i]), "%03u.%u", s.smc[2 + i * 2], s.smc[1 + i * 2] * 10u / 256u);
+        } else {
+            snprintf(temps[i], sizeof(temps[i]), "---.-");
+        }
+    }
+    if (sensors & 2u) {
+        snprintf(memory, sizeof(memory), "%04u", (s.pages[0] - (s.pages[1] < s.pages[0] ? s.pages[1] : s.pages[0])) >> 8);
+    } else {
+        snprintf(memory, sizeof(memory), "----");
+    }
+    if (devices != 0) {
+        uint32_t later[2], earlier[2];
+
+        speed_at(ms, devices, later);
+        if (ms - 5000u >= 40000u) {
+            speed_at(ms - 5000u, devices, earlier);
+            later[0] = (later[0] + earlier[0]) / 2u;
+            later[1] = (later[1] + earlier[1]) / 2u;
+        }
+        for (int way = 0; way < 2; way++) {
+            snprintf(speed[way], sizeof(speed[way]), "%06u.%u", later[way] / 10u, later[way] % 10u);
+        }
+    } else {
+        snprintf(speed[0], sizeof(speed[0]), "------.-");
+        snprintf(speed[1], sizeof(speed[1]), "------.-");
+    }
+    snprintf(text, sizeof(text), "h|%06u|%s|%s|%s|%s|%s|%s|%s", (unsigned)(ms / 1000u), temps[0], temps[1], temps[2],
+             temps[3], memory, speed[0], speed[1]);
     return text;
 }
 
@@ -666,7 +731,7 @@ static int is_file(const journal_entry *entry, const char *path) {
  *  - after the start-up writes at 30 s nothing is written until 2:00,
  *    and from then on only at whole minutes, one write each, a minute
  *    apart: boot.txt at 2:00 (32 bytes in place), then either one
- *    160-byte line of games.txt in place or now.txt (720 bytes);
+ *    160-byte line of games.txt in place or now.txt (5,600 bytes);
  *  - no file is made outside the plugin's folder (check_path, write_all).
  */
 static void check_rules(void) {
@@ -780,10 +845,11 @@ static void test_first_run(void) {
         CHECK(slot == 1 || line_is_blank(slot));
     }
 
-    /* now.txt was written once, at 4:00. */
-    CHECK(well_formed(NS_PATH_NOW, NS_NOW_LINE, NS_NOW_LINES) && last_now_write(600000u) == 240000u);
-    sensors_at(240000u, &s);
-    snprintf(want, sizeof(want), "NSNOW1 #000001 %sZ run=240 s", stamp(con.unix_at_load + 240));
+    /* now.txt was written at 4:00, 6:00 and last at 8:00. */
+    CHECK(NS_NOW_SIZE == 5600u && file_size(NS_PATH_NOW) == 5600u);
+    CHECK(well_formed(NS_PATH_NOW, NS_NOW_LINE, NS_NOW_LINES) && last_now_write(600000u) == 480000u);
+    sensors_at(480000u, &s);
+    snprintf(want, sizeof(want), "NSNOW1 #000001 %sZ run=480 s", stamp(con.unix_at_load + 480));
     check_now(0, want, __LINE__);
     check_now(1, "title=4D5307E6 record=1 session=000001", __LINE__);
     check_now(2, "img=" HALO, __LINE__);
@@ -801,18 +867,31 @@ static void test_first_run(void) {
              (unsigned)(s.net[0][1] >> 10), (unsigned)(s.net[1][0] >> 10), (unsigned)(s.net[1][1] >> 10));
     check_now(6, want, __LINE__);
     check_now(7, "sensors off=0 games=1 next=000002", __LINE__);
-    check_now(8, expect_speed(240000u, 3), __LINE__);
+    check_now(8, expect_speed(480000u, 3), __LINE__);
     check_now(8, "speed down=001467.7 up=000127.9 kB/s", __LINE__); /* 7,515,000 and 655,000 bytes in 5 s */
 
     /*
+     * The last ten minutes: by 8:00 there were 90 readings, so 45 points,
+     * the first at 0:40 and the last at 8:00, then blank lines.
+     */
+    check_now(9, "hist points=45 step=10 s oldest first", __LINE__);
+    check_now(10, "h|000040|042.7|047.0|052.2|057.4|0278|001467.7|000127.9", __LINE__); /* worked out by hand */
+    for (uint32_t point = 1; point <= 45u; point++) {
+        check_now(9 + point, expect_point(30000u + point * 10000u, 15), __LINE__);
+    }
+    for (uint32_t blank = 55; blank < NS_NOW_LINES; blank++) {
+        check_now(blank, "", __LINE__);
+    }
+
+    /*
      * Start-up: boot.txt, sens.txt five times, log.txt, a blank games.txt.
-     * Then boot.txt at 2:00, the line at 3:00, now.txt at 4:00, the line at 5:00 to 9:00.
+     * Then boot.txt at 2:00, the line at 3:00, 5:00, 7:00 and 9:00, now.txt at 4:00, 6:00 and 8:00.
      */
     CHECK(journal_count_for(NS_PATH_SENS, 0) == 5);
     CHECK(journal_count_for(NS_PATH_BOOT, 0) == 2);
-    CHECK(journal_count_for(NS_PATH_GAMES, 'A') == 1 && journal_count_for(NS_PATH_GAMES, 'P') == 6);
-    CHECK(journal_count_for(NS_PATH_NOW, 0) == 1);
-    CHECK(con.journal_count == 5 + 2 + 1 + 1 + 6 + 1);
+    CHECK(journal_count_for(NS_PATH_GAMES, 'A') == 1 && journal_count_for(NS_PATH_GAMES, 'P') == 4);
+    CHECK(journal_count_for(NS_PATH_NOW, 'A') == 1 && journal_count_for(NS_PATH_NOW, 'P') == 2);
+    CHECK(con.journal_count == 5 + 2 + 1 + 1 + 4 + 3);
     for (unsigned sensor = 1; sensor <= NS_SENSOR_COUNT; sensor++) {
         CHECK(con.sensor_calls[sensor] == 1 + (600 - 35) / 5); /* the first call, then every reading */
     }
@@ -830,7 +909,7 @@ static void test_first_run(void) {
     CHECK(strncmp(line, "G1|000002|4D5307E6|2026-12-26 21:03:01|000180|R|", 48) == 0);
 }
 
-/* A 45-minute game: the line is rewritten in its own place once a minute, now.txt every ten. */
+/* A 45-minute game: the line is rewritten in its own place every second minute, now.txt in the minutes between. */
 static void test_long_game(void) {
     char line[NS_GAME_LINE + 1];
     char want[200];
@@ -867,11 +946,17 @@ static void test_long_game(void) {
             CHECK(entry->kind == 'P' && entry->offset == 2 * NS_GAME_LINE && entry->length == NS_GAME_LINE);
         }
     }
-    /* Minutes 3 to 45 are 43 writes; 4, 14, 24, 34 and 44 of them went to now.txt. */
-    CHECK(line_writes == 43 - 5 && journal_count_for(NS_PATH_NOW, 'P') == 5 && journal_count_for(NS_PATH_NOW, 'A') == 0);
+    /* Minutes 3 to 45 are 43 writes: the 22 odd minutes are the line, the 21 even ones now.txt. */
+    CHECK(line_writes == 22 && journal_count_for(NS_PATH_NOW, 'P') == 21 && journal_count_for(NS_PATH_NOW, 'A') == 0);
     CHECK(journal_count_for(NS_PATH_BOOT, 0) == 2 && con.journal_count == 2 + 1 + 43);
     check_now(1, "title=4D5307E6 record=1 session=000002", __LINE__);
     check_now(7, "sensors off=0 games=1 next=000003", __LINE__);
+    /* The ten minutes before 44:00, when now.txt was last written: 60 points, 34:10 to 44:00. */
+    check_now(9, "hist points=60 step=10 s oldest first", __LINE__);
+    for (uint32_t point = 0; point < 60u; point++) {
+        check_now(10 + point, expect_point(2640000u - (59u - point) * 10000u, 15), __LINE__);
+    }
+    CHECK(strncmp(now_text(10), "h|002050|", 9) == 0 && strncmp(now_text(69), "h|002640|", 9) == 0);
 }
 
 /* Short runs leave no line; dashboards never get one; odd names are made safe. */
@@ -1037,7 +1122,14 @@ static void test_sensors(void) {
         CHECK((strcmp(now_text(5), "mem none") == 0) == ((fail & 2u) != 0));
         CHECK((strstr(now_text(6), "wired none") != NULL) == ((fail & 4u) != 0));
         CHECK((strstr(now_text(6), "wifi none") != NULL) == ((fail & 8u) != 0));
-        check_now(8, expect_speed(240000u, 3u & ~(fail >> 2)), __LINE__);
+        check_now(8, expect_speed(600000u, 3u & ~(fail >> 2)), __LINE__);
+        /* now.txt is from 10:00: 57 points, and a sensor that fails leaves dashes. */
+        check_now(9, "hist points=57 step=10 s oldest first", __LINE__);
+        check_now(66, expect_point(600000u, 15u & ~fail), __LINE__);
+        check_now(40, expect_point(340000u, 15u & ~fail), __LINE__);
+        CHECK((strstr(now_text(66), "|---.-|---.-|---.-|---.-|") != NULL) == ((fail & 1u) != 0));
+        CHECK((strstr(now_text(66), "|----|") != NULL) == ((fail & 2u) != 0));
+        CHECK((strstr(now_text(66), "|------.-|------.-") != NULL) == ((fail & 12u) == 12u));
         /* A sensor that answers "failed" is still alive: it is not switched off. */
         CHECK(file_is(NS_PATH_SENS, "NSSENS1 try=0 off=0 ok=F      \r\n"));
     }
@@ -1048,7 +1140,7 @@ static void test_sensors(void) {
     con.clock_broken = con.title_broken = con.image_broken = 1;
     CHECK(run_until(600000u) == RAN_CUT);
     check_rules();
-    check_now(0, "NSNOW1 #000001 0000-00-00 00:00:00Z run=240 s", __LINE__);
+    check_now(0, "NSNOW1 #000001 0000-00-00 00:00:00Z run=480 s", __LINE__);
     check_now(1, "title=00000000 record=0 session=000000", __LINE__);
     check_now(2, "img=", __LINE__);
     CHECK(line_is_blank(1));
@@ -1168,6 +1260,17 @@ static void test_damaged_files(void) {
         check_line(1, want, __LINE__);
         CHECK(file_is(NS_PATH_SENS, "NSSENS1 try=0 off=0 ok=F      \r\n"));
     }
+
+    /* now.txt as the build before this one left it (720 bytes) is replaced by one of the new size. */
+    console_reset();
+    game(HALO_ID, HALO);
+    con.folder_exists = 1;
+    file_put(NS_PATH_NOW, rubbish, 720u);
+    CHECK(run_until(300000u) == RAN_CUT);
+    check_rules();
+    CHECK(file_size(NS_PATH_NOW) == 5600u && well_formed(NS_PATH_NOW, NS_NOW_LINE, NS_NOW_LINES));
+    CHECK(journal_count_for(NS_PATH_NOW, 'A') == 1 && journal_count_for(NS_PATH_NOW, 'P') == 0);
+    check_now(9, "hist points=21 step=10 s oldest first", __LINE__);
 
     /* The right size but rubbish: one line is changed, the rest is left as it was. */
     console_reset();

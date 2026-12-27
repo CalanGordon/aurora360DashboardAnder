@@ -35,6 +35,25 @@ for _, name in ipairs({ "boot.txt", "log.txt", "sens.txt", "games.txt", "now.txt
 end
 local HAND_INI = slurp("release/sideload-stage2/57473336.ini")
 
+-- now.txt as the recorder that keeps the last ten minutes writes it (70
+-- lines of 80 bytes): the console's own nine lines, then `count` points,
+-- the newest at the reading's own time. `bare`: nothing could be read.
+local function now_with_points(count, bare)
+    local out = { string.sub(REAL["now.txt"], 1, 720),
+        string.format("%-78s\r\n", string.format("hist points=%02d step=10 s oldest first", count)) }
+    for i = 1, 60 do
+        local line = ""
+        if i <= count and bare then
+            line = string.format("h|%06d|---.-|---.-|---.-|---.-|----|------.-|------.-", 1440 - (count - i) * 10)
+        elseif i <= count then
+            line = string.format("h|%06d|%03d.%d|%03d.%d|%03d.%d|%03d.%d|%04d|%06d.%d|%06d.%d", 1440 - (count - i) * 10,
+                70 + i % 5, i % 10, 68 + i % 4, 0, 60 + i % 7, 5, 45, 1, 400 + i, 100 + i, 2, 20, 4)
+        end
+        out[#out + 1] = string.format("%-78s\r\n", line)
+    end
+    return table.concat(out)
+end
+
 ---------------------------------------------------------------------------
 -- Counting
 ---------------------------------------------------------------------------
@@ -348,6 +367,58 @@ do
     has(NS.now_detail(n, "WeatherGuru 360", 600), "CPU: 74.5 C\nGPU: 71.8 C\nRAM: 66.1 C\nCase: 45.1 C", "now: temperatures shown")
     has(NS.now_detail(n, "WeatherGuru 360", 600), "Memory used: 435 of 512 MB", "now: memory shown")
     check(not string.find(NS.now_detail(n, "x", 600), "fan", 1, true), "the fan number is not shown")
+    eq(#n.points, 0, "now: the console's file is from before the ten minutes were kept")
+
+    -- The newer recorder's now.txt: the same nine lines, then the last ten minutes.
+    n = NS.parse_now(now_with_points(60)) or {}
+    eq(n.run, 1440, "ten minutes: the reading is still read")
+    eq(#(n.points or {}), 60, "ten minutes: 60 points")
+    local first, last = (n.points or {})[1] or {}, (n.points or {})[60] or {}
+    eq(first.seconds, 850, "ten minutes: oldest point")
+    eq(last.seconds, 1440, "ten minutes: newest point")
+    eq(last.temps and string.format("%.1f %.1f %.1f %.1f", last.temps[1], last.temps[2], last.temps[3], last.temps[4]), "70.0 68.0 64.5 45.1", "ten minutes: newest temperatures")
+    eq(last.mem, 460, "ten minutes: newest memory")
+    eq(last.down and string.format("%.1f %.1f", last.down, last.up), "160.2 20.4", "ten minutes: newest speed")
+    local lines = NS.history_lines(n, "WeatherGuru 360", 600)
+    eq(lines[1], "Up to 27 Dec 2026, 10:43 AM, 24 min into WeatherGuru 360", "ten minutes: heading")
+    eq(lines[2], "60 readings, one every 10 seconds", "ten minutes: count")
+    eq(lines[3], "CPU: 70.0 C now, lowest 70.0, highest 74.9", "ten minutes: CPU")
+    eq(lines[4], "GPU: 68.0 C now, lowest 68.0, highest 71.0", "ten minutes: GPU")
+    eq(lines[6], "Case: 45.1 C now, lowest 45.1, highest 45.1", "ten minutes: case")
+    eq(lines[7], "Memory used: 460 MB now, lowest 401, highest 460", "ten minutes: memory")
+    eq(lines[8], "Network down: 160.2 kB a second now, highest 160.2", "ten minutes: down")
+    eq(lines[9], "Network up: 20.4 kB a second now, highest 20.4", "ten minutes: up")
+    -- Each minute's average, worked out here another way: six points a minute.
+    local want = {}
+    for minute = 1, 10 do
+        local sum = 0
+        for i = (minute - 1) * 6 + 1, minute * 6 do sum = sum + 70 + i % 5 + (i % 10) / 10 end
+        want[minute] = string.format("%d", math.floor(sum / 6 + 0.5))
+    end
+    eq(lines[10], "CPU each minute, oldest first: " .. table.concat(want, " "), "ten minutes: CPU by the minute")
+    eq(lines[13], "Case each minute, oldest first: 45 45 45 45 45 45 45 45 45 45", "ten minutes: case by the minute")
+    eq(lines[14], "Every 10 seconds, newest first: CPU, GPU, RAM, Case, memory, network down / up", "ten minutes: heading of the points")
+    eq(lines[15], "0:00 ago  70.0  68.0  64.5  45.1 C  460 MB  160.2 / 20.4 kB/s", "ten minutes: newest line")
+    eq(lines[16], "0:10 ago  74.9  71.0  63.5  45.1 C  459 MB  159.2 / 20.4 kB/s", "ten minutes: the one before")
+    eq(lines[74], "9:50 ago  71.1  69.0  61.5  45.1 C  401 MB  101.2 / 20.4 kB/s", "ten minutes: oldest line")
+    eq(#lines, 74, "ten minutes: 14 lines and 60 points")
+    for _, line in ipairs(lines) do
+        check(#line <= 90 and not string.find(line, "[^\32-\126]"), "ten minutes: a plain line that fits: " .. line)
+    end
+
+    -- Four minutes into a game there are 21 points; values the recorder could not read are dashes.
+    n = NS.parse_now(now_with_points(21, true)) or {}
+    eq(#(n.points or {}), 21, "a short history: 21 points")
+    lines = NS.history_lines(n, "x", nil)
+    eq(lines[2], "21 readings, one every 10 seconds", "a short history: count")
+    eq(lines[3], "CPU: not read", "no temperatures: CPU")
+    eq(lines[7], "Memory used: not read", "no memory")
+    eq(lines[8], "Network down: not read", "no network")
+    eq(lines[10], "Every 10 seconds, newest first: CPU, GPU, RAM, Case, memory, network down / up", "nothing by the minute without temperatures")
+    eq(lines[11], "0:00 ago  no temperatures  no memory  no network", "a point with nothing read")
+    eq(#lines, 10 + 21, "a short history: lines")
+    eq(#(NS.parse_now(now_with_points(0)) or { points = { 1 } }).points, 0, "a new file with no points yet")
+    eq(#NS.parse_now(now_with_points(60) .. "\nh|999999|070.0|070.0|070.0|070.0|0400|000001.0|000001.0").points, 60, "never more than 60 points")
 
     local boot = NS.parse_boot(REAL["boot.txt"]) or {}
     eq(boot.fails, 0, "boot: fails")
@@ -578,6 +649,18 @@ do
         local ok, n = pcall(NS.parse_now, text)
         check(ok and (n == nil or pcall(NS.now_detail, n, "x", 600)), "a damaged now.txt, round " .. round)
     end
+    for round = 1, 600 do
+        local text = now_with_points(1 + rnd(60), rnd(4) == 1)
+        local at = rnd(#text)
+        text = string.sub(text, 1, at - 1) .. string.char(rnd(256) - 1) .. string.sub(text, at + rnd(3))
+        local ok, n = pcall(NS.parse_now, text)
+        local fine = ok and (n == nil or (#n.points <= 60 and pcall(NS.now_detail, n, "x", 600)))
+        if fine and n ~= nil and #n.points > 0 then
+            local ok2, lines = pcall(NS.history_lines, n, "x", 600)
+            fine = ok2 and #lines >= 10 + #n.points
+        end
+        check(fine, "a damaged now.txt with points, round " .. round)
+    end
     eq(NS.parse_now(""), nil, "an empty now.txt")
     eq(NS.parse_now(nil), nil, "no now.txt")
     eq(NS.parse_boot("NSBOOT1 fails=2 boots=000017  \r\n").fails, 2, "boot: two fails")
@@ -652,10 +735,10 @@ do
     env = console()
     for name in pairs(REAL) do env.files[string.lower(REC .. name)] = nil end
     env.snapshot[REC .. "log.txt"], env.snapshot[REC .. "sens.txt"], env.snapshot[REC .. "games.txt"], env.snapshot[REC .. "now.txt"] = nil, nil, nil, nil
-    env.answer(L("Past games"), L("Last reading taken in a game"), B("OK"), L("Recorder status"), B("Close"), BACK)
+    env.answer(L("Past games"), L("Last 10 minutes of the last game"), B("OK"), L("Recorder status"), B("Close"), BACK)
     check(open_monitor(env), "run with no recorder files: " .. tostring(env.error))
     has(last_list(env, "Past games").empty, "No games recorded yet.", "nothing to list")
-    has(last_box(env, "Last reading taken in a game").text, "Nothing saved yet.", "no reading")
+    has(last_box(env, "Last 10 minutes of the last game").text, "Nothing saved yet.", "no reading")
     has(last_box(env, "Recorder status").text, "The recorder has not run yet.", "status says so")
     eq(#env.answers, 0, "every answer was used")
     hold(env, "no recorder files")
@@ -681,13 +764,28 @@ do
     -- Right now and the last reading
     env = console()
     env.put(BASE .. "settings.txt", "toast=1\r\noffset=600\r\n")
-    env.answer(L("Right now"), B("Refresh"), B("Close"), L("Last reading taken in a game"), B("OK"), BACK)
+    env.answer(L("Right now"), B("Refresh"), B("Close"), L("Last 10 minutes of the last game"), B("OK"), BACK)
     check(open_monitor(env), "right now")
     has(last_box(env, "Right now").text, "CPU: 41.5 C\nGPU: 43.2 C\nRAM: 40.0 C\nCase: 33.8 C", "live temperatures")
     has(last_box(env, "Right now").text, "Memory used by the dashboard: 180 of 512 MB", "live memory")
-    has(last_box(env, "Last reading taken in a game").text, "Taken 27 Dec 2026, 10:43 AM, 24 min into WeatherGuru 360", "last reading")
+    has(last_box(env, "Last 10 minutes of the last game").text, "Taken 27 Dec 2026, 10:43 AM, 24 min into WeatherGuru 360", "last reading")
     eq(#env.answers, 0, "every answer was used")
+    has(last_box(env, "Last 10 minutes of the last game").text, "has no ten minutes with it", "an older file says so")
     hold(env, "right now")
+
+    -- The newer recorder's file: the last ten minutes as a list that scrolls.
+    env = console()
+    env.put(BASE .. "settings.txt", "toast=1\r\noffset=600\r\n")
+    env.put(REC .. "now.txt", now_with_points(60))
+    env.snapshot[REC .. "now.txt"] = now_with_points(60)
+    env.answer(L("Last 10 minutes of the last game"), L(3), L(40), BACK, BACK)
+    check(open_monitor(env), "the last ten minutes: " .. tostring(env.error))
+    local list = last_list(env, "Last 10 minutes of the last game")
+    eq(#list.lines, 74, "the last ten minutes: 74 lines")
+    eq(list.lines[1], "Up to 27 Dec 2026, 10:43 AM, 24 min into WeatherGuru 360", "the last ten minutes: heading")
+    eq(list.lines[15], "0:00 ago  70.0  68.0  64.5  45.1 C  460 MB  160.2 / 20.4 kB/s", "the last ten minutes: newest point")
+    eq(#env.answers, 0, "every answer was used")
+    hold(env, "the last ten minutes")
 end
 
 ---------------------------------------------------------------------------

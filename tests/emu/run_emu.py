@@ -53,7 +53,7 @@ OFF = FOLDER + "\\off.txt"
 SENS = FOLDER + "\\sens.txt"
 GAMES = FOLDER + "\\games.txt"
 NOW = FOLDER + "\\now.txt"
-FIXED_SIZES = {BOOT.lower(): 32, LOG.lower(): 4096, SENS.lower(): 32, GAMES.lower(): 32000, NOW.lower(): 720}
+FIXED_SIZES = {BOOT.lower(): 32, LOG.lower(): 4096, SENS.lower(): 32, GAMES.lower(): 32000, NOW.lower(): 5600}
 
 STATUS_SUCCESS = 0
 STATUS_NOT_IMPLEMENTED = 0xC0000002
@@ -721,9 +721,9 @@ class Results:
 
 
 def minute_is_now(ms):
-    """Is the write at this whole minute now.txt's turn (4:00, 14:00, 24:00 ...)?"""
+    """Is the write at this whole minute now.txt's turn (4:00, 6:00, 8:00 ...)?"""
     slot = (ms - 120000) // 60000
-    return slot >= 2 and (slot - 2) % 10 == 0
+    return slot >= 2 and slot % 2 == 0
 
 
 def check_rules(console, results, what):
@@ -745,7 +745,7 @@ def check_rules(console, results, what):
         if ok and when == 120000:
             ok = (kind, lower, offset, length) == ("write", BOOT.lower(), 0, 32)
         elif ok and minute_is_now(when):
-            ok = lower == NOW.lower() and (kind in ("create", "truncate") or (kind, offset, length) == ("write", 0, 720))
+            ok = lower == NOW.lower() and (kind in ("create", "truncate") or (kind, offset, length) == ("write", 0, 5600))
         elif ok:
             ok = kind == "write" and lower == GAMES.lower() and length == 160 and offset % 160 == 0
         results.check(ok, "%s: at %d ms: %s of %d bytes at %d to %s" % (what, when, kind, length, offset, path))
@@ -861,6 +861,18 @@ def speed_line(ms):
     return "speed down=%06d.%d up=%06d.%d kB/s" % (down // 10, down % 10, up // 10, up % 10)
 
 
+def point_line(ms):
+    """now.txt's line for the point of the last ten minutes taken at `ms` (a whole 10 seconds)."""
+    smc, pages, _net = sensors(ms)
+    later = speed(ms)
+    if ms - 5000 >= 40000:  # the first reading, at 35 s, has no speed
+        earlier = speed(ms - 5000)
+        later = [(later[way] + earlier[way]) // 2 for way in range(2)]
+    temps = "|".join("%03d.%d" % (smc[2 + 2 * i], smc[1 + 2 * i] * 10 // 256) for i in range(4))
+    return "h|%06d|%s|%04d|%06d.%d|%06d.%d" % (ms // 1000, temps, (pages[0] - min(pages[1], pages[0])) >> 8,
+                                              later[0] // 10, later[0] % 10, later[1] // 10, later[1] % 10)
+
+
 def games_line(console, slot):
     data = console.get(GAMES) or b""
     return data[slot * 160:slot * 160 + 160]
@@ -897,10 +909,10 @@ def scenario_first_run(elf, r):
     r.check(sorted(con.files) == sorted(p.lower() for p in (BOOT, SENS, LOG, GAMES, NOW)),
             "first run: files are %r" % sorted(con.files))
 
-    # now.txt was written once, at 4:00.
-    smc, pages, net = sensors(240000)
+    # now.txt was written at 4:00, 6:00 and last at 8:00.
+    smc, pages, net = sensors(480000)
     want_now = [
-        "NSNOW1 #000001 %sZ run=240 s" % stamp(con.unix_at_load + 240),
+        "NSNOW1 #000001 %sZ run=480 s" % stamp(con.unix_at_load + 480),
         "title=4D5307E6 record=1 session=000001",
         "img=" + HALO,
         "temp cpu=%03d.%d gpu=%03d.%d ram=%03d.%d case=%03d.%d fan=%03d" % (
@@ -911,9 +923,14 @@ def scenario_first_run(elf, r):
         "net wired rx=%09d tx=%09d kB wifi rx=%09d tx=%09d kB" % (
             net[0][0] >> 10, net[0][1] >> 10, net[1][0] >> 10, net[1][1] >> 10),
         "sensors off=0 games=1 next=000002",
-        speed_line(240000),
+        speed_line(480000),
+        # The last ten minutes: 45 points by 8:00, the first at 0:40, then blank lines.
+        "hist points=45 step=10 s oldest first",
+        "h|000040|042.7|047.0|052.2|057.4|0278|001467.7|000127.9",
     ]
+    want_now += [point_line(30000 + point * 10000) for point in range(2, 46)] + [""] * 15
     got_now = now_lines(con)
+    r.check(len(got_now) == 70 and len(want_now) == 70, "first run: now.txt has %d lines, not 70" % len(got_now))
     for index, line in enumerate(want_now):
         r.check(index < len(got_now) and got_now[index] == line,
                 "first run: now.txt line %d is %r, expected %r" % (index, got_now[index:index + 1], line))
@@ -928,8 +945,9 @@ def scenario_first_run(elf, r):
         "first run: drive activity at 30 s was %r" % start)
     later = [(e[0], e[1].lower(), e[2], e[3], e[4]) for e in con.journal if e[4] > 30000]
     want_later = [("write", BOOT.lower(), 0, 32, 120000), ("write", GAMES.lower(), 160, 160, 180000),
-                  ("create", NOW.lower(), 0, 0, 240000), ("write", NOW.lower(), 0, 720, 240000)]
-    want_later += [("write", GAMES.lower(), 160, 160, when) for when in range(300000, 600000, 60000)]
+                  ("create", NOW.lower(), 0, 0, 240000), ("write", NOW.lower(), 0, 5600, 240000)]
+    want_later += [("write", NOW.lower(), 0, 5600, when) if minute_is_now(when)
+                   else ("write", GAMES.lower(), 160, 160, when) for when in range(300000, 600000, 60000)]
     r.check(later == want_later, "first run: drive activity after 30 s was %r" % later)
     r.check(con.calls.count("HalSendSMCMessage") == 114, "first run: %d temperature queries, expected 114"
             % con.calls.count("HalSendSMCMessage"))
@@ -967,11 +985,15 @@ def scenario_long_game(elf, r):
     later = [(e[0], e[1].lower(), e[2], e[3], e[4]) for e in con.journal if e[4] > 30000]
     want_later = [("write", BOOT.lower(), 0, 32, 120000)]
     for when in range(180000, 45 * 60000 + 1, 60000):
-        want_later.append(("write", NOW.lower(), 0, 720, when) if minute_is_now(when)
+        want_later.append(("write", NOW.lower(), 0, 5600, when) if minute_is_now(when)
                           else ("write", GAMES.lower(), 320, 160, when))
     r.check(later == want_later, "45 minutes: the drive saw %d writes, not one a minute as expected: %r" % (len(later), later[:6]))
     r.check(now_lines(con)[1] == "title=4D5307E6 record=1 session=000002" and
             now_lines(con)[7] == "sensors off=0 games=1 next=000003", "45 minutes: now.txt is %r" % now_lines(con))
+    # The ten minutes before 44:00, when now.txt was last written: 60 points, 34:10 to 44:00.
+    want_points = ["hist points=60 step=10 s oldest first"] + [point_line(2640000 - (59 - k) * 10000) for k in range(60)]
+    r.check(now_lines(con)[9:] == want_points, "45 minutes: the last ten minutes are %r" % now_lines(con)[9:12])
+    r.check(want_points[1].startswith("h|002050|") and want_points[60].startswith("h|002640|"), "the test's own points are wrong")
 
 
 def scenario_what_gets_a_line(elf, r):
@@ -992,7 +1014,7 @@ def scenario_what_gets_a_line(elf, r):
         r.check(con.get(GAMES) == with_lines(blank_games(), {1: line1}), "a dashboard got a line")
         r.check(now_lines(con)[1] == "title=%08X record=0 session=000000" % title, "a dashboard: now.txt is %r" % now_lines(con)[1:2])
         r.check([(e[1].lower(), e[4]) for e in con.journal if e[4] > 30000 and e[0] == "write"] ==
-                [(BOOT.lower(), 120000), (NOW.lower(), 240000)], "a dashboard: writes were %r" % con.journal)
+                [(BOOT.lower(), 120000), (NOW.lower(), 240000), (NOW.lower(), 360000)], "a dashboard: writes were %r" % con.journal)
     r.check(now_lines(con)[2] == "img=" + AURORA.replace("Aurora.xex", "AURORA.XEX"), "a dashboard: %r" % now_lines(con)[2:3])
 
     # No title id: recorded by its path. Odd characters are replaced.
@@ -1090,6 +1112,10 @@ def scenario_failed_sensors(elf, r):
     r.check(games_line(con, 1) == want, "failed sensors: line is %r, expected %r" % (games_line(con, 1), want))
     lines = now_lines(con)
     r.check(lines[3:6] == ["temp none", "smc=none", "mem none"], "failed sensors: now.txt is %r" % lines[3:6])
+    # now.txt is from 10:00: 57 points, with dashes where the sensors gave nothing.
+    r.check(lines[9] == "hist points=57 step=10 s oldest first" and
+            lines[66] == "h|000600|---.-|---.-|---.-|---.-|----|001467.7|000127.9" and lines[67] == "",
+            "failed sensors: the last ten minutes end %r" % lines[65:68])
     r.check(con.get(SENS) == sens_line(0, 0, 15), "failed sensors: a sensor that answered was switched off")
 
     for path in (LOG, GAMES, NOW):
@@ -1113,7 +1139,14 @@ def scenario_damaged_files(elf, r):
         want = with_lines(blank_games(), {1: expect_line(con, 1, HALO_TITLE, HALO, 30)})
         r.check(con.get(GAMES) == want, "games.txt of %d bytes was not replaced: %r" % (size, games_line(con, 1)))
         r.check(con.get(SENS) == sens_line(0, 0, 15) and con.get(BOOT) == boot_line(0, 1), "damaged sens.txt or boot.txt")
-        r.check(len(now_lines(con)) == 9 and now_lines(con)[0].startswith("NSNOW1 #000001 "), "damaged now.txt")
+        r.check(len(now_lines(con)) == 70 and len(con.get(NOW)) == 5600 and
+                now_lines(con)[0].startswith("NSNOW1 #000001 "), "damaged now.txt")
+    # now.txt as the build before this one left it (720 bytes) is replaced by one of the new size.
+    con = Console()
+    con.put(NOW, rubbish[:720])
+    boot(elf, con, r, power_cut_ms=300000, what="old now.txt")
+    r.check(len(con.get(NOW)) == 5600 and now_lines(con)[9] == "hist points=21 step=10 s oldest first",
+            "old now.txt: it is %d bytes, line 9 %r" % (len(con.get(NOW)), now_lines(con)[9:10]))
     con = Console()
     con.put(GAMES, rubbish[:32000])
     boot(elf, con, r, power_cut_ms=300000, what="rubbish games.txt")

@@ -272,6 +272,29 @@ function NS.parse_games(text)
 end
 
 -- now.txt: the last reading taken in a game, or nil.
+-- One point of the last ten minutes, from its line of now.txt without the
+-- leading "h|": SSSSSS|CCC.C|GGG.G|RRR.R|BBB.B|MMMM|DDDDDD.D|UUUUUU.U.
+-- A value the recorder could not read is dashes and is left out here.
+local function point_of(line)
+    local f = {}
+    for part in string.gmatch(line .. "|", "([^|]*)|") do f[#f + 1] = trim(part) end
+    if #f ~= 8 or not string.match(f[1], "^%d%d%d%d%d%d$") then return nil end
+    local p = { seconds = int(f[1]) }
+    local t, all = {}, true
+    for i = 1, 4 do
+        local a, b = string.match(f[i + 1], "^(%d%d%d)%.(%d)$")
+        if a ~= nil then t[i] = int(a) + int(b) / 10 else all = false end
+    end
+    if all then p.temps = t end
+    if string.match(f[6], "^%d%d%d%d$") then p.mem = int(f[6]) end
+    local d1, d2 = string.match(f[7], "^(%d%d%d%d%d%d)%.(%d)$")
+    local u1, u2 = string.match(f[8], "^(%d%d%d%d%d%d)%.(%d)$")
+    if d1 ~= nil and u1 ~= nil then p.down, p.up = int(d1) + int(d2) / 10, int(u1) + int(u2) / 10 end
+    return p
+end
+
+-- now.txt: the latest reading taken in a game and, from the recorder that
+-- keeps them, the points of the ten minutes before it (oldest first).
 function NS.parse_now(text)
     text = text or ""
     local boots, y, mo, d, h, mi, se, run = string.match(text, "^NSNOW1 #(%d+) (%d%d%d%d)%-(%d%d)%-(%d%d) (%d%d):(%d%d):(%d%d)Z run=(%d+) s")
@@ -290,6 +313,14 @@ function NS.parse_now(text)
     if used ~= nil then n.mem_used, n.mem_total = int(used), int(total) end
     local s1, s2, s3, s4 = string.match(text, "\nspeed down=(%d+)%.(%d) up=(%d+)%.(%d) kB/s")
     if s1 ~= nil then n.down, n.up = int(s1) + int(s2) / 10, int(s3) + int(s4) / 10 end
+    n.points = {}
+    for line in string.gmatch(text, "\nh|([^\r\n]*)") do
+        local p = point_of(line)
+        local before = n.points[#n.points]
+        -- Points run forward in time; anything else is damage and ends the list.
+        if p == nil or #n.points >= 60 or (before ~= nil and p.seconds <= before.seconds) then break end
+        n.points[#n.points + 1] = p
+    end
     return n
 end
 
@@ -485,8 +516,101 @@ function NS.now_detail(n, name, offset)
         lines[#lines + 1] = "Network just then: " .. string.format("%.1f", n.down) .. " kB a second down, " .. string.format("%.1f", n.up) .. " up"
     end
     lines[#lines + 1] = ""
-    lines[#lines + 1] = "The recorder saves this four minutes into a game and every ten minutes after. It is not a live reading."
+    lines[#lines + 1] = "The recorder saves this four minutes into a game and every second minute after. It is not a live reading."
     return table.concat(lines, "\n")
+end
+
+-- The lowest, highest and latest of one value over the points, or nil.
+local function span(points, get)
+    local low, high, last
+    for _, p in ipairs(points) do
+        local v = get(p)
+        if v ~= nil then
+            if low == nil or v < low then low = v end
+            if high == nil or v > high then high = v end
+            last = v
+        end
+    end
+    return low, high, last
+end
+
+-- One whole number for each of the last ten minutes, oldest first: the
+-- average of that minute's points. A minute with nothing read is "-".
+local function by_minute(points, get)
+    local newest = points[#points].seconds
+    local sum, count = {}, {}
+    for _, p in ipairs(points) do
+        local v = get(p)
+        local m = floor((newest - p.seconds) / 60)
+        if v ~= nil and m >= 0 and m < 10 then
+            sum[m] = (sum[m] or 0) + v
+            count[m] = (count[m] or 0) + 1
+        end
+    end
+    local out = {}
+    for m = 9, 0, -1 do
+        if count[m] ~= nil then
+            out[#out + 1] = whole(sum[m] / count[m])
+        elseif #out > 0 then
+            out[#out + 1] = "-"
+        end
+    end
+    return table.concat(out, " ")
+end
+
+local function one(v) return string.format("%.1f", v) end
+
+-- The last ten minutes of a game as lines for a list: a summary, each
+-- minute's averages, then every point, newest first. `n` is a parsed
+-- now.txt with at least one point.
+function NS.history_lines(n, name, offset)
+    local points = n.points
+    local newest = points[#points].seconds
+    local lines = {
+        "Up to " .. NS.when_text(n, offset, true) .. ", " .. NS.length_text(n.run) .. " into " .. name,
+        whole(#points) .. " readings, one every 10 seconds",
+    }
+    for i = 1, 4 do
+        local low, high, last = span(points, function(p) return p.temps and p.temps[i] end)
+        if low ~= nil then
+            lines[#lines + 1] = PARTS[i] .. ": " .. one(last) .. " C now, lowest " .. one(low) .. ", highest " .. one(high)
+        else
+            lines[#lines + 1] = PARTS[i] .. ": not read"
+        end
+    end
+    local low, high, last = span(points, function(p) return p.mem end)
+    if low ~= nil then
+        lines[#lines + 1] = "Memory used: " .. whole(last) .. " MB now, lowest " .. whole(low) .. ", highest " .. whole(high)
+    else
+        lines[#lines + 1] = "Memory used: not read"
+    end
+    for _, way in ipairs({ { "down", "Network down" }, { "up", "Network up" } }) do
+        low, high, last = span(points, function(p) return p[way[1]] end)
+        if low ~= nil then
+            lines[#lines + 1] = way[2] .. ": " .. one(last) .. " kB a second now, highest " .. one(high)
+        else
+            lines[#lines + 1] = way[2] .. ": not read"
+        end
+    end
+    for i = 1, 4 do
+        local row = by_minute(points, function(p) return p.temps and p.temps[i] end)
+        if row ~= "" then lines[#lines + 1] = PARTS[i] .. " each minute, oldest first: " .. row end
+    end
+    lines[#lines + 1] = "Every 10 seconds, newest first: CPU, GPU, RAM, Case, memory, network down / up"
+    for i = #points, 1, -1 do
+        local p = points[i]
+        local age = newest - p.seconds
+        local text = whole(floor(age / 60)) .. ":" .. string.format("%02d", floor(age % 60)) .. " ago  "
+        if p.temps ~= nil then
+            text = text .. one(p.temps[1]) .. "  " .. one(p.temps[2]) .. "  " .. one(p.temps[3]) .. "  " .. one(p.temps[4]) .. " C"
+        else
+            text = text .. "no temperatures"
+        end
+        text = text .. "  " .. (p.mem ~= nil and (whole(p.mem) .. " MB") or "no memory")
+        text = text .. "  " .. (p.down ~= nil and (one(p.down) .. " / " .. one(p.up) .. " kB/s") or "no network")
+        lines[#lines + 1] = text
+    end
+    return lines
 end
 
 local function xml(text)

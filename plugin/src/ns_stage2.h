@@ -3,8 +3,9 @@
  *
  * The recorder is loaded into a game by PeerPressure and lives as long as
  * that game runs. Every 5 seconds its thread reads the temperatures,
- * memory, network counters and the running program. It keeps three files
- * of fixed size in Hdd1:\Nightsilk\. It never runs while Aurora is on
+ * memory, network counters and the running program, and it remembers the
+ * last ten minutes as one point every 10 seconds. It keeps three files of
+ * fixed size in Hdd1:\Nightsilk\. It never runs while Aurora is on
  * screen, so anything Aurora shows has to be read from these files.
  */
 #ifndef NS_STAGE2_H
@@ -63,12 +64,29 @@
 #define NS_GAME_NAME   48u
 
 /*
- * now.txt: 9 lines of 80 bytes, a reading as key=value text. Written four
- * minutes into a game and every ten minutes after, so in Aurora it shows
- * the last reading taken in the last game.
+ * now.txt: 70 lines of 80 bytes (5,600 bytes). Written four minutes into a
+ * game and every second minute after, so in Aurora it shows the last
+ * reading taken in the last game and the ten minutes before it.
+ *
+ *   lines 0 to 8   the latest reading as key=value text
+ *   line 9         "hist points=NN step=10 s oldest first"
+ *   lines 10 to 69 the last 60 points, one every 10 seconds, oldest first;
+ *                  the lines after the last point are blank:
+ *
+ *   h|SSSSSS|CCC.C|GGG.G|RRR.R|BBB.B|MMMM|DDDDDD.D|UUUUUU.U
+ *
+ *   SSSSSS    seconds from loading the game to the point
+ *   CCC.C ... degrees C, the four sensors in the console's order
+ *   MMMM      memory used, MB
+ *   DDDDDD.D  kB a second received, UUUUUU.U sent, over the 10 seconds
+ *   A value that could not be read is dashes of the same width.
  */
 #define NS_NOW_LINE  80u
-#define NS_NOW_LINES 9u
+#define NS_NOW_HEAD  9u
+#define NS_HIST_POINTS 60u
+/* One point every 2 readings (10 s). */
+#define NS_HIST_EVERY 2u
+#define NS_NOW_LINES (NS_NOW_HEAD + 1u + NS_HIST_POINTS)
 #define NS_NOW_SIZE  (NS_NOW_LINE * NS_NOW_LINES)
 
 /* The official dashboard's title id: never a game. */

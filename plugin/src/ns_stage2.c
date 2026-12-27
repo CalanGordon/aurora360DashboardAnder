@@ -14,9 +14,11 @@
  *   0:30            boot.txt and one line of log.txt; the first time only,
  *                   also sens.txt and a blank games.txt
  *   2:00            boot.txt: this start was good
- *   3:00, 5:00 ...  the game's 160-byte line in games.txt, once a minute
- *   4:00, 14:00 ... now.txt (720 bytes) instead of that minute's line
- * So after the start there is one write a minute at most. A file is only
+ *   3:00, 5:00 ...  the game's 160-byte line in games.txt
+ *   4:00, 6:00 ...  now.txt (5,600 bytes): the latest reading and the
+ *                   last ten minutes, one point every 10 seconds
+ * So after the start there is one write a minute at most. The ten minutes
+ * are kept in memory; only every second minute do they go to the drive. A file is only
  * ever overwritten in place at the size it already has, or replaced whole
  * at its one fixed size, so none of them can grow.
  */
@@ -28,9 +30,16 @@
 
 /* The first write of the loop is at two minutes after loading; then one a minute. */
 #define NS_SLOT_FIRST ((NS_GOOD_AFTER_MS - NS_START_DELAY_MS) / NS_TICK_MS)
-/* Which of those writes are now.txt: the third, then every tenth after it. */
-#define NS_NOW_SLOT  2u
-#define NS_NOW_EVERY 10u
+/* Those writes take turns: the game's line at 3:00, now.txt at 4:00, and so on. */
+
+/* One point of the last ten minutes. */
+typedef struct ns_point {
+    ns_u32 seconds;             /* since the game was loaded */
+    ns_u32 have;                /* bit 0 temperatures, 1 memory, 2 network speed */
+    ns_u32 temp[4];             /* tenths of a degree C */
+    ns_u32 mem_used_mb;
+    ns_u32 speed[2];            /* received, sent: tenths of a kB per second */
+} ns_point;
 
 typedef struct ns_reading {
     ns_u32 have;                /* bit (sensor - 1) set: it answered this time */
@@ -78,6 +87,13 @@ static struct {
     ns_u32 before_net[2][2][2];
     int have_speed;
     ns_u32 speed_tenths[2];     /* received, sent: tenths of a kB per second */
+
+    /* The last ten minutes: a ring of points, and the speeds since the last point. */
+    ns_point hist[NS_HIST_POINTS];
+    ns_u32 hist_next;
+    ns_u32 hist_count;
+    ns_u32 speed_sum[2];
+    ns_u32 speed_count;
 
     int games_ok;
     ns_u32 next_number;
@@ -643,6 +659,53 @@ static void games_load(void) {
     }
 }
 
+/* ---- the last ten minutes ---------------------------------------------------------- */
+
+/*
+ * Called after every reading. Every second reading becomes a point: the
+ * temperatures and memory as just read, and the network speed averaged
+ * over the readings since the point before. Nothing is written here.
+ */
+static void history_add(void) {
+    const ns_reading *r = &st.now;
+    ns_point *point;
+    ns_u32 index;
+
+    if (st.have_speed) {
+        st.speed_sum[0] = add_capped(st.speed_sum[0], st.speed_tenths[0]);
+        st.speed_sum[1] = add_capped(st.speed_sum[1], st.speed_tenths[1]);
+        st.speed_count++;
+    }
+    if (st.tick % NS_HIST_EVERY != 0u) {
+        return;
+    }
+    point = &st.hist[st.hist_next];
+    st.hist_next = (st.hist_next + 1u) % NS_HIST_POINTS;
+    if (st.hist_count < NS_HIST_POINTS) {
+        st.hist_count++;
+    }
+    zero(point, (ns_u32)sizeof(*point));
+    point->seconds = seconds_run(st.tick);
+    if ((r->have & 1u) != 0u) {
+        point->have |= 1u;
+        for (index = 0; index < 4u; index++) {
+            point->temp[index] = (ns_u32)r->smc[2u + index * 2u] * 10u + r->tenths[index];
+        }
+    }
+    if ((r->have & 2u) != 0u) {
+        point->have |= 2u;
+        point->mem_used_mb = r->mem_used_mb;
+    }
+    if (st.speed_count != 0u) {
+        point->have |= 4u;
+        point->speed[0] = st.speed_sum[0] / st.speed_count;
+        point->speed[1] = st.speed_sum[1] / st.speed_count;
+    }
+    st.speed_sum[0] = 0;
+    st.speed_sum[1] = 0;
+    st.speed_count = 0;
+}
+
 /* ---- now.txt ---------------------------------------------------------------------- */
 
 static void now_line(ns_out *out, ns_u32 index) {
@@ -786,6 +849,51 @@ static void write_now(void) {
     }
     ns_end_line(&out, NS_NOW_LINE);
 
+    now_line(&out, NS_NOW_HEAD);
+    ns_put_text(&out, "hist points=");
+    ns_put_number(&out, st.hist_count, 2);
+    ns_put_text(&out, " step=");
+    ns_put_decimal(&out, NS_HIST_EVERY * (NS_TICK_MS / 1000u));
+    ns_put_text(&out, " s oldest first");
+    ns_end_line(&out, NS_NOW_LINE);
+
+    for (index = 0; index < NS_HIST_POINTS; index++) {
+        now_line(&out, NS_NOW_HEAD + 1u + index);
+        if (index < st.hist_count) {
+            const ns_point *point =
+                &st.hist[(st.hist_next + NS_HIST_POINTS - st.hist_count + index) % NS_HIST_POINTS];
+            ns_u32 part;
+
+            ns_put_text(&out, "h|");
+            ns_put_number(&out, at_most(point->seconds, 999999u), 6);
+            for (part = 0; part < 4u; part++) {
+                ns_put_char(&out, '|');
+                if ((point->have & 1u) != 0u) {
+                    ns_put_number(&out, point->temp[part] / 10u, 3);
+                    ns_put_char(&out, '.');
+                    ns_put_number(&out, point->temp[part] % 10u, 1);
+                } else {
+                    ns_put_text(&out, "---.-");
+                }
+            }
+            ns_put_char(&out, '|');
+            if ((point->have & 2u) != 0u) {
+                ns_put_number(&out, at_most(point->mem_used_mb, 9999u), 4);
+            } else {
+                ns_put_text(&out, "----");
+            }
+            for (part = 0; part < 2u; part++) {
+                ns_put_char(&out, '|');
+                if ((point->have & 4u) != 0u) {
+                    put_speed(&out, point->speed[part], 6);
+                } else {
+                    ns_put_text(&out, "------.-");
+                }
+            }
+        }
+        ns_end_line(&out, NS_NOW_LINE);
+    }
+
     if (put_in_place(NS_PATH_NOW, NS_NOW_SIZE, 0, ns_now_file, NS_NOW_SIZE) != 0) {
         (void)ns_plat_write_all(NS_PATH_NOW, ns_now_file, NS_NOW_SIZE);
     }
@@ -800,6 +908,7 @@ static void tick(void) {
     take_reading(image);
     work_out_speed();
     session_add(image);
+    history_add();
 
     /* Writing: only at two minutes after loading and each whole minute after. */
     if (st.tick < NS_SLOT_FIRST || (st.tick - NS_SLOT_FIRST) % NS_GAME_EVERY != 0u) {
@@ -808,7 +917,7 @@ static void tick(void) {
     slot = (st.tick - NS_SLOT_FIRST) / NS_GAME_EVERY;
     if (slot == 0u) {
         ns_mark_good(st.boots);
-    } else if (slot >= NS_NOW_SLOT && (slot - NS_NOW_SLOT) % NS_NOW_EVERY == 0u) {
+    } else if (slot % 2u == 0u) {
         write_now();
     } else if (st.record) {
         session_write();

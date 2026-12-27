@@ -153,10 +153,19 @@ end
 local function lastReading()
     local n = NS.parse_now(NS.read(NS.REC .. "now.txt"))
     if n == nil then
-        say("Last reading taken in a game", "Nothing saved yet. The recorder saves a reading four minutes into a game.")
+        say("Last 10 minutes of the last game", "Nothing saved yet. The recorder saves a reading four minutes into a game.")
         return
     end
-    say("Last reading taken in a game", NS.now_detail(n, NS.name_of(n.title, n.image, content()), clock()))
+    local name, offset = NS.name_of(n.title, n.image, content()), clock()
+    if #n.points == 0 then
+        -- A file from the recorder before it kept the ten minutes.
+        say("Last 10 minutes of the last game", NS.now_detail(n, name, offset) ..
+            "\n\nThis reading has no ten minutes with it. The newer NightsilkStats.xex keeps them.")
+        return
+    end
+    -- A list, because it scrolls. Choosing a line does nothing.
+    local lines = NS.history_lines(n, name, offset)
+    while pick("Last 10 minutes of the last game", "", lines) ~= nil do end
 end
 
 ---------------------------------------------------------------------------
@@ -412,7 +421,7 @@ function main()
         local n = pick("System Monitor", "", {
             "Right now",
             "Past games",
-            "Last reading taken in a game",
+            "Last 10 minutes of the last game",
             "Choose games to record",
             "Recorder status",
             "Settings",
