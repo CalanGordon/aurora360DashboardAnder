@@ -1,0 +1,233 @@
+NIGHTSILK STATS - STAGE 3 - THE AURORA SCRIPTS - INSTALL AND TEST
+================================================================
+
+Stage 2 is done: on 27 December 2026 the recorder ran inside WeatherGuru
+360 for 27 minutes, all four sensors answered, and its files were written
+as designed. The recorder is NOT changed in this stage. The file on your
+console stays as it is.
+
+This is stage 3: scripts for Aurora that show what the recorder saved, and
+that choose which games it is loaded into.
+
+NOTHING IN THIS STAGE HAS RUN IN AURORA YET. It is tested on GitHub against
+a stand-in for Aurora (see WHAT WAS TESTED). It comes in two parts so you
+can try the safe part first.
+
+  part-A\SystemMonitor   a script you open yourself from Aurora's list of
+                         utility scripts. It does nothing unless opened.
+  part-B\Main.lua        runs each time Aurora starts. Optional. Leave it
+                         until part A has been tried.
+
+
+WHAT PART A DOES (the "System Monitor" script)
+  Right now                 Aurora's own live temperatures and memory.
+  Past games                Every recorded game, newest first, with the
+                            name Aurora knows it by, when, and how long.
+                            Open one for average and highest temperatures,
+                            highest memory use, and network use.
+  Last reading taken in a game
+                            The recorder's latest saved reading.
+  Choose games to record    Aurora's games, each marked on or off. Picking
+                            one makes or removes that game's small settings
+                            file in Hdd1:\PeerPressure\SideLoading.
+  Recorder status           Whether the recorder is in place, paused or has
+                            switched itself off, with the button to change
+                            that.
+  Settings                  The clock, and part B's summary on or off.
+  Show past games along the bottom of the home screen / Put Aurora's own
+  ticker back               See WHERE THIS DIFFERS, point 1.
+
+
+WHERE THIS DIFFERS FROM WHAT YOU ASKED FOR
+  1. THE TICKER CANNOT WORK ON THIS CONSOLE. Aurora's ticker can only read
+     its text from a web address, and the only web server on the console
+     is NOVA's. Aurora's log on your console says every start:
+     "Failed to load system dll: game:\Plugins\Nova.xex". PeerPressure does
+     not load that kind of add-on. I should have said this before you
+     chose. The ticker code is kept, with its backup and undo, and builds
+     its text from the last three games. On your console "Show past games
+     along the bottom" will check, find it can't be read, change nothing
+     and say so.
+  2. Added, to stand in for the ticker: with part B installed, coming back
+     from a recorded game shows one notification, for example
+       WeatherGuru 360, 26 min: CPU 75 C and GPU 73 C at the most,
+       memory 463 of 512 MB, 879 MB down
+     You did not ask for this. Settings switches it off.
+  3. The recorder saves times in UTC. The first time you open Past games
+     the script asks how far ahead of UTC your clock is (Queensland:
+     UTC+10:00) and remembers it.
+  4. now.txt has a "fan" number that is not a real fan speed. The scripts
+     do not show it. The recorder still writes it; removing it would mean
+     a new recorder file and a new console test, for no gain.
+  5. Each game needs its own settings file, and each new game is a first
+     try of the recorder in that game. The script turns games on one at a
+     time, asks first, and there is no "all games" switch.
+  6. Something to know about the recorder's guard, unchanged from stage 1:
+     if a game is left between 30 seconds and two minutes after it
+     started, twice in a row, the recorder switches itself off for every
+     game. Recorder status says so and has a "Switch back on" button, and
+     with part B a notification tells you when it happens.
+
+
+WHAT THE SCRIPTS WRITE, AND NOTHING ELSE
+  - in the script's own folder: settings.txt, names.txt, seen.txt,
+    old_ticker.txt, starting.txt, and a four-byte probe.txt that is
+    deleted again at once
+  - in Hdd1:\Nightsilk: off.txt (pause) and boot.txt (switch back on)
+  - in Hdd1:\PeerPressure\SideLoading: settings files named after a title
+    ID, such as 48413632.ini. Only where there was none, and it deletes
+    only files it made itself (they begin with the line
+    "; Nightsilk Stats: made by the System Monitor script."). Your own
+    57473336.ini is shown as "on, set up by hand" and is never touched.
+    SideLoad.ini and the .xex files are never touched.
+  - Plugins\WebRoot\nightsilk.xml and Aurora's ticker address: only when
+    the ticker check passes, which it cannot on this console.
+
+
+INSTALL PART A
+  1. Copy the folder SystemMonitor from part-A into
+       Hdd1 > PeerPressure > Dashboard > User > Scripts > Utility
+     so that it sits beside Weather, HomebrewStore and TempViewer. It
+     holds three files:
+       main.lua           19,430 bytes
+       NightsilkLib.lua   27,612 bytes
+       icon.png            1,892 bytes
+  2. Nothing else. No setting to change, no restart needed beyond opening
+     Aurora's list of utility scripts again.
+
+TEST PART A
+  1. Open System Monitor from Aurora's utility scripts.
+  2. Past games. Answer the clock question. You should see this line
+     (and one more for each game you have recorded since):
+       27 Dec, 10:19 AM  WeatherGuru 360, 26 min
+     Open it and check the numbers look like the ones I reported.
+  3. Recorder status. It should read: recorder file in place, 1 game set
+     to be recorded, recording on, loaded 4 times, 1 game on file, all
+     four sensors answer (higher counts if you have played since). Press
+     Close, not Pause.
+  4. Choose games to record. WeatherGuru 360 should show
+     "[on, set up by hand]" and the others "[off]".
+  5. Optional, and a new test of the recorder itself: turn one other game
+     on, start it, keep it open at least five minutes, come back and look
+     at Past games. If that game misbehaves with the recorder in it, turn
+     it off again in the same list. Emulators that use nearly all the
+     memory are the likeliest to object: the recorder takes about half a
+     megabyte.
+  6. Tell me, and say what you saw if anything looked wrong. I will read
+     the files back (read only).
+
+IF SOMETHING GOES WRONG IN PART A
+  The script only runs while you have it open. Back out of it, or restart
+  Aurora. To remove it, see UNDO.
+
+
+INSTALL PART B (optional, after part A works)
+  Read this first: Main.lua runs every time Aurora starts, and Aurora is
+  what your console starts into. That makes it the one part of this stage
+  that could get in the way of starting. What it does is small: it reads
+  games.txt and shows one notification. Its safeguards:
+    - everything it does is wrapped so an error only writes a line in
+      Aurora's log;
+    - it leaves a file called starting.txt while it works and deletes it
+      when done. If Aurora ever failed to finish starting while it was
+      working, the file is still there next time and Main.lua's Nightsilk
+      part does nothing from then on, until System Monitor > Settings
+      switches it back on. So one bad start at most.
+  If you would rather not run anything at start-up, skip part B. Part A
+  does not need it.
+
+  1. In Hdd1 > PeerPressure > Dashboard > User > Scripts, rename Main.lua
+     to Main.old.lua. That is your way back. (The one there now is
+     Aurora's own, 219 bytes; the new one is that file plus the Nightsilk
+     part. If you use the Xbox Series skin's clock, stop: it uses the same
+     file.)
+  2. Copy Main.lua from part-B into that same Scripts folder.
+  3. In Aurora: Settings > Security > Scripts, tick Run Main.lua On Boot.
+     It is not ticked on your console now.
+  4. Restart Aurora. Because game 1 has not been announced yet, you
+     should get one notification about WeatherGuru 360 at this first
+     start, and none at the next.
+
+  What I will look for afterwards in Aurora's log: a line beginning
+  "Nightsilk stats:" at each start, such as "Nightsilk stats: told about
+  game 1" or "Nightsilk stats: nothing new".
+
+
+UNDO
+  Per-game files   System Monitor > Choose games to record, and pick each
+                   game marked [on] to turn it off. (Or delete the .ini
+                   files in SideLoading that begin with the line quoted
+                   above.)
+  Paused?          Recorder status > Resume, or delete
+                   Hdd1:\Nightsilk\off.txt.
+  Ticker           System Monitor > Put Aurora's own ticker back (only if
+                   it was ever switched on).
+  Part B           Untick Run Main.lua On Boot, delete Main.lua, rename
+                   Main.old.lua back to Main.lua.
+  Part A           Delete the SystemMonitor folder.
+  The recorder and its files in Hdd1:\Nightsilk are a separate matter: see
+  the stage 2 notes.
+
+
+WHAT WAS TESTED (GitHub, commit f2368ee, run 52038455615)
+  27,341 checks, run four times: under Lua 5.1, 5.2, 5.3 and 5.4, all
+  passing each time. Aurora's own Lua is 5.2 or later. They cover:
+  - The real files from your console (games.txt, now.txt, boot.txt,
+    sens.txt, log.txt as read on 27 December) give exactly the lines
+    quoted above.
+  - Dates: every day from 1970 to 2100 there and back, clocks ahead of
+    and behind UTC, midnight, year end, leap day.
+  - games.txt full (450 games, the last 200 kept), blank, missing, every
+    field at its largest, and 1,500 files damaged at random: never an
+    error, never a nonsense game.
+  - Choosing games: a file made is byte for byte the one that worked on
+    your console except for its first two comment lines; cancel changes
+    nothing; your hand-made file and another add-on's file are left
+    alone; no recorder in the folder means nothing is written; a write
+    that goes wrong three different ways leaves nothing behind; programs
+    with no title ID, system titles and anything named Aurora or
+    dashboard are refused.
+  - Status: pause and resume, the guard's "Switch back on" writing
+    boot.txt exactly as the recorder does, sensors named when off.
+  - Ticker: no web server means nothing changes and nothing is left
+    behind; with one, on, on twice, and undo restores the address exactly,
+    also an address with a quote in it.
+  - Main.lua: one notification per new game and never twice; the ticker
+    file updated only if it exists and never created; starting.txt in
+    place while it works and gone after; with starting.txt left behind it
+    writes nothing at all; a broken script file, a folder that can't be
+    written, a notification that fails and missing Aurora functions all
+    end with the rest of Main.lua still running.
+  - 1,200 random runs of both scripts on consoles with random and damaged
+    files, random failing writes and deletes, and random button presses:
+    no error, no write outside the places listed above, no settings file
+    in SideLoading touched that the script didn't make.
+  - The same GitHub run rebuilt the recorder: all its ten steps pass and
+    the file is byte for byte the one on your console (SHA-256 f66eb0d9...
+    c93068).
+
+WHAT WAS NOT TESTED
+  - Nothing here has run in Aurora or on a console.
+  - The stand-in only offers functions I found in scripts already on your
+    console (Aurora's own Weather, Homebrew Store, Temperature Viewer) or
+    in Aurora's published list, and the tests fail if a script calls
+    anything else. Seen working in those scripts: message boxes, lists,
+    notifications, reading, writing and deleting files, the database
+    question, loading a second script file. Only listed, never seen in
+    use: asking a file's size (the script copes if that fails), and the
+    fields of Aurora's clock (if they are not there, the script just asks
+    you for the clock without a guess).
+  - Whether Aurora lets a script write into Hdd1:\PeerPressure\SideLoading
+    and Hdd1:\Nightsilk. Homebrew Store writes to Hdd1, so I expect so. If
+    not, the script says the file could not be written.
+  - Whether PeerPressure accepts a settings file with my two new comment
+    lines. Its other six lines are the file that worked.
+  - The recorder inside any game other than WeatherGuru 360.
+  - Whether Main.lua may use file functions and notifications at
+    start-up. If not, its line in Aurora's log will say so and nothing
+    else happens.
+  - How long a text Aurora's message box can show. The longest here is
+    about 500 characters.
+  - One case the script cannot detect: an Aurora that both changes line
+    ends when writing and gives no file sizes. Then a settings file would
+    have doubled line ends. I have no sign yours does either.

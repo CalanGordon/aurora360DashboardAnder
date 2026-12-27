@@ -7,7 +7,7 @@ which loads it into one game when that game starts. Built with
 open-source tools only (clang, LLD and [Xenon Forge](https://github.com/landaire/xenon-forge));
 no Microsoft SDK.
 
-**Status: sideload stage 1 ran on the console on 27 December 2026 and did its job, including being left while its thread was alive. Sideload stage 2 ran on the console the same day for 27 minutes: all four sensors answered and `games.txt` and `now.txt` were written as designed (`release/sideload-stage2/INSTALL.txt`). Stage 3 is not started.**
+**Status: sideload stage 1 ran on the console on 27 December 2026 and did its job, including being left while its thread was alive. Sideload stage 2 ran on the console the same day for 27 minutes: all four sensors answered and `games.txt` and `now.txt` were written as designed (`release/sideload-stage2/INSTALL.txt`). Stage 3, the Aurora scripts, is written and passes its tests on GitHub; it has not run in Aurora yet (`release/stage3-scripts/INSTALL.txt`).**
 
 It began as a DashLaunch plugin (stages 1 and 2 below). On 27 December 2026
 the target console turned out to run PeerPressure, which has no DashLaunch
@@ -18,7 +18,7 @@ started again from a load-only stage.
 |---|---|---|---|
 | Sideload DLL | 1 | Loads with one game, waits 30 seconds, writes one log line, finishes | ran on the console three times: loaded, wrote its log line, cleared its count at two minutes, unloaded with the app, also when left after one minute with its thread still alive |
 | Sideload DLL | 2 | Reads the sensors every 5 seconds; one write a minute: the game's line in `games.txt`, or `now.txt` every tenth minute. Does not touch Aurora's ticker file | ran on the console once, 27 minutes inside WeatherGuru 360: all four sensors answered, memory and temperatures agree with the app's own log, the app kept 59.9 frames a second while idle, no fault |
-| Sideload DLL | 3 | Aurora Lua scripts list past games from `games.txt` | not started |
+| Aurora scripts | 3 | System Monitor: past games with real names, last reading, choosing which games are recorded (one PeerPressure settings file each), recorder status, ticker with backup and undo. Optional `Main.lua`: one notification when you come back from a recorded game | 27,341 checks pass under Lua 5.1 to 5.4 against a pretend Aurora; not yet run in Aurora. The ticker cannot work on this console: NOVA, whose web server it needs, does not load under PeerPressure |
 | DashLaunch plugin | 1, 2 | The same, loaded by DashLaunch | built and tested off-console; never run; kept as a record |
 
 ## Safety rules the plugin keeps
@@ -45,6 +45,7 @@ started again from a load-only stage.
 - `plugin/src/ns_x360.c` - `DllMain`, the thread and the kernel calls
 - `plugin/xex.toml` - load address and flags for `xex-link` (a title DLL at 0x8A5D0000)
 - `tests/host/` - the logic against a pretend console
+- `tests/lua/` - the Aurora scripts against a pretend Aurora (`fake_aurora.lua`), with the console's own recorder files as test data
 - `tests/emu/run_emu_stage1.py`, `tests/emu/run_emu.py` - the real PowerPC code of stage 1 and of stage 2 in the unicorn emulator
 - `tools/check_code.py`, `tools/check_xex.py` - checks on the finished code and file
 - `tools/ci.sh`, `.github/workflows/build.yml` - build and run everything; `STAGE` in `ci.sh` picks which stage the `.xex` is
