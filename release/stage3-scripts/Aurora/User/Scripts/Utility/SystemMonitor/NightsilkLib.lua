@@ -59,10 +59,12 @@ function NS.line_mode()
     local path = NS.dir .. "probe.txt"
     local found, believe = "unknown", true
     local ok, r = pcall(FileSystem.WriteFile, path, "a\r\nb")
-    if ok and r ~= false then
+    local back = NS.read(path)
+    if ok and r ~= false and back ~= nil and string.gsub(back, "\r", "") == "a\nb" then
         local n = size_of(path)
         if n == 4 then found = "binary" elseif n == 5 then found = "text" else believe = false end
-        -- Remembered only when the test file was written: then the answer will not change.
+        -- Remembered only when the test file was written and reads back
+        -- right: then the answer will not change.
         mode, sizes = found, believe
     end
     pcall(FileSystem.DeleteFile, path)
