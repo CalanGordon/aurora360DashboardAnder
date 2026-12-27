@@ -1,6 +1,36 @@
 NIGHTSILK STATS - SIDELOAD STAGE 2 - INSTALL AND TEST
 =====================================================
 
+RESULT ON THE CONSOLE (27 December 2026): IT RAN AND RECORDED
+  One run of WeatherGuru 360, 26 minutes 48 seconds long, read back from
+  the console afterwards (the text below this section was written before
+  the run and is kept as it was):
+    boot.txt   NSBOOT1 fails=0 boots=000004
+    sens.txt   NSSENS1 try=0 off=0 ok=F     (all four sensors answered)
+    log.txt    #000004 2026-12-27 00:20:26Z NS stage2 ok off=0 img=...
+    games.txt  G1|000001|57473336|2026-12-27 00:19:56|001560|R|075 075|
+               072 073|066 067|045 045|0463 0512|000900165|000030093|...
+    now.txt    written at run=1440 s (24:00), record=1 session=000001
+               temp cpu=074.5 gpu=071.8 ram=066.1 case=045.1
+               smc=07 88 4A D1 47 20 42 1B 2D 1B 00 ...
+               mem used=0435 total=0512 MB pages=00020000,00004C8B,00000706
+               net wired 0, wifi rx=001217504 tx=000043090 kB
+  Checked against the app's own log:
+    - memory is counted in 4 KB pages: total 512 MB; 76 MB free at 24:00
+      where the app itself logged 75 to 80 MB free;
+    - the temperature bytes are pairs, low byte first, in 1/256 degree;
+    - the app held 59.9 frames a second for the two minutes it sat still
+      with the recorder reading every 5 seconds;
+    - the app ended with status 0 and no faults, no frame stood for 3 s,
+      Aurora came back and wrote no crash log.
+  Not settled by this run:
+    - "fan=027" in now.txt is byte 9 of the answer, which equals byte 7
+      here. It is probably not a fan speed and should be dropped.
+    - the line's 900 MB received could not be checked against the app's
+      log, which does not total its downloads (16,661 requests in all).
+    - whether a write costs the game a frame: the app's log has one
+      frame rate per 15 seconds, too coarse to show it.
+
 Stage 1 is done: on 27 December 2026 it loaded into WeatherGuru 360
 three times, wrote its log line each time, cleared its count at two
 minutes, and the console was fine when the app was left while the
