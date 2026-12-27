@@ -412,7 +412,8 @@ class Console:
             return STATUS_NOT_IMPLEMENTED
         if not record["fresh"] and offset + length > len(data):
             self.problems.append("NtWriteFile: made %s longer in place" % record["path"])
-        if length > 4096 and not record["fresh"]:
+        # The biggest write while a game runs: now.txt whole (5,600 bytes, every second minute).
+        if length > (5600 if record["path"] == NOW.lower() else 4096) and not record["fresh"]:
             self.problems.append("NtWriteFile: one write of %d bytes into an existing file" % length)
         data[offset:offset + length] = emu.read(buffer, length)
         self.journal.append(("write", record["path"], offset, length, self.clock_ms))
