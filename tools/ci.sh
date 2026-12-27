@@ -146,6 +146,16 @@ emulation() {
 	"$PYTHON" "$EMULATOR" "$B/$NAME.elf"
 }
 
+# The Aurora scripts of stage 3 against a pretend Aurora, under every Lua
+# from 5.1 to 5.4 (Aurora's own is 5.2 or later: its stock scripts use goto).
+scripts_tests() {
+	local lua
+	for lua in lua5.1 lua5.2 lua5.3 lua5.4; do
+		"$lua" -v
+		"$lua" tests/lua/run.lua
+	done
+}
+
 step versions versions
 step host_tests_sanitized host_tests_sanitized
 step host_tests_optimized host_tests_optimized
@@ -156,6 +166,7 @@ step check_code check_code
 step pack_xex pack_xex
 step check_xex check_xex
 step emulation emulation
+step scripts_tests scripts_tests
 
 # A .xex that did not pass everything must not look usable.
 if [ "$FAILED" != 0 ] && [ -f "$OUT/$NAME.xex" ]; then

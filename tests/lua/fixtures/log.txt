@@ -1,0 +1,32 @@
+                                                                                                                              
+#000001 2026-12-26 14:30:46Z NS stage1 ok img=\Device\Harddisk0\Partition1\apps\weatherguru360\default.xex                    
+#000002 2026-12-26 14:37:23Z NS stage1 ok img=\Device\Harddisk0\Partition1\apps\weatherguru360\default.xex                    
+#000003 2026-12-26 14:38:55Z NS stage1 ok img=\Device\Harddisk0\Partition1\apps\weatherguru360\default.xex                    
+#000004 2026-12-27 00:20:26Z NS stage2 ok off=0 img=\Device\Harddisk0\Partition1\apps\weatherguru360\default.xex              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              
+                                                                                                                              

@@ -1,0 +1,1 @@
+NSBOOT1 fails=0 boots=000004  

@@ -1,0 +1,9 @@
+NSNOW1 #000004 2026-12-27 00:43:57Z run=1440 s                                
+title=57473336 record=1 session=000001                                        
+img=\Device\Harddisk0\Partition1\apps\weatherguru360\default.xex              
+temp cpu=074.5 gpu=071.8 ram=066.1 case=045.1 fan=027                         
+smc=07 88 4A D1 47 20 42 1B 2D 1B 00 00 00 00 00 00                           
+mem used=0435 total=0512 MB pages=00020000,00004C8B,00000706                  
+net wired rx=000000000 tx=000000000 kB wifi rx=001217504 tx=000043090 kB      
+sensors off=0 games=1 next=000002                                             
+speed down=000832.0 up=000024.4 kB/s                                          
