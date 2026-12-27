@@ -6,8 +6,8 @@
 -- Plain Lua, 5.1 to 5.4. Ends with status 1 if any check fails.
 
 local real_print = print
-local SCRIPTS = "release/stage3-scripts/Aurora/User/Scripts"
-local MONITOR = SCRIPTS .. "/Utility/SystemMonitor"
+local MONITOR = "release/stage3-scripts/part-A/SystemMonitor"
+local BOOT = "release/stage3-scripts/part-B/Main.lua"
 local FIXTURES = "tests/lua/fixtures"
 package.path = "tests/lua/?.lua;" .. MONITOR .. "/?.lua;" .. package.path
 
@@ -28,7 +28,7 @@ end
 
 local LIB_SOURCE = slurp(MONITOR .. "/NightsilkLib.lua")
 local MAIN_SOURCE = slurp(MONITOR .. "/main.lua")
-local BOOT_SOURCE = slurp(SCRIPTS .. "/Main.lua")
+local BOOT_SOURCE = slurp(BOOT)
 local REAL = {}
 for _, name in ipairs({ "boot.txt", "log.txt", "sens.txt", "games.txt", "now.txt" }) do
     REAL[name] = slurp(FIXTURES .. "/" .. name)
@@ -133,7 +133,7 @@ end
 -- Starts Aurora with Run Main.lua On Boot ticked.
 local function start_aurora(env)
     package.loaded["Enums"] = true
-    local ok, err = pcall(dofile, SCRIPTS .. "/Main.lua")
+    local ok, err = pcall(dofile, BOOT)
     env.error = not ok and tostring(err) or nil
     return ok
 end
