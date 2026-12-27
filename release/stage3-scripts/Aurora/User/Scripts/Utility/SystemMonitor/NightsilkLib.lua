@@ -56,14 +56,17 @@ function NS.line_mode()
     if mode ~= nil then return mode end
     if NS.dir == nil then return "unknown" end
     local path = NS.dir .. "probe.txt"
-    mode = "unknown"
+    local found = "unknown"
     local ok, r = pcall(FileSystem.WriteFile, path, "a\r\nb")
     if ok and r ~= false then
         local n = size_of(path)
-        if n == 4 then mode = "binary" elseif n == 5 then mode = "text" end
+        if n == 4 then found = "binary" elseif n == 5 then found = "text" end
+        -- Remembered only when the test file was written: then the answer,
+        -- or Aurora not telling sizes at all, will not change.
+        if n == 4 or n == 5 or n == nil then mode = found end
     end
     pcall(FileSystem.DeleteFile, path)
-    return mode
+    return found
 end
 
 local function plain(text)
@@ -80,7 +83,7 @@ function NS.write(path, text)
     local back = NS.read(path)
     if back == nil or plain(back) ~= plain(text) then return false end
     local n = size_of(path)
-    if how ~= "unknown" and n ~= nil and n ~= #text then return false end
+    if n ~= nil and n ~= #text then return false end
     return true
 end
 

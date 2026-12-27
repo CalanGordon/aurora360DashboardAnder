@@ -149,11 +149,13 @@ emulation() {
 # The Aurora scripts of stage 3 against a pretend Aurora, under every Lua
 # from 5.1 to 5.4 (Aurora's own is 5.2 or later: its stock scripts use goto).
 scripts_tests() {
-	local lua
+	local lua bad=0
 	for lua in lua5.1 lua5.2 lua5.3 lua5.4; do
 		"$lua" -v
-		"$lua" tests/lua/run.lua
+		# Every version runs even after one fails, so one build shows them all.
+		"$lua" tests/lua/run.lua || bad=1
 	done
+	return $bad
 }
 
 step versions versions
