@@ -49,24 +49,24 @@ end
 -- end into two bytes itself ("text"). Found out once, with a four-byte
 -- file in the script's own folder (NS.dir), so that every file this
 -- script writes ends its lines the way the recorder and PeerPressure
--- wrote theirs.
-local mode = nil
+-- wrote theirs. The second answer is whether file sizes can be believed:
+-- not when Aurora gives no size, or a size the test file cannot have.
+local mode, sizes = nil, true
 
 function NS.line_mode()
-    if mode ~= nil then return mode end
-    if NS.dir == nil then return "unknown" end
+    if mode ~= nil then return mode, sizes end
+    if NS.dir == nil then return "unknown", true end
     local path = NS.dir .. "probe.txt"
-    local found = "unknown"
+    local found, believe = "unknown", true
     local ok, r = pcall(FileSystem.WriteFile, path, "a\r\nb")
     if ok and r ~= false then
         local n = size_of(path)
-        if n == 4 then found = "binary" elseif n == 5 then found = "text" end
-        -- Remembered only when the test file was written: then the answer,
-        -- or Aurora not telling sizes at all, will not change.
-        if n == 4 or n == 5 or n == nil then mode = found end
+        if n == 4 then found = "binary" elseif n == 5 then found = "text" else believe = false end
+        -- Remembered only when the test file was written: then the answer will not change.
+        mode, sizes = found, believe
     end
     pcall(FileSystem.DeleteFile, path)
-    return found
+    return found, believe
 end
 
 local function plain(text)
@@ -74,16 +74,16 @@ local function plain(text)
 end
 
 -- Writes, then checks: true only when the file reads back as the text
--- and, where Aurora can tell its size, has exactly as many bytes.
+-- and, where its size can be believed, has exactly as many bytes.
 function NS.write(path, text)
-    local how = NS.line_mode()
+    local how, believe = NS.line_mode()
     local data = how == "text" and plain(text) or text
     local ok, r = pcall(FileSystem.WriteFile, path, data)
     if not ok or r == false then return false end
     local back = NS.read(path)
     if back == nil or plain(back) ~= plain(text) then return false end
     local n = size_of(path)
-    if n ~= nil and n ~= #text then return false end
+    if believe and n ~= nil and n ~= #text then return false end
     return true
 end
 

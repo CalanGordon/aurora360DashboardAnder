@@ -38,7 +38,8 @@ function Fake.new()
         sql_broken = false,  -- the database gives nothing
         web = false,         -- NOVA's web server answers
         text_mode = false,   -- Aurora turns line ends into two bytes itself
-        no_sizes = false,    -- GetFileSize is not there
+        no_sizes = false,    -- GetFileSize fails
+        bad_sizes = false,   -- GetFileSize says 0 for every file
         write_fails = {},    -- lower-case path -> "refuse" | "garbage" | "empty"
         delete_fails = {},   -- lower-case path -> true
         time = nil,          -- what Aurora.GetTime gives
@@ -126,6 +127,7 @@ function Fake.new()
     })
     rawset(FileSystem, "GetFileSize", function(path)
         if env.no_sizes then error("this Aurora cannot tell a file's size") end
+        if env.bad_sizes then return 0 end
         local text = env.files[key_of(path)]
         return text and #text or 0
     end)

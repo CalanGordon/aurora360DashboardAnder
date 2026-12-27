@@ -748,6 +748,21 @@ do
     check(open_monitor(env), "ran")
     eq(env.get(SIDE .. "48413632.ini"), lib().ini_text("48413632"), "written without file sizes")
     hold(env, "no file sizes")
+    env = console()
+    env.bad_sizes = true
+    env.answer(L("Choose games to record"), L("Harissa64"), B("Turn on"), BACK, BACK)
+    check(open_monitor(env), "ran")
+    eq(env.get(SIDE .. "48413632.ini"), lib().ini_text("48413632"), "written when Aurora gives a size of 0 for everything")
+    hold(env, "file sizes that mean nothing")
+    -- The four-byte test file can't be written, and Aurora adds the second byte itself:
+    -- the size shows the file is wrong, so it is not left behind.
+    env = console()
+    env.text_mode = true
+    env.write_fails[string.lower(BASE .. "probe.txt")] = "refuse"
+    env.answer(L("Choose games to record"), L("Harissa64"), B("Turn on"), B("OK"), BACK, BACK)
+    check(open_monitor(env), "ran")
+    eq(env.get(SIDE .. "48413632.ini"), nil, "a file with doubled line ends is not left behind")
+    hold(env, "line ends that can't be found out")
 
     -- Programs that must never get a settings file.
     env = console()
@@ -1090,7 +1105,7 @@ do
             end
             env.put(REC .. "games.txt", games_file(list))
         end
-        for name in pairs(REAL) do
+        for _, name in ipairs({ "boot.txt", "log.txt", "sens.txt", "games.txt", "now.txt" }) do
             local dice = rnd(12)
             if dice == 1 then env.files[string.lower(REC .. name)] = nil end
             if dice == 2 then env.put(REC .. name, junk()) end
@@ -1112,6 +1127,7 @@ do
         -- Without file sizes the script cannot tell which way Aurora ends lines,
         -- so that pair is left out: there it writes what it is given.
         env.no_sizes = not env.text_mode and rnd(5) == 1
+        env.bad_sizes = not env.text_mode and rnd(8) == 1
         if rnd(6) == 1 then env.sql_broken = rnd(2) == 1 and true or "error" end
         if rnd(6) == 1 then env.feeds = {} end
         if rnd(6) == 1 then env.time = { Hour = rnd(24) - 1, Minute = rnd(60) - 1 } end
