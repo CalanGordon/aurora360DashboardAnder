@@ -255,6 +255,48 @@ local function rnd(n)
 end
 
 ---------------------------------------------------------------------------
+-- 0. Aurora listing its scripts. It runs each script's file once in a bare
+-- Lua to read its title. On the console that Lua had no maths library
+-- (27 December 2026: "attempt to index a nil value (global 'math')", and
+-- the script was left off the list). Here it has no library at all and
+-- none of Aurora's own functions, only require, print and enum.
+---------------------------------------------------------------------------
+
+begin("listing")
+do
+    local keep = {}
+    local gone = { "math", "string", "table", "os", "io", "coroutine", "debug", "utf8", "bit32",
+        "FileSystem", "Script", "Sql", "Http", "Aurora", "Kernel", "Content", "IniFile",
+        "pcall", "error", "tonumber", "tostring", "type", "pairs", "ipairs", "select", "next",
+        "setmetatable", "getmetatable", "rawget", "rawset", "load", "loadstring", "assert", "unpack" }
+    console()
+    local run, protect, each, loaders_first = dofile, pcall, pairs, loaders[1]
+    local function bare(f)
+        for _, name in ipairs(gone) do keep[name] = _G[name]; _G[name] = nil end
+        local ok, err = protect(f)
+        for name, value in each(keep) do _G[name] = value end
+        return ok, err
+    end
+    package.loaded["NightsilkLib"] = nil
+    main, scriptTitle, scriptPermissions, scriptIcon, scriptDescription = nil, nil, nil, nil, nil
+    local ok, err = bare(function() run(MONITOR .. "/main.lua") end)
+    check(ok, "System Monitor's file loads in a bare Lua: " .. tostring(err))
+    eq(scriptTitle, "System Monitor", "its title can be read")
+    eq(type(scriptPermissions), "table", "its permissions can be read")
+    eq(scriptIcon, "icon.png", "its icon can be read")
+    eq(type(main), "function", "its main is there")
+    eq(package.loaded["NightsilkLib"], nil, "the shared file is not loaded just to list the script")
+    local chunk = loaders_first(LIB_SOURCE, "NightsilkLib")
+    local made
+    ok, err = bare(function() made = chunk() end)
+    check(ok, "the shared file loads in a bare Lua: " .. tostring(err))
+    eq(type(made), "table", "and gives its table")
+    check(not string.find(LIB_SOURCE, "math%."), "the shared file never names the maths library")
+    check(not string.find(MAIN_SOURCE, "math%."), "System Monitor never names the maths library")
+    check(not string.find(BOOT_SOURCE, "math%."), "Main.lua never names the maths library")
+end
+
+---------------------------------------------------------------------------
 -- 1. The shared file on the console's real files
 ---------------------------------------------------------------------------
 
@@ -989,6 +1031,17 @@ do
     eq(#env.notes, 1, "a new game is told")
     has(env.notes[1] or "", "harissa64, 26 min", "named from its path when the list doesn't have it")
     hold(env, "new game")
+
+    -- A start-up Lua with no maths library, like the one that lists scripts.
+    env = console()
+    local maths = math
+    math = nil
+    local started = start_aurora(env)
+    math = maths
+    check(started, "started with no maths library")
+    eq(#env.notes, 1, "the notification still comes with no maths library")
+    has(table.concat(env.printed, "\n"), "Nightsilk stats: told about game 1", "and its log line")
+    hold(env, "no maths library at start")
 
     -- Without names.txt the folder name is used.
     env = console()

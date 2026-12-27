@@ -5,7 +5,10 @@ scriptDescription = "Past games with their temperatures, memory and network use,
 scriptIcon = "icon.png"
 scriptPermissions = { "http", "filesystem", "sql" }
 
-local NS = require("NightsilkLib")
+-- Nothing above or below runs anything while this file loads: Aurora reads
+-- it once in a bare Lua just to list the script. The shared file is loaded
+-- when the script is opened, in main().
+local NS = nil
 
 local OLD_FILE = "old_ticker.txt"      -- the ticker address that was there before
 local LOCK = "starting.txt"            -- left behind when Main.lua's part did not finish
@@ -104,7 +107,7 @@ end
 -- Right now
 ---------------------------------------------------------------------------
 
-local function round(v) return math.floor((tonumber(v) or 0) + 0.5) end
+local function round(v) return NS.floor((tonumber(v) or 0) + 0.5) end
 
 local function memory()
     local ok, m = pcall(Aurora.GetMemoryInfo)
@@ -403,6 +406,7 @@ local function tickerOff()
 end
 
 function main()
+    NS = require("NightsilkLib")
     NS.dir = base()
     while true do
         local n = pick("System Monitor", "", {

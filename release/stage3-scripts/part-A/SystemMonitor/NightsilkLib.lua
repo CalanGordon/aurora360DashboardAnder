@@ -11,6 +11,11 @@
 --     itself (they begin with NS.MARK),
 --   - Game:\Plugins\WebRoot\nightsilk.xml, the ticker's text.
 -- Plain Lua only, so it runs the same on Lua 5.1 to 5.4.
+--
+-- Nothing here uses Lua's maths library, and no library at all is touched
+-- while the file loads. Aurora reads each script once in a bare Lua to
+-- list it, and that Lua has no maths library: a script that touches one
+-- while loading is left off the list.
 
 local NS = {}
 
@@ -20,7 +25,9 @@ NS.DLL = "NightsilkStats.xex"
 NS.STRIP = "Game:\\Plugins\\WebRoot\\nightsilk.xml"
 NS.MARK = "; Nightsilk Stats: made by the System Monitor script."
 
-local floor = math.floor
+local function floor(x) return x - x % 1 end
+local function least(a, b) if a < b then return a end return b end
+NS.floor = floor
 
 ---------------------------------------------------------------------------
 -- Files. Every call is wrapped: an error from Aurora means "didn't work".
@@ -374,7 +381,7 @@ function NS.name_of(title, image, content)
     local low = string.lower(image or "")
     local same = {}
     local function fits(c)
-        local n = math.min(#low, #c.tail)
+        local n = least(#low, #c.tail)
         return n >= 5 and string.sub(low, -n) == string.sub(c.tail, -n)
     end
     for _, c in ipairs(content or {}) do
@@ -494,7 +501,7 @@ end
 -- recognises its own file when it reads it back through Aurora.
 function NS.ticker_xml(sessions, content, offset)
     local items = {}
-    for i = 1, math.min(3, #sessions) do
+    for i = 1, least(3, #sessions) do
         local s = sessions[i]
         local text = (i == 1 and "Last game, " or "Before that, ") .. NS.when_text(s, offset) .. ": " ..
             NS.session_line(s, NS.name_of(s.title, s.image, content))
