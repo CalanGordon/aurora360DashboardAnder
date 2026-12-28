@@ -84,3 +84,12 @@ RESULT, 29 DEC
     Still refused: the changed file is the problem. Route closed.
     Starts: the changed file is fine and the refusal came from loading
     the recorder, which means PeerPressure did try to load it.
+
+FINAL RESULT, 29 DEC - ROUTE CLOSED
+  With sideload.ini deleted from Hdd1 > AuroraTest (checked by listing
+  the folder), the modified Aurora.xex still would not start. So the
+  console refuses the changed file itself; the unchanged copy in the
+  same folder started normally in test 1. Why it is refused is not
+  known. The recorder cannot be put into Aurora on this console, so
+  network readings on the dashboard are not possible with PeerPressure.
+  Hdd1 > AuroraTest is no longer needed and can be deleted.
