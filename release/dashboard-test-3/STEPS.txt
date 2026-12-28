@@ -71,3 +71,13 @@ NOT TESTED
     an unsigned, unencrypted Aurora; whether it accepts the title id;
     whether PeerPressure then loads the recorder; whether Aurora
     behaves differently under another file name or with a title id.
+
+RESULT, 29 DEC
+  Both copies start. PeerPressure loaded the recorder into
+  AuroraTitle.xex: the recorder's log has a new line naming
+  ...\AuroraTest\AuroraTitle.xex, and its start counter went to 7 with
+  a good start marked at 2:00. No "dll loaded" notification was shown.
+  That run lasted about 2 minutes 35 seconds, so the recorder's next
+  writes (3:00 and 4:00) never came. Still to see: a reading taken
+  inside Aurora, with network numbers. That needs a run of six minutes
+  or more.
