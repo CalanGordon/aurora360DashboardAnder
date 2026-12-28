@@ -1,0 +1,73 @@
+NIGHTSILK STATS - DASHBOARD TEST 3
+==================================
+
+WHY TEST 2 WAS REFUSED (my best explanation, not proven)
+  Aurora.xex was built with Microsoft's development kit: it is signed,
+  and its program data is encrypted. The programs this console runs
+  with changed or home-made headers (the recorder, WeatherGuru 360) are
+  neither signed nor encrypted. Adding the title id changed Aurora's
+  header, so its signature stopped matching, while its data was still
+  encrypted. The console refused that mix.
+
+WHAT IS IN THIS FOLDER
+  AuroraPlain.xex   your Aurora with the signature and the encryption
+                    removed. No title id. 12,333,056 bytes.
+                    SHA-256 7351b753defe6937...
+  AuroraTitle.xex   the same, plus title id 4E534155.
+                    SHA-256 e7c7bc2eaea359f0...
+  sideload.ini      names title id 4E534155 and NightsilkStats.xex
+  NightsilkStats.xex is already in Hdd1 > AuroraTest from test 1.
+  Neither Aurora file is on GitHub: Aurora is not ours to publish.
+  Both were made on this Mac by tools/xex_unprotect.py and
+  tools/xex_add_title.py.
+
+WHAT IS THE SAME AS YOUR AURORA
+  The program. Its header holds a check value for every one of its 191
+  pages, made from the decrypted program; all 191 fit the data in both
+  files. So the program in these copies is exactly the one in your
+  Aurora.xex, only stored without encryption.
+
+HOW IT STAYS SAFE
+  Same as before: only Hdd1 > AuroraTest is involved. What starts at
+  power-on is your real Aurora in Hdd1 > PeerPressure > Dashboard,
+  which is not touched. If a copy misbehaves, turn the console off and
+  on. NEVER copy these files into Hdd1 > PeerPressure > Dashboard.
+
+STEPS (you copy; I never write to the console)
+  1. Be in your normal Aurora.
+  2. Copy AuroraPlain.xex, AuroraTitle.xex and sideload.ini from this
+     folder into Hdd1 > AuroraTest. Leave everything else there as it
+     is (the Aurora.xex from test 2 can stay; it is not used).
+  3. In the file manager, start Hdd1 > AuroraTest > AuroraPlain.xex.
+       Starts (a fresh-looking Aurora appears): good. Go back to your
+       normal Aurora (Xbox button > Aurora Home, or off and on) and do
+       step 4.
+       "Couldn't start": the explanation above is wrong, or this
+       console will not run an unsigned Aurora. Stop and tell me.
+  4. Start Hdd1 > AuroraTest > AuroraTitle.xex.
+       a. "Couldn't start": the title id itself is what is refused.
+       b. Starts, no "dll loaded" notification.
+       c. Starts and the notification appears. Leave it open for at
+          least five minutes (stopping between 0:30 and 2:00 counts as
+          a failed start for the recorder's guard).
+  5. Go back to your normal Aurora and tell me what steps 3 and 4 did.
+
+POSSIBLE SIDE EFFECT
+  A program with a title id can show up in the signed-in profile's list
+  of played games as an unnamed entry. I do not know whether this one
+  will.
+
+UNDO
+  Delete the folder Hdd1 > AuroraTest.
+
+TESTED
+  - Both tools' own checks on made-up files (GitHub runs them with
+    every build), including that a file locked with another key, a
+    damaged file and a wrong result are all refused.
+  - On your Aurora.xex: all 191 page check values fit the decrypted
+    data; the files were read back from disk and checked again.
+NOT TESTED
+  - Anything on a console. In particular: whether the console starts
+    an unsigned, unencrypted Aurora; whether it accepts the title id;
+    whether PeerPressure then loads the recorder; whether Aurora
+    behaves differently under another file name or with a title id.

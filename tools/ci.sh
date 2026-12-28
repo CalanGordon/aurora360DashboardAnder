@@ -141,10 +141,13 @@ check_xex() {
 	"$PYTHON" tools/check_xex.py "$OUT/$NAME.xex" "$B/$NAME.elf" "$B/imports.txt" "$LOAD_ADDRESS" "$STAGE"
 }
 
-# The tool that adds a title id to a copy of a .xex, on made-up headers and
-# on the .xex just built.
+# The tools that change a copy of a .xex: one adds a title id (tried on
+# made-up headers and on the .xex just built), one removes a development
+# kit's signature and encryption (tried on made-up files).
 header_tool() {
+	openssl version
 	"$PYTHON" tools/xex_add_title.py --self-test "$OUT/$NAME.xex"
+	"$PYTHON" tools/xex_unprotect.py --self-test
 }
 
 # The real PowerPC code, run in an emulator against a pretend kernel.
