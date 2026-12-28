@@ -72,3 +72,15 @@ NOT TESTED
   - Whether PeerPressure then loads the recorder, or skips Aurora for
     another reason.
   - Whether Aurora behaves differently when it has a title id.
+
+RESULT, 29 DEC
+  Outcome a: the console said the game could not start. Read back from
+  the console: Hdd1 > AuroraTest holds the modified file, your real
+  Aurora.xex is still the original, the recorder's files are unchanged.
+  Not known yet: whether the console refuses the changed file itself,
+  or whether PeerPressure tried to load the recorder into it and that
+  failed. One more start tells them apart: delete sideload.ini from
+  Hdd1 > AuroraTest (only that file) and start that Aurora.xex again.
+    Still refused: the changed file is the problem. Route closed.
+    Starts: the changed file is fine and the refusal came from loading
+    the recorder, which means PeerPressure did try to load it.
