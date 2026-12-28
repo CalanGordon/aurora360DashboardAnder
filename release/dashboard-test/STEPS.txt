@@ -54,6 +54,28 @@ WHAT THE RESULT MEANS
   shows), but removing the file afterwards would need a way to reach the
   drive without Aurora.
 
+SAFETY CHECK, 29 DEC (read from your console, nothing changed on it)
+  - What starts at power-on is set in PeerPressure's Config.ini:
+    DashboardPath = ...\PeerPressure\Dashboard\Aurora.xex. The test
+    changes neither that file nor that folder.
+  - PeerPressure's own notes say a sideload.ini is read only when a
+    program in the same folder is started. The test's sideload.ini sits
+    in Hdd1 > AuroraTest, so it does nothing unless you start the copy.
+  - The recorder in this folder is byte for byte the one already in
+    Hdd1 > PeerPressure > SideLoading (same SHA-256), which has run six
+    times on your console.
+  - The recorder can open only seven files, all in Hdd1 > Nightsilk
+    (boot, log, sens, games, now, off). It has no code that writes
+    anywhere else, and none that touches the console's built-in memory.
+  NOT CHECKABLE FROM HERE
+  - What happens inside the copy of Aurora while the recorder runs.
+    Aurora and the recorder both ask the console for temperatures; in a
+    game only the recorder does. Worst case I can see: the copy freezes
+    or shows odd numbers, and you turn the console off and on.
+  - If the copy stops between 0:30 and 2:00 twice, the recorder
+    switches itself off for games too. That is its start guard; tell me
+    and I will give the one step that resets it.
+
 UNDO
   Delete the folder Hdd1 > AuroraTest.
 
