@@ -17,10 +17,20 @@ HOW IT STAYS SAFE
   in WeatherGuru 360 (SHA-256 f66eb0d9...), not the newer one.
 
 STEPS (you copy; I never write to the console)
-  1. In Aurora's file manager, copy the whole folder
-       Hdd1 > PeerPressure > Dashboard
-     to a new folder Hdd1 > AuroraTest (so it holds Aurora.xex, Data,
-     Media, Plugins, Skins, User).
+  1. In Aurora's file manager, make a new folder Hdd1 > AuroraTest and
+     copy into it, from Hdd1 > PeerPressure > Dashboard, everything
+     EXCEPT the Data folder:
+       Aurora.xex   live.json   nxeart   Media   Plugins   Skins   User
+     Data is where Aurora keeps game covers and its game list, and is
+     almost certainly where the 5 GB is. I expect Aurora to make a new,
+     empty Data folder when the copy first starts, the way a fresh
+     install does; I have not checked that. The copy will then look like
+     a brand new Aurora: default look, no games listed. That is fine for
+     this test. If the copy will not start without Data, nothing is
+     lost: you are back in your normal Aurora, and I will find the few
+     files it needs.
+     If one of the other folders is also very large, leave it for now
+     and tell me which.
   2. Copy sideload.ini and NightsilkStats.xex from this folder into
      Hdd1 > AuroraTest, beside the copied Aurora.xex.
      DO NOT put either file in Hdd1 > PeerPressure > Dashboard.
@@ -49,5 +59,6 @@ UNDO
 
 NOT KNOWN
   - Whether the two title ids in sideload.ini are the right guesses.
-  - Whether a second copy of Aurora behaves exactly like the first (it
-    has its own copy of the settings and game list).
+  - Whether a copy of Aurora without its Data folder starts and makes
+    a new one. It starts with its own fresh settings and an empty game
+    list either way.
