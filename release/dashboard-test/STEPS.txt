@@ -84,3 +84,13 @@ NOT KNOWN
   - Whether a copy of Aurora without its Data folder starts and makes
     a new one. It starts with its own fresh settings and an empty game
     list either way.
+
+RESULT, 29 DEC
+  You started the copy. It ran as a normal, fresh Aurora (its own log
+  shows it running from Hdd1 > AuroraTest), but the recorder never
+  started: its files in Hdd1 > Nightsilk did not change. PeerPressure
+  did not load it into Aurora with either title id in sideload.ini.
+  The "backups" on screen were the fresh Aurora copying each game
+  update it found into its own Data > TitleUpdates folder. The
+  originals in Hdd1 > Content are still there. Those copies take disk
+  space until Hdd1 > AuroraTest is deleted.
