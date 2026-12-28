@@ -81,3 +81,10 @@ RESULT, 29 DEC
   writes (3:00 and 4:00) never came. Still to see: a reading taken
   inside Aurora, with network numbers. That needs a run of six minutes
   or more.
+
+RESULT OF THE LONGER RUN, 29 DEC
+  About eight minutes inside AuroraTitle.xex. The recorder wrote its
+  log line, marked a good start, wrote a games line (480 seconds) and a
+  full reading: four temperatures, fan, memory in use (134 MB, Aurora's
+  own), network counters and speed. All four sensors answered. No
+  crash log in the copy. The recorder works inside Aurora.
