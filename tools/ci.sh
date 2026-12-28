@@ -141,6 +141,12 @@ check_xex() {
 	"$PYTHON" tools/check_xex.py "$OUT/$NAME.xex" "$B/$NAME.elf" "$B/imports.txt" "$LOAD_ADDRESS" "$STAGE"
 }
 
+# The tool that adds a title id to a copy of a .xex, on made-up headers and
+# on the .xex just built.
+header_tool() {
+	"$PYTHON" tools/xex_add_title.py --self-test "$OUT/$NAME.xex"
+}
+
 # The real PowerPC code, run in an emulator against a pretend kernel.
 emulation() {
 	"$PYTHON" "$EMULATOR" "$B/$NAME.elf"
@@ -167,6 +173,7 @@ step reservations reservations
 step check_code check_code
 step pack_xex pack_xex
 step check_xex check_xex
+step header_tool header_tool
 step emulation emulation
 step scripts_tests scripts_tests
 

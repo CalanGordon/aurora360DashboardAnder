@@ -1,0 +1,74 @@
+NIGHTSILK STATS - DASHBOARD TEST 2
+==================================
+
+THE QUESTION
+  Test 1 showed PeerPressure does not load the recorder into Aurora as
+  it is: Aurora.xex has no title id for PeerPressure to match. The
+  Aurora.xex in this folder is a copy of yours with a title id added
+  (4E534155). Does PeerPressure load the recorder into that?
+
+WHAT IS IN THIS FOLDER
+  Aurora.xex          the modified copy, 12,333,056 bytes (same size as
+                      the real one - do not mix them up)
+                      SHA-256 987a518e744b15d7...
+  sideload.ini        names title id 4E534155
+  NightsilkStats.xex  the same recorder as test 1 (already in AuroraTest)
+  Aurora.xex is not on GitHub: it is Aurora's program, not ours to
+  publish. It was made on this Mac by tools/xex_add_title.py.
+
+WHAT WAS CHANGED IN Aurora.xex
+  34 bytes, all in the file's header, out of 12,333,056:
+    - one new line in the header's list (title id), and the count;
+    - 24 bytes of spare zero space now hold the title id details, in
+      the same shape as WeatherGuru 360's;
+    - the header's check value, worked out again.
+  The program itself (everything after the header) is byte for byte
+  the same. The file's signature was left alone and no longer matches;
+  PeerPressure does not check signatures.
+
+HOW IT STAYS SAFE
+  Same as test 1: only the copy in Hdd1 > AuroraTest is involved. What
+  starts at power-on is still your real Aurora in
+  Hdd1 > PeerPressure > Dashboard, which is not touched. If the copy
+  misbehaves, turn the console off and on.
+  NEVER copy this Aurora.xex into Hdd1 > PeerPressure > Dashboard.
+
+STEPS (you copy; I never write to the console)
+  1. Be in your normal Aurora (Xbox button > Aurora Home, or off and on).
+  2. Copy Aurora.xex and sideload.ini from this folder into
+     Hdd1 > AuroraTest, replacing the two files of the same names
+     there. Leave everything else in that folder as it is.
+  3. In the file manager, start Hdd1 > AuroraTest > Aurora.xex.
+  4. One of three things happens:
+     a. It will not start (an error, or you land back where you were).
+        The console refused the changed file. Nothing is harmed; tell me.
+     b. It starts and PeerPressure shows no "dll loaded" notification.
+     c. It starts and the notification appears. Leave it open for at
+        least five minutes (not just between 0:30 and 2:00: stopping
+        then counts as a failed start for the recorder's guard).
+  5. Go back to your normal Aurora and tell me which of a, b or c it
+     was. I will read the recorder's files (read only).
+
+POSSIBLE SIDE EFFECT
+  A program with a title id can show up in the signed-in profile's list
+  of played games as an unnamed entry. I do not know whether this one
+  will. It would be one harmless line in that list.
+
+UNDO
+  Delete the folder Hdd1 > AuroraTest.
+
+TESTED
+  - The tool's own checks (29) on made-up headers and on three real
+    files: the result reads back correctly, every other header and the
+    whole program are unchanged, and only bytes that were zero were
+    written over. The same checks run on GitHub with every build.
+  - The way the header's check value is worked out reproduces the value
+    stored in Aurora.xex, in PeerPressure's AuroraFixer.xex and in the
+    recorder, before any change.
+  - The Aurora.xex in Hdd1 > AuroraTest is the same file (same SHA-256)
+    as the one this copy was made from.
+NOT TESTED
+  - Whether the console starts the modified file at all.
+  - Whether PeerPressure then loads the recorder, or skips Aurora for
+    another reason.
+  - Whether Aurora behaves differently when it has a title id.
