@@ -1,0 +1,8 @@
+Lua 5.1.5  Copyright (C) 1994-2012 Lua.org, PUC-Rio
+Lua 5.1: 28086 passed, 0 failed
+Lua 5.2.4  Copyright (C) 1994-2015 Lua.org, PUC-Rio
+Lua 5.2: 28086 passed, 0 failed
+Lua 5.3.6  Copyright (C) 1994-2020 Lua.org, PUC-Rio
+Lua 5.3: 28086 passed, 0 failed
+Lua 5.4.6  Copyright (C) 1994-2023 Lua.org, PUC-Rio
+Lua 5.4: 28086 passed, 0 failed

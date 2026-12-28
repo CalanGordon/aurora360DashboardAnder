@@ -1,0 +1,4883 @@
+
+/home/runner/work/_temp/results/build/NightsilkStats.elf:	file format elf32-powerpc
+
+Disassembly of section .text:
+
+8a5e0000 <_start>:
+8a5e0000:      	stwu 1, -224(1)
+8a5e0004:      	mflr 0
+8a5e0008:      	stw 0, 8(1)
+8a5e000c:      	std 14, 80(1)
+8a5e0010:      	std 15, 88(1)
+8a5e0014:      	std 16, 96(1)
+8a5e0018:      	std 17, 104(1)
+8a5e001c:      	std 18, 112(1)
+8a5e0020:      	std 19, 120(1)
+8a5e0024:      	std 20, 128(1)
+8a5e0028:      	std 21, 136(1)
+8a5e002c:      	std 22, 144(1)
+8a5e0030:      	std 23, 152(1)
+8a5e0034:      	std 24, 160(1)
+8a5e0038:      	std 25, 168(1)
+8a5e003c:      	std 26, 176(1)
+8a5e0040:      	std 27, 184(1)
+8a5e0044:      	std 28, 192(1)
+8a5e0048:      	std 29, 200(1)
+8a5e004c:      	std 30, 208(1)
+8a5e0050:      	std 31, 216(1)
+8a5e0054:      	bl 0x8a5e4978 <DllMain>
+8a5e0058:      	ld 14, 80(1)
+8a5e005c:      	ld 15, 88(1)
+8a5e0060:      	ld 16, 96(1)
+8a5e0064:      	ld 17, 104(1)
+8a5e0068:      	ld 18, 112(1)
+8a5e006c:      	ld 19, 120(1)
+8a5e0070:      	ld 20, 128(1)
+8a5e0074:      	ld 21, 136(1)
+8a5e0078:      	ld 22, 144(1)
+8a5e007c:      	ld 23, 152(1)
+8a5e0080:      	ld 24, 160(1)
+8a5e0084:      	ld 25, 168(1)
+8a5e0088:      	ld 26, 176(1)
+8a5e008c:      	ld 27, 184(1)
+8a5e0090:      	ld 28, 192(1)
+8a5e0094:      	ld 29, 200(1)
+8a5e0098:      	ld 30, 208(1)
+8a5e009c:      	ld 31, 216(1)
+8a5e00a0:      	lwz 0, 8(1)
+8a5e00a4:      	mtlr 0
+8a5e00a8:      	addi 1, 1, 224
+8a5e00ac:      	blr
+
+8a5e00b0 <ExCreateThread>:
+8a5e00b0:      	stwu 1, -80(1)
+8a5e00b4:      	mflr 0
+8a5e00b8:      	stw 0, 84(1)
+8a5e00bc:      	bl 0x8a5e49e4
+8a5e00c0:      	lwz 0, 84(1)
+8a5e00c4:      	mtlr 0
+8a5e00c8:      	addi 1, 1, 80
+8a5e00cc:      	blr
+
+8a5e00d0 <HalSendSMCMessage>:
+8a5e00d0:      	stwu 1, -80(1)
+8a5e00d4:      	mflr 0
+8a5e00d8:      	stw 0, 84(1)
+8a5e00dc:      	bl 0x8a5e49f4
+8a5e00e0:      	lwz 0, 84(1)
+8a5e00e4:      	mtlr 0
+8a5e00e8:      	addi 1, 1, 80
+8a5e00ec:      	blr
+
+8a5e00f0 <KeDelayExecutionThread>:
+8a5e00f0:      	stwu 1, -80(1)
+8a5e00f4:      	mflr 0
+8a5e00f8:      	stw 0, 84(1)
+8a5e00fc:      	bl 0x8a5e4a04
+8a5e0100:      	lwz 0, 84(1)
+8a5e0104:      	mtlr 0
+8a5e0108:      	addi 1, 1, 80
+8a5e010c:      	blr
+
+8a5e0110 <KeQuerySystemTime>:
+8a5e0110:      	stwu 1, -80(1)
+8a5e0114:      	mflr 0
+8a5e0118:      	stw 0, 84(1)
+8a5e011c:      	bl 0x8a5e4a14
+8a5e0120:      	lwz 0, 84(1)
+8a5e0124:      	mtlr 0
+8a5e0128:      	addi 1, 1, 80
+8a5e012c:      	blr
+
+8a5e0130 <MmQueryStatistics>:
+8a5e0130:      	stwu 1, -80(1)
+8a5e0134:      	mflr 0
+8a5e0138:      	stw 0, 84(1)
+8a5e013c:      	bl 0x8a5e4a24
+8a5e0140:      	lwz 0, 84(1)
+8a5e0144:      	mtlr 0
+8a5e0148:      	addi 1, 1, 80
+8a5e014c:      	blr
+
+8a5e0150 <NicGetStats>:
+8a5e0150:      	stwu 1, -80(1)
+8a5e0154:      	mflr 0
+8a5e0158:      	stw 0, 84(1)
+8a5e015c:      	bl 0x8a5e4a34
+8a5e0160:      	lwz 0, 84(1)
+8a5e0164:      	mtlr 0
+8a5e0168:      	addi 1, 1, 80
+8a5e016c:      	blr
+
+8a5e0170 <NtClose>:
+8a5e0170:      	stwu 1, -80(1)
+8a5e0174:      	mflr 0
+8a5e0178:      	stw 0, 84(1)
+8a5e017c:      	bl 0x8a5e4a44
+8a5e0180:      	lwz 0, 84(1)
+8a5e0184:      	mtlr 0
+8a5e0188:      	addi 1, 1, 80
+8a5e018c:      	blr
+
+8a5e0190 <NtCreateFile>:
+8a5e0190:      	stwu 1, -96(1)
+8a5e0194:      	mflr 0
+8a5e0198:      	stw 0, 100(1)
+8a5e019c:      	li 12, 0
+8a5e01a0:      	stw 12, 80(1)
+8a5e01a4:      	lwz 11, 104(1)
+8a5e01a8:      	stw 11, 84(1)
+8a5e01ac:      	bl 0x8a5e4a54
+8a5e01b0:      	lwz 0, 100(1)
+8a5e01b4:      	mtlr 0
+8a5e01b8:      	addi 1, 1, 96
+8a5e01bc:      	blr
+
+8a5e01c0 <NtFlushBuffersFile>:
+8a5e01c0:      	stwu 1, -80(1)
+8a5e01c4:      	mflr 0
+8a5e01c8:      	stw 0, 84(1)
+8a5e01cc:      	bl 0x8a5e4a64
+8a5e01d0:      	lwz 0, 84(1)
+8a5e01d4:      	mtlr 0
+8a5e01d8:      	addi 1, 1, 80
+8a5e01dc:      	blr
+
+8a5e01e0 <NtQueryFullAttributesFile>:
+8a5e01e0:      	stwu 1, -80(1)
+8a5e01e4:      	mflr 0
+8a5e01e8:      	stw 0, 84(1)
+8a5e01ec:      	bl 0x8a5e4a74
+8a5e01f0:      	lwz 0, 84(1)
+8a5e01f4:      	mtlr 0
+8a5e01f8:      	addi 1, 1, 80
+8a5e01fc:      	blr
+
+8a5e0200 <NtReadFile>:
+8a5e0200:      	stwu 1, -80(1)
+8a5e0204:      	mflr 0
+8a5e0208:      	stw 0, 84(1)
+8a5e020c:      	bl 0x8a5e4a84
+8a5e0210:      	lwz 0, 84(1)
+8a5e0214:      	mtlr 0
+8a5e0218:      	addi 1, 1, 80
+8a5e021c:      	blr
+
+8a5e0220 <NtWriteFile>:
+8a5e0220:      	stwu 1, -80(1)
+8a5e0224:      	mflr 0
+8a5e0228:      	stw 0, 84(1)
+8a5e022c:      	bl 0x8a5e4a94
+8a5e0230:      	lwz 0, 84(1)
+8a5e0234:      	mtlr 0
+8a5e0238:      	addi 1, 1, 80
+8a5e023c:      	blr
+
+8a5e0240 <XamGetCurrentTitleId>:
+8a5e0240:      	stwu 1, -80(1)
+8a5e0244:      	mflr 0
+8a5e0248:      	stw 0, 84(1)
+8a5e024c:      	bl 0x8a5e4aa4
+8a5e0250:      	lwz 0, 84(1)
+8a5e0254:      	mtlr 0
+8a5e0258:      	addi 1, 1, 80
+8a5e025c:      	blr
+
+8a5e0260 <ns_put_char>:
+8a5e0260:      	lwz 5, 4(3)
+8a5e0264:      	lwz 6, 8(3)
+8a5e0268:      	cmplw	5, 6
+8a5e026c:      	bclr	4, 0
+8a5e0270:      	lwz 6, 0(3)
+8a5e0274:      	addi 7, 5, 1
+8a5e0278:      	stw 7, 4(3)
+8a5e027c:      	stbx 4, 6, 5
+8a5e0280:      	blr
+
+8a5e0284 <ns_put_text>:
+8a5e0284:      	lbz 5, 0(4)
+8a5e0288:      	b 0x8a5e0294 <ns_put_text+0x10>
+8a5e028c:      	lbz 5, 1(4)
+8a5e0290:      	addi 4, 4, 1
+8a5e0294:      	cmplwi	5, 0
+8a5e0298:      	bclr	12, 2
+8a5e029c:      	lwz 6, 4(3)
+8a5e02a0:      	lwz 7, 8(3)
+8a5e02a4:      	cmplw	6, 7
+8a5e02a8:      	bf	0, 0x8a5e028c <ns_put_text+0x8>
+8a5e02ac:      	lwz 7, 0(3)
+8a5e02b0:      	addi 8, 6, 1
+8a5e02b4:      	stw 8, 4(3)
+8a5e02b8:      	stbx 5, 7, 6
+8a5e02bc:      	b 0x8a5e028c <ns_put_text+0x8>
+
+8a5e02c0 <ns_put_number>:
+8a5e02c0:      	stwu 1, -32(1)
+8a5e02c4:      	cmplwi	5, 0
+8a5e02c8:      	bt	2, 0x8a5e0354 <ns_put_number+0x94>
+8a5e02cc:      	cmplwi	5, 10
+8a5e02d0:      	li 7, 10
+8a5e02d4:      	bt	0, 0x8a5e02e0 <ns_put_number+0x20>
+8a5e02d8:      	ori 5, 7, 0
+8a5e02dc:      	b 0x8a5e02e0 <ns_put_number+0x20>
+8a5e02e0:      	lis 7, -13108
+8a5e02e4:      	addi 6, 1, 21
+8a5e02e8:      	ori 7, 7, 52429
+8a5e02ec:      	mtctr 5
+8a5e02f0:      	mulhwu 8, 4, 7
+8a5e02f4:      	srwi 8, 8, 3
+8a5e02f8:      	mulli 9, 8, 10
+8a5e02fc:      	sub	4, 4, 9
+8a5e0300:      	ori 4, 4, 48
+8a5e0304:      	stbu 4, 1(6)
+8a5e0308:      	mr	4, 8
+8a5e030c:      	bdnz 0x8a5e02f0 <ns_put_number+0x30>
+8a5e0310:      	addi 4, 1, 22
+8a5e0314:      	add 4, 4, 5
+8a5e0318:      	mtctr 5
+8a5e031c:      	b 0x8a5e0328 <ns_put_number+0x68>
+8a5e0320:      	mr	4, 6
+8a5e0324:      	bdz 0x8a5e0354 <ns_put_number+0x94>
+8a5e0328:      	lwz 5, 4(3)
+8a5e032c:      	lwz 6, 8(3)
+8a5e0330:      	cmplw	5, 6
+8a5e0334:      	addi 6, 4, -1
+8a5e0338:      	bf	0, 0x8a5e0320 <ns_put_number+0x60>
+8a5e033c:      	lbz 4, -1(4)
+8a5e0340:      	addi 8, 5, 1
+8a5e0344:      	lwz 7, 0(3)
+8a5e0348:      	stw 8, 4(3)
+8a5e034c:      	stbx 4, 7, 5
+8a5e0350:      	b 0x8a5e0320 <ns_put_number+0x60>
+8a5e0354:      	addi 1, 1, 32
+8a5e0358:      	blr
+
+8a5e035c <ns_put_decimal>:
+8a5e035c:      	stwu 1, -32(1)
+8a5e0360:      	li 5, 1
+8a5e0364:      	cmplwi	4, 10
+8a5e0368:      	bt	0, 0x8a5e03a8 <ns_put_decimal+0x4c>
+8a5e036c:      	lis 6, -13108
+8a5e0370:      	ori 6, 6, 52429
+8a5e0374:      	mr	7, 4
+8a5e0378:      	mulhwu 8, 7, 6
+8a5e037c:      	cmplwi	7, 99
+8a5e0380:      	srwi 7, 8, 3
+8a5e0384:      	addi 5, 5, 1
+8a5e0388:      	bt	1, 0x8a5e0378 <ns_put_decimal+0x1c>
+8a5e038c:      	cmplwi	5, 0
+8a5e0390:      	bt	2, 0x8a5e041c <ns_put_decimal+0xc0>
+8a5e0394:      	cmplwi	5, 10
+8a5e0398:      	li 6, 10
+8a5e039c:      	bt	0, 0x8a5e03a8 <ns_put_decimal+0x4c>
+8a5e03a0:      	ori 5, 6, 0
+8a5e03a4:      	b 0x8a5e03a8 <ns_put_decimal+0x4c>
+8a5e03a8:      	lis 7, -13108
+8a5e03ac:      	addi 6, 1, 21
+8a5e03b0:      	ori 7, 7, 52429
+8a5e03b4:      	mtctr 5
+8a5e03b8:      	mulhwu 8, 4, 7
+8a5e03bc:      	srwi 8, 8, 3
+8a5e03c0:      	mulli 9, 8, 10
+8a5e03c4:      	sub	4, 4, 9
+8a5e03c8:      	ori 4, 4, 48
+8a5e03cc:      	stbu 4, 1(6)
+8a5e03d0:      	mr	4, 8
+8a5e03d4:      	bdnz 0x8a5e03b8 <ns_put_decimal+0x5c>
+8a5e03d8:      	addi 4, 1, 22
+8a5e03dc:      	add 4, 4, 5
+8a5e03e0:      	mtctr 5
+8a5e03e4:      	b 0x8a5e03f0 <ns_put_decimal+0x94>
+8a5e03e8:      	mr	4, 6
+8a5e03ec:      	bdz 0x8a5e041c <ns_put_decimal+0xc0>
+8a5e03f0:      	lwz 5, 4(3)
+8a5e03f4:      	lwz 6, 8(3)
+8a5e03f8:      	cmplw	5, 6
+8a5e03fc:      	addi 6, 4, -1
+8a5e0400:      	bf	0, 0x8a5e03e8 <ns_put_decimal+0x8c>
+8a5e0404:      	lbz 4, -1(4)
+8a5e0408:      	addi 8, 5, 1
+8a5e040c:      	lwz 7, 0(3)
+8a5e0410:      	stw 8, 4(3)
+8a5e0414:      	stbx 4, 7, 5
+8a5e0418:      	b 0x8a5e03e8 <ns_put_decimal+0x8c>
+8a5e041c:      	addi 1, 1, 32
+8a5e0420:      	blr
+
+8a5e0424 <ns_put_hex>:
+8a5e0424:      	cmplwi	5, 0
+8a5e0428:      	bclr	12, 2
+8a5e042c:      	cmplwi	5, 8
+8a5e0430:      	li 6, 8
+8a5e0434:      	bt	0, 0x8a5e0440 <ns_put_hex+0x1c>
+8a5e0438:      	ori 5, 6, 0
+8a5e043c:      	b 0x8a5e0440 <ns_put_hex+0x1c>
+8a5e0440:      	slwi 6, 5, 2
+8a5e0444:      	mtctr 5
+8a5e0448:      	addi 5, 6, -4
+8a5e044c:      	li 6, 48
+8a5e0450:      	b 0x8a5e045c <ns_put_hex+0x38>
+8a5e0454:      	addi 5, 5, -4
+8a5e0458:      	bdz 0x8a5e04a0 <ns_put_hex+0x7c>
+8a5e045c:      	lwz 7, 4(3)
+8a5e0460:      	lwz 8, 8(3)
+8a5e0464:      	cmplw	7, 8
+8a5e0468:      	bf	0, 0x8a5e0454 <ns_put_hex+0x30>
+8a5e046c:      	srw 8, 4, 5
+8a5e0470:      	lwz 9, 0(3)
+8a5e0474:      	addi 10, 7, 1
+8a5e0478:      	clrlwi	8, 8, 28
+8a5e047c:      	stw 10, 4(3)
+8a5e0480:      	addi 10, 8, 55
+8a5e0484:      	cmplwi	8, 10
+8a5e0488:      	rlwimi 8, 6, 0, 26, 27
+8a5e048c:      	bt	0, 0x8a5e0498 <ns_put_hex+0x74>
+8a5e0490:      	ori 8, 10, 0
+8a5e0494:      	b 0x8a5e0498 <ns_put_hex+0x74>
+8a5e0498:      	stbx 8, 9, 7
+8a5e049c:      	b 0x8a5e0454 <ns_put_hex+0x30>
+8a5e04a0:      	blr
+
+8a5e04a4 <ns_put_time>:
+8a5e04a4:      	stwu 1, -32(1)
+8a5e04a8:      	cmplwi	4, 0
+8a5e04ac:      	bt	2, 0x8a5e04b8 <ns_put_time+0x14>
+8a5e04b0:      	lwz 7, 0(4)
+8a5e04b4:      	b 0x8a5e04d4 <ns_put_time+0x30>
+8a5e04b8:      	li 7, 0
+8a5e04bc:      	addi 4, 1, 8
+8a5e04c0:      	stw 7, 16(1)
+8a5e04c4:      	stw 7, 12(1)
+8a5e04c8:      	stw 7, 28(1)
+8a5e04cc:      	stw 7, 24(1)
+8a5e04d0:      	stw 7, 20(1)
+8a5e04d4:      	lwz 5, 4(3)
+8a5e04d8:      	lis 8, -13108
+8a5e04dc:      	lwz 6, 8(3)
+8a5e04e0:      	ori 9, 8, 52429
+8a5e04e4:      	lis 8, 6553
+8a5e04e8:      	ori 8, 8, 39322
+8a5e04ec:      	cmplw	5, 6
+8a5e04f0:      	bf	0, 0x8a5e0530 <ns_put_time+0x8c>
+8a5e04f4:      	lis 6, 4194
+8a5e04f8:      	ori 6, 6, 19923
+8a5e04fc:      	mulhwu 6, 7, 6
+8a5e0500:      	srwi 6, 6, 6
+8a5e0504:      	addi 11, 5, 1
+8a5e0508:      	stw 11, 4(3)
+8a5e050c:      	lwz 11, 0(3)
+8a5e0510:      	mulhwu 10, 6, 8
+8a5e0514:      	mulli 10, 10, 10
+8a5e0518:      	sub	6, 6, 10
+8a5e051c:      	ori 6, 6, 48
+8a5e0520:      	stbx 6, 11, 5
+8a5e0524:      	lwz 5, 4(3)
+8a5e0528:      	lwz 6, 8(3)
+8a5e052c:      	cmplw	5, 6
+8a5e0530:      	mulhwu 9, 7, 9
+8a5e0534:      	bf	0, 0x8a5e0570 <ns_put_time+0xcc>
+8a5e0538:      	lis 6, 20971
+8a5e053c:      	ori 6, 6, 34079
+8a5e0540:      	mulhwu 6, 7, 6
+8a5e0544:      	srwi 6, 6, 5
+8a5e0548:      	addi 11, 5, 1
+8a5e054c:      	stw 11, 4(3)
+8a5e0550:      	lwz 11, 0(3)
+8a5e0554:      	mulhwu 10, 6, 8
+8a5e0558:      	mulli 10, 10, 10
+8a5e055c:      	sub	6, 6, 10
+8a5e0560:      	ori 6, 6, 48
+8a5e0564:      	stbx 6, 11, 5
+8a5e0568:      	lwz 5, 4(3)
+8a5e056c:      	lwz 6, 8(3)
+8a5e0570:      	cmplw	5, 6
+8a5e0574:      	srwi 9, 9, 3
+8a5e0578:      	bt	0, 0x8a5e06e0 <ns_put_time+0x23c>
+8a5e057c:      	bt	0, 0x8a5e0710 <ns_put_time+0x26c>
+8a5e0580:      	cmplw	5, 6
+8a5e0584:      	bf	0, 0x8a5e05a8 <ns_put_time+0x104>
+8a5e0588:      	lwz 6, 0(3)
+8a5e058c:      	addi 7, 5, 1
+8a5e0590:      	stw 7, 4(3)
+8a5e0594:      	li 7, 45
+8a5e0598:      	stbx 7, 6, 5
+8a5e059c:      	lwz 5, 4(3)
+8a5e05a0:      	lwz 6, 8(3)
+8a5e05a4:      	cmplw	5, 6
+8a5e05a8:      	lwz 7, 4(4)
+8a5e05ac:      	lis 8, -13108
+8a5e05b0:      	ori 8, 8, 52429
+8a5e05b4:      	mulhwu 8, 7, 8
+8a5e05b8:      	srwi 8, 8, 3
+8a5e05bc:      	bt	0, 0x8a5e0740 <ns_put_time+0x29c>
+8a5e05c0:      	cmplw	5, 6
+8a5e05c4:      	bt	0, 0x8a5e0778 <ns_put_time+0x2d4>
+8a5e05c8:      	bf	0, 0x8a5e05e8 <ns_put_time+0x144>
+8a5e05cc:      	lwz 6, 0(3)
+8a5e05d0:      	addi 7, 5, 1
+8a5e05d4:      	stw 7, 4(3)
+8a5e05d8:      	li 7, 45
+8a5e05dc:      	stbx 7, 6, 5
+8a5e05e0:      	lwz 5, 4(3)
+8a5e05e4:      	lwz 6, 8(3)
+8a5e05e8:      	lwz 7, 8(4)
+8a5e05ec:      	lis 8, -13108
+8a5e05f0:      	ori 8, 8, 52429
+8a5e05f4:      	cmplw	5, 6
+8a5e05f8:      	mulhwu 8, 7, 8
+8a5e05fc:      	srwi 8, 8, 3
+8a5e0600:      	bt	0, 0x8a5e07a8 <ns_put_time+0x304>
+8a5e0604:      	bt	0, 0x8a5e07e0 <ns_put_time+0x33c>
+8a5e0608:      	cmplw	5, 6
+8a5e060c:      	bf	0, 0x8a5e0630 <ns_put_time+0x18c>
+8a5e0610:      	lwz 6, 0(3)
+8a5e0614:      	addi 7, 5, 1
+8a5e0618:      	stw 7, 4(3)
+8a5e061c:      	li 7, 32
+8a5e0620:      	stbx 7, 6, 5
+8a5e0624:      	lwz 5, 4(3)
+8a5e0628:      	lwz 6, 8(3)
+8a5e062c:      	cmplw	5, 6
+8a5e0630:      	lwz 7, 12(4)
+8a5e0634:      	lis 8, -13108
+8a5e0638:      	ori 8, 8, 52429
+8a5e063c:      	mulhwu 8, 7, 8
+8a5e0640:      	srwi 8, 8, 3
+8a5e0644:      	bt	0, 0x8a5e0810 <ns_put_time+0x36c>
+8a5e0648:      	cmplw	5, 6
+8a5e064c:      	bt	0, 0x8a5e0848 <ns_put_time+0x3a4>
+8a5e0650:      	bf	0, 0x8a5e0670 <ns_put_time+0x1cc>
+8a5e0654:      	lwz 6, 0(3)
+8a5e0658:      	addi 7, 5, 1
+8a5e065c:      	stw 7, 4(3)
+8a5e0660:      	li 7, 58
+8a5e0664:      	stbx 7, 6, 5
+8a5e0668:      	lwz 5, 4(3)
+8a5e066c:      	lwz 6, 8(3)
+8a5e0670:      	lwz 7, 16(4)
+8a5e0674:      	lis 8, -13108
+8a5e0678:      	ori 8, 8, 52429
+8a5e067c:      	cmplw	5, 6
+8a5e0680:      	mulhwu 8, 7, 8
+8a5e0684:      	srwi 8, 8, 3
+8a5e0688:      	bt	0, 0x8a5e0878 <ns_put_time+0x3d4>
+8a5e068c:      	bt	0, 0x8a5e08b0 <ns_put_time+0x40c>
+8a5e0690:      	cmplw	5, 6
+8a5e0694:      	bf	0, 0x8a5e06b8 <ns_put_time+0x214>
+8a5e0698:      	lwz 6, 0(3)
+8a5e069c:      	addi 7, 5, 1
+8a5e06a0:      	stw 7, 4(3)
+8a5e06a4:      	li 7, 58
+8a5e06a8:      	stbx 7, 6, 5
+8a5e06ac:      	lwz 5, 4(3)
+8a5e06b0:      	lwz 6, 8(3)
+8a5e06b4:      	cmplw	5, 6
+8a5e06b8:      	lwz 4, 20(4)
+8a5e06bc:      	lis 7, -13108
+8a5e06c0:      	ori 7, 7, 52429
+8a5e06c4:      	mulhwu 7, 4, 7
+8a5e06c8:      	srwi 7, 7, 3
+8a5e06cc:      	bt	0, 0x8a5e08e0 <ns_put_time+0x43c>
+8a5e06d0:      	cmplw	5, 6
+8a5e06d4:      	bt	0, 0x8a5e0918 <ns_put_time+0x474>
+8a5e06d8:      	addi 1, 1, 32
+8a5e06dc:      	blr
+8a5e06e0:      	mulhwu 6, 9, 8
+8a5e06e4:      	lwz 8, 0(3)
+8a5e06e8:      	addi 10, 5, 1
+8a5e06ec:      	stw 10, 4(3)
+8a5e06f0:      	mulli 6, 6, 10
+8a5e06f4:      	sub	6, 9, 6
+8a5e06f8:      	ori 6, 6, 48
+8a5e06fc:      	stbx 6, 8, 5
+8a5e0700:      	lwz 5, 4(3)
+8a5e0704:      	lwz 6, 8(3)
+8a5e0708:      	cmplw	5, 6
+8a5e070c:      	bf	0, 0x8a5e0580 <ns_put_time+0xdc>
+8a5e0710:      	lwz 8, 0(3)
+8a5e0714:      	mulli 6, 9, 10
+8a5e0718:      	sub	6, 7, 6
+8a5e071c:      	addi 7, 5, 1
+8a5e0720:      	ori 6, 6, 48
+8a5e0724:      	stw 7, 4(3)
+8a5e0728:      	stbx 6, 8, 5
+8a5e072c:      	lwz 5, 4(3)
+8a5e0730:      	lwz 6, 8(3)
+8a5e0734:      	cmplw	5, 6
+8a5e0738:      	bt	0, 0x8a5e0588 <ns_put_time+0xe4>
+8a5e073c:      	b 0x8a5e05a8 <ns_put_time+0x104>
+8a5e0740:      	lis 6, 6553
+8a5e0744:      	ori 6, 6, 39322
+8a5e0748:      	mulhwu 6, 8, 6
+8a5e074c:      	lwz 9, 0(3)
+8a5e0750:      	addi 10, 5, 1
+8a5e0754:      	stw 10, 4(3)
+8a5e0758:      	mulli 6, 6, 10
+8a5e075c:      	sub	6, 8, 6
+8a5e0760:      	ori 6, 6, 48
+8a5e0764:      	stbx 6, 9, 5
+8a5e0768:      	lwz 5, 4(3)
+8a5e076c:      	lwz 6, 8(3)
+8a5e0770:      	cmplw	5, 6
+8a5e0774:      	bf	0, 0x8a5e05c8 <ns_put_time+0x124>
+8a5e0778:      	mulli 6, 8, 10
+8a5e077c:      	lwz 8, 0(3)
+8a5e0780:      	sub	6, 7, 6
+8a5e0784:      	addi 7, 5, 1
+8a5e0788:      	ori 6, 6, 48
+8a5e078c:      	stw 7, 4(3)
+8a5e0790:      	stbx 6, 8, 5
+8a5e0794:      	lwz 5, 4(3)
+8a5e0798:      	lwz 6, 8(3)
+8a5e079c:      	cmplw	5, 6
+8a5e07a0:      	bt	0, 0x8a5e05cc <ns_put_time+0x128>
+8a5e07a4:      	b 0x8a5e05e8 <ns_put_time+0x144>
+8a5e07a8:      	lis 6, 6553
+8a5e07ac:      	ori 6, 6, 39322
+8a5e07b0:      	mulhwu 6, 8, 6
+8a5e07b4:      	lwz 9, 0(3)
+8a5e07b8:      	addi 10, 5, 1
+8a5e07bc:      	stw 10, 4(3)
+8a5e07c0:      	mulli 6, 6, 10
+8a5e07c4:      	sub	6, 8, 6
+8a5e07c8:      	ori 6, 6, 48
+8a5e07cc:      	stbx 6, 9, 5
+8a5e07d0:      	lwz 5, 4(3)
+8a5e07d4:      	lwz 6, 8(3)
+8a5e07d8:      	cmplw	5, 6
+8a5e07dc:      	bf	0, 0x8a5e0608 <ns_put_time+0x164>
+8a5e07e0:      	mulli 6, 8, 10
+8a5e07e4:      	lwz 8, 0(3)
+8a5e07e8:      	sub	6, 7, 6
+8a5e07ec:      	addi 7, 5, 1
+8a5e07f0:      	ori 6, 6, 48
+8a5e07f4:      	stw 7, 4(3)
+8a5e07f8:      	stbx 6, 8, 5
+8a5e07fc:      	lwz 5, 4(3)
+8a5e0800:      	lwz 6, 8(3)
+8a5e0804:      	cmplw	5, 6
+8a5e0808:      	bt	0, 0x8a5e0610 <ns_put_time+0x16c>
+8a5e080c:      	b 0x8a5e0630 <ns_put_time+0x18c>
+8a5e0810:      	lis 6, 6553
+8a5e0814:      	ori 6, 6, 39322
+8a5e0818:      	mulhwu 6, 8, 6
+8a5e081c:      	lwz 9, 0(3)
+8a5e0820:      	addi 10, 5, 1
+8a5e0824:      	stw 10, 4(3)
+8a5e0828:      	mulli 6, 6, 10
+8a5e082c:      	sub	6, 8, 6
+8a5e0830:      	ori 6, 6, 48
+8a5e0834:      	stbx 6, 9, 5
+8a5e0838:      	lwz 5, 4(3)
+8a5e083c:      	lwz 6, 8(3)
+8a5e0840:      	cmplw	5, 6
+8a5e0844:      	bf	0, 0x8a5e0650 <ns_put_time+0x1ac>
+8a5e0848:      	mulli 6, 8, 10
+8a5e084c:      	lwz 8, 0(3)
+8a5e0850:      	sub	6, 7, 6
+8a5e0854:      	addi 7, 5, 1
+8a5e0858:      	ori 6, 6, 48
+8a5e085c:      	stw 7, 4(3)
+8a5e0860:      	stbx 6, 8, 5
+8a5e0864:      	lwz 5, 4(3)
+8a5e0868:      	lwz 6, 8(3)
+8a5e086c:      	cmplw	5, 6
+8a5e0870:      	bt	0, 0x8a5e0654 <ns_put_time+0x1b0>
+8a5e0874:      	b 0x8a5e0670 <ns_put_time+0x1cc>
+8a5e0878:      	lis 6, 6553
+8a5e087c:      	ori 6, 6, 39322
+8a5e0880:      	mulhwu 6, 8, 6
+8a5e0884:      	lwz 9, 0(3)
+8a5e0888:      	addi 10, 5, 1
+8a5e088c:      	stw 10, 4(3)
+8a5e0890:      	mulli 6, 6, 10
+8a5e0894:      	sub	6, 8, 6
+8a5e0898:      	ori 6, 6, 48
+8a5e089c:      	stbx 6, 9, 5
+8a5e08a0:      	lwz 5, 4(3)
+8a5e08a4:      	lwz 6, 8(3)
+8a5e08a8:      	cmplw	5, 6
+8a5e08ac:      	bf	0, 0x8a5e0690 <ns_put_time+0x1ec>
+8a5e08b0:      	mulli 6, 8, 10
+8a5e08b4:      	lwz 8, 0(3)
+8a5e08b8:      	sub	6, 7, 6
+8a5e08bc:      	addi 7, 5, 1
+8a5e08c0:      	ori 6, 6, 48
+8a5e08c4:      	stw 7, 4(3)
+8a5e08c8:      	stbx 6, 8, 5
+8a5e08cc:      	lwz 5, 4(3)
+8a5e08d0:      	lwz 6, 8(3)
+8a5e08d4:      	cmplw	5, 6
+8a5e08d8:      	bt	0, 0x8a5e0698 <ns_put_time+0x1f4>
+8a5e08dc:      	b 0x8a5e06b8 <ns_put_time+0x214>
+8a5e08e0:      	lis 6, 6553
+8a5e08e4:      	ori 6, 6, 39322
+8a5e08e8:      	mulhwu 6, 7, 6
+8a5e08ec:      	lwz 8, 0(3)
+8a5e08f0:      	addi 9, 5, 1
+8a5e08f4:      	stw 9, 4(3)
+8a5e08f8:      	mulli 6, 6, 10
+8a5e08fc:      	sub	6, 7, 6
+8a5e0900:      	ori 6, 6, 48
+8a5e0904:      	stbx 6, 8, 5
+8a5e0908:      	lwz 5, 4(3)
+8a5e090c:      	lwz 6, 8(3)
+8a5e0910:      	cmplw	5, 6
+8a5e0914:      	bf	0, 0x8a5e06d8 <ns_put_time+0x234>
+8a5e0918:      	mulli 6, 7, 10
+8a5e091c:      	lwz 7, 0(3)
+8a5e0920:      	sub	4, 4, 6
+8a5e0924:      	addi 6, 5, 1
+8a5e0928:      	stw 6, 4(3)
+8a5e092c:      	ori 3, 4, 48
+8a5e0930:      	stbx 3, 7, 5
+8a5e0934:      	addi 1, 1, 32
+8a5e0938:      	blr
+
+8a5e093c <ns_end_line>:
+8a5e093c:      	lwz 5, 4(3)
+8a5e0940:      	addi 6, 4, -2
+8a5e0944:      	cmplw	5, 6
+8a5e0948:      	bf	0, 0x8a5e096c <ns_end_line+0x30>
+8a5e094c:      	li 7, 32
+8a5e0950:      	lwz 8, 0(3)
+8a5e0954:      	addi 9, 5, 1
+8a5e0958:      	stw 9, 4(3)
+8a5e095c:      	stbx 7, 8, 5
+8a5e0960:      	lwz 5, 4(3)
+8a5e0964:      	cmplw	5, 6
+8a5e0968:      	bt	0, 0x8a5e0950 <ns_end_line+0x14>
+8a5e096c:      	lwz 5, 0(3)
+8a5e0970:      	li 6, 13
+8a5e0974:      	stw 4, 4(3)
+8a5e0978:      	add 5, 5, 4
+8a5e097c:      	stb 6, -2(5)
+8a5e0980:      	lwz 3, 0(3)
+8a5e0984:      	add 3, 3, 4
+8a5e0988:      	li 4, 10
+8a5e098c:      	stb 4, -1(3)
+8a5e0990:      	blr
+
+8a5e0994 <ns_filetime_to_unix>:
+8a5e0994:      	stwu 1, -16(1)
+8a5e0998:      	lis 6, 413
+8a5e099c:      	ori 6, 6, 45534
+8a5e09a0:      	cmplw	3, 6
+8a5e09a4:      	li 6, 1
+8a5e09a8:      	stw 30, 8(1)
+8a5e09ac:      	bt	0, 0x8a5e0b04 <ns_filetime_to_unix+0x170>
+8a5e09b0:      	lis 7, -10946
+8a5e09b4:      	ori 7, 7, 32768
+8a5e09b8:      	cmplw	4, 7
+8a5e09bc:      	xori 7, 3, 45534
+8a5e09c0:      	xoris 7, 7, 413
+8a5e09c4:      	li 8, 0
+8a5e09c8:      	cntlzw	7, 7
+8a5e09cc:      	bt	0, 0x8a5e09d4 <ns_filetime_to_unix+0x40>
+8a5e09d0:      	b 0x8a5e09d8 <ns_filetime_to_unix+0x44>
+8a5e09d4:      	addi 8, 6, 0
+8a5e09d8:      	srwi 7, 7, 5
+8a5e09dc:      	and. 7, 7, 8
+8a5e09e0:      	bf	2, 0x8a5e0b04 <ns_filetime_to_unix+0x170>
+8a5e09e4:      	lis 6, 103
+8a5e09e8:      	lis 8, -414
+8a5e09ec:      	lis 9, -10946
+8a5e09f0:      	ori 7, 6, 27008
+8a5e09f4:      	ori 6, 8, 20001
+8a5e09f8:      	ori 8, 9, 32768
+8a5e09fc:      	addi 9, 6, 1
+8a5e0a00:      	cmplw	4, 8
+8a5e0a04:      	lis 10, 152
+8a5e0a08:      	bt	0, 0x8a5e0a14 <ns_filetime_to_unix+0x80>
+8a5e0a0c:      	ori 6, 9, 0
+8a5e0a10:      	b 0x8a5e0a14 <ns_filetime_to_unix+0x80>
+8a5e0a14:      	ori 8, 10, 38527
+8a5e0a18:      	add 10, 6, 3
+8a5e0a1c:      	srwi 6, 10, 8
+8a5e0a20:      	li 11, 0
+8a5e0a24:      	cmplw	6, 8
+8a5e0a28:      	bt	1, 0x8a5e0a34 <ns_filetime_to_unix+0xa0>
+8a5e0a2c:      	ori 8, 11, 0
+8a5e0a30:      	b 0x8a5e0a38 <ns_filetime_to_unix+0xa4>
+8a5e0a34:      	addi 8, 7, 0
+8a5e0a38:      	lis 12, 27487
+8a5e0a3c:      	add 6, 8, 6
+8a5e0a40:      	ori 3, 12, 51819
+8a5e0a44:      	rlwimi 10, 6, 8, 0, 23
+8a5e0a48:      	mulhwu 12, 10, 3
+8a5e0a4c:      	addi 8, 4, -32768
+8a5e0a50:      	srwi 0, 12, 22
+8a5e0a54:      	addis 8, 8, 10946
+8a5e0a58:      	rotlwi	9, 8, 8
+8a5e0a5c:      	li 6, 1
+8a5e0a60:      	mullw 0, 0, 7
+8a5e0a64:      	add 10, 0, 10
+8a5e0a68:      	rlwimi 9, 10, 8, 0, 23
+8a5e0a6c:      	bt	1, 0x8a5e0a74 <ns_filetime_to_unix+0xe0>
+8a5e0a70:      	b 0x8a5e0a78 <ns_filetime_to_unix+0xe4>
+8a5e0a74:      	addi 11, 6, 0
+8a5e0a78:      	rlwinm 12, 12, 18, 14, 23
+8a5e0a7c:      	slwi 30, 11, 16
+8a5e0a80:      	mulhwu 10, 9, 3
+8a5e0a84:      	srwi 11, 10, 22
+8a5e0a88:      	or 10, 11, 12
+8a5e0a8c:      	or 0, 30, 12
+8a5e0a90:      	rlwinm 12, 10, 24, 24, 31
+8a5e0a94:      	rlwimi. 12, 0, 24, 8, 23
+8a5e0a98:      	bf	2, 0x8a5e0b04 <ns_filetime_to_unix+0x170>
+8a5e0a9c:      	mullw 6, 11, 7
+8a5e0aa0:      	rotlwi	11, 8, 16
+8a5e0aa4:      	add 6, 6, 9
+8a5e0aa8:      	rlwimi 11, 6, 8, 0, 23
+8a5e0aac:      	rotlwi	8, 8, 24
+8a5e0ab0:      	mulhwu 6, 11, 3
+8a5e0ab4:      	srwi 9, 6, 22
+8a5e0ab8:      	slwi 10, 10, 16
+8a5e0abc:      	rlwinm 4, 4, 0, 24, 24
+8a5e0ac0:      	rlwinm 6, 6, 18, 14, 23
+8a5e0ac4:      	or 6, 10, 6
+8a5e0ac8:      	mullw 9, 9, 7
+8a5e0acc:      	add 9, 9, 11
+8a5e0ad0:      	rlwimi 8, 9, 8, 0, 23
+8a5e0ad4:      	mulhwu 9, 8, 3
+8a5e0ad8:      	srwi 9, 9, 22
+8a5e0adc:      	or 6, 9, 6
+8a5e0ae0:      	slwi 6, 6, 8
+8a5e0ae4:      	mullw 7, 9, 7
+8a5e0ae8:      	add 7, 7, 8
+8a5e0aec:      	rlwimi 4, 7, 8, 0, 23
+8a5e0af0:      	mulhwu 3, 4, 3
+8a5e0af4:      	srwi 3, 3, 22
+8a5e0af8:      	or 3, 3, 6
+8a5e0afc:      	li 6, 0
+8a5e0b00:      	stw 3, 0(5)
+8a5e0b04:      	mr	3, 6
+8a5e0b08:      	lwz 30, 8(1)
+8a5e0b0c:      	addi 1, 1, 16
+8a5e0b10:      	blr
+
+8a5e0b14 <ns_unix_to_time>:
+8a5e0b14:      	lis 5, -15826
+8a5e0b18:      	ori 5, 5, 17671
+8a5e0b1c:      	mulhwu 5, 3, 5
+8a5e0b20:      	lis 7, -3
+8a5e0b24:      	srwi 8, 5, 16
+8a5e0b28:      	ori 7, 7, 50511
+8a5e0b2c:      	lis 6, 7
+8a5e0b30:      	addi 5, 8, -1428
+8a5e0b34:      	addi 9, 7, -5839
+8a5e0b38:      	ori 6, 6, 11617
+8a5e0b3c:      	addis 5, 5, 11
+8a5e0b40:      	addis 9, 9, 1
+8a5e0b44:      	mulhwu 6, 5, 6
+8a5e0b48:      	srwi 6, 6, 4
+8a5e0b4c:      	lis 11, 114
+8a5e0b50:      	ori 11, 11, 54849
+8a5e0b54:      	mullw 8, 8, 9
+8a5e0b58:      	lis 9, -28254
+8a5e0b5c:      	ori 9, 9, 46021
+8a5e0b60:      	add 3, 8, 3
+8a5e0b64:      	mulhwu 8, 3, 9
+8a5e0b68:      	srwi 8, 8, 11
+8a5e0b6c:      	stw 8, 12(4)
+8a5e0b70:      	lis 9, -30584
+8a5e0b74:      	ori 9, 9, 34953
+8a5e0b78:      	mullw 7, 6, 7
+8a5e0b7c:      	add 5, 7, 5
+8a5e0b80:      	srwi 12, 5, 4
+8a5e0b84:      	srwi 7, 5, 2
+8a5e0b88:      	mulli 10, 8, -3600
+8a5e0b8c:      	add 3, 10, 3
+8a5e0b90:      	lis 10, 14699
+8a5e0b94:      	mulhwu 11, 12, 11
+8a5e0b98:      	lis 12, 22982
+8a5e0b9c:      	ori 10, 10, 8319
+8a5e0ba0:      	ori 12, 12, 31961
+8a5e0ba4:      	srwi 11, 11, 4
+8a5e0ba8:      	lis 8, -6701
+8a5e0bac:      	mulhwu 10, 7, 10
+8a5e0bb0:      	srwi 10, 10, 11
+8a5e0bb4:      	add 10, 10, 5
+8a5e0bb8:      	ori 8, 8, 11039
+8a5e0bbc:      	mulhwu 7, 7, 12
+8a5e0bc0:      	srwi 7, 7, 7
+8a5e0bc4:      	add 7, 11, 7
+8a5e0bc8:      	lis 11, 26393
+8a5e0bcc:      	sub	7, 10, 7
+8a5e0bd0:      	ori 11, 11, 62305
+8a5e0bd4:      	mulhwu 11, 7, 11
+8a5e0bd8:      	srwi 10, 7, 2
+8a5e0bdc:      	mulhwu 8, 7, 8
+8a5e0be0:      	sub	7, 7, 11
+8a5e0be4:      	srwi 7, 7, 1
+8a5e0be8:      	add 7, 7, 11
+8a5e0bec:      	srwi 8, 8, 15
+8a5e0bf0:      	srwi 7, 7, 8
+8a5e0bf4:      	mulhwu 10, 10, 12
+8a5e0bf8:      	srwi 10, 10, 7
+8a5e0bfc:      	sub	5, 5, 10
+8a5e0c00:      	add 5, 5, 8
+8a5e0c04:      	lis 11, -10709
+8a5e0c08:      	ori 11, 11, 32983
+8a5e0c0c:      	mulli 8, 7, -365
+8a5e0c10:      	add 5, 5, 8
+8a5e0c14:      	li 10, -9
+8a5e0c18:      	mulli 8, 5, 5
+8a5e0c1c:      	addi 8, 8, 2
+8a5e0c20:      	cmplwi	8, 1530
+8a5e0c24:      	mulli 6, 6, 400
+8a5e0c28:      	add 6, 7, 6
+8a5e0c2c:      	li 7, 3
+8a5e0c30:      	mulhwu 11, 8, 11
+8a5e0c34:      	bt	0, 0x8a5e0c40 <ns_unix_to_time+0x12c>
+8a5e0c38:      	ori 7, 10, 0
+8a5e0c3c:      	b 0x8a5e0c40 <ns_unix_to_time+0x12c>
+8a5e0c40:      	srwi 11, 11, 7
+8a5e0c44:      	lis 8, -13108
+8a5e0c48:      	add 7, 7, 11
+8a5e0c4c:      	ori 8, 8, 52429
+8a5e0c50:      	li 10, 0
+8a5e0c54:      	mulli 11, 11, 153
+8a5e0c58:      	addi 11, 11, 2
+8a5e0c5c:      	stw 7, 4(4)
+8a5e0c60:      	mulhwu 9, 3, 9
+8a5e0c64:      	srwi 9, 9, 5
+8a5e0c68:      	cmplwi	7, 3
+8a5e0c6c:      	li 7, 1
+8a5e0c70:      	stw 9, 16(4)
+8a5e0c74:      	bt	0, 0x8a5e0c80 <ns_unix_to_time+0x16c>
+8a5e0c78:      	ori 7, 10, 0
+8a5e0c7c:      	b 0x8a5e0c80 <ns_unix_to_time+0x16c>
+8a5e0c80:      	mulhwu 8, 11, 8
+8a5e0c84:      	srwi 8, 8, 2
+8a5e0c88:      	sub	5, 5, 8
+8a5e0c8c:      	add 6, 6, 7
+8a5e0c90:      	addi 5, 5, 1
+8a5e0c94:      	stw 6, 0(4)
+8a5e0c98:      	mulli 9, 9, -60
+8a5e0c9c:      	add 3, 9, 3
+8a5e0ca0:      	stw 5, 8(4)
+8a5e0ca4:      	stw 3, 20(4)
+8a5e0ca8:      	blr
+
+8a5e0cac <ns_boot_parse>:
+8a5e0cac:      	stwu 1, -64(1)
+8a5e0cb0:      	mr	7, 3
+8a5e0cb4:      	cmplwi	4, 32
+8a5e0cb8:      	li 3, 1
+8a5e0cbc:      	stw 27, 44(1)
+8a5e0cc0:      	stw 28, 48(1)
+8a5e0cc4:      	stw 29, 52(1)
+8a5e0cc8:      	stw 30, 56(1)
+8a5e0ccc:      	bf	2, 0x8a5e0f00 <ns_boot_parse+0x254>
+8a5e0cd0:      	lbz 4, 14(7)
+8a5e0cd4:      	addi 8, 4, -58
+8a5e0cd8:      	clrlwi	8, 8, 24
+8a5e0cdc:      	cmplwi	8, 246
+8a5e0ce0:      	bt	0, 0x8a5e0f00 <ns_boot_parse+0x254>
+8a5e0ce4:      	lbz 9, 22(7)
+8a5e0ce8:      	addi 8, 9, -58
+8a5e0cec:      	clrlwi	8, 8, 24
+8a5e0cf0:      	cmplwi	8, 246
+8a5e0cf4:      	bt	0, 0x8a5e0f00 <ns_boot_parse+0x254>
+8a5e0cf8:      	lbz 11, 23(7)
+8a5e0cfc:      	addi 8, 11, -58
+8a5e0d00:      	clrlwi	8, 8, 24
+8a5e0d04:      	cmplwi	8, 246
+8a5e0d08:      	bt	0, 0x8a5e0f00 <ns_boot_parse+0x254>
+8a5e0d0c:      	lbz 30, 24(7)
+8a5e0d10:      	addi 8, 30, -58
+8a5e0d14:      	clrlwi	8, 8, 24
+8a5e0d18:      	cmplwi	8, 246
+8a5e0d1c:      	bt	0, 0x8a5e0f00 <ns_boot_parse+0x254>
+8a5e0d20:      	lbz 8, 25(7)
+8a5e0d24:      	addi 10, 8, -58
+8a5e0d28:      	clrlwi	10, 10, 24
+8a5e0d2c:      	cmplwi	10, 246
+8a5e0d30:      	bt	0, 0x8a5e0f00 <ns_boot_parse+0x254>
+8a5e0d34:      	lbz 29, 26(7)
+8a5e0d38:      	addi 10, 29, -58
+8a5e0d3c:      	clrlwi	10, 10, 24
+8a5e0d40:      	cmplwi	10, 246
+8a5e0d44:      	bt	0, 0x8a5e0f00 <ns_boot_parse+0x254>
+8a5e0d48:      	lbz 28, 27(7)
+8a5e0d4c:      	addi 10, 28, -58
+8a5e0d50:      	clrlwi	10, 10, 24
+8a5e0d54:      	cmplwi	10, 246
+8a5e0d58:      	bt	0, 0x8a5e0f00 <ns_boot_parse+0x254>
+8a5e0d5c:      	mulli 0, 9, 10
+8a5e0d60:      	add 11, 0, 11
+8a5e0d64:      	lis 12, 20051
+8a5e0d68:      	mulli 0, 11, 10
+8a5e0d6c:      	add 0, 0, 30
+8a5e0d70:      	lis 9, 26209
+8a5e0d74:      	mulli 0, 0, 10
+8a5e0d78:      	add 8, 0, 8
+8a5e0d7c:      	lis 30, -13108
+8a5e0d80:      	mulli 8, 8, 10
+8a5e0d84:      	add 8, 8, 29
+8a5e0d88:      	ori 12, 12, 16975
+8a5e0d8c:      	mulli 8, 8, 10
+8a5e0d90:      	add 8, 8, 28
+8a5e0d94:      	addi 8, 8, -24912
+8a5e0d98:      	li 28, 61
+8a5e0d9c:      	addis 8, 8, -81
+8a5e0da0:      	stb 28, 33(1)
+8a5e0da4:      	lis 28, 2684
+8a5e0da8:      	addi 4, 4, -48
+8a5e0dac:      	ori 0, 30, 52429
+8a5e0db0:      	li 30, 29811
+8a5e0db4:      	ori 28, 28, 23237
+8a5e0db8:      	stw 12, 12(1)
+8a5e0dbc:      	srwi 12, 8, 5
+8a5e0dc0:      	ori 9, 9, 26988
+8a5e0dc4:      	mulhwu 29, 8, 0
+8a5e0dc8:      	lis 0, 20971
+8a5e0dcc:      	sth 30, 31(1)
+8a5e0dd0:      	lis 30, 4194
+8a5e0dd4:      	stw 9, 20(1)
+8a5e0dd8:      	ori 9, 4, 48
+8a5e0ddc:      	mulhwu 12, 12, 28
+8a5e0de0:      	lis 28, 0
+8a5e0de4:      	li 27, 29501
+8a5e0de8:      	lis 11, 8290
+8a5e0dec:      	ori 0, 0, 34079
+8a5e0df0:      	ori 30, 30, 19923
+8a5e0df4:      	stb 9, 26(1)
+8a5e0df8:      	ori 9, 28, 52429
+8a5e0dfc:      	lis 28, 8224
+8a5e0e00:      	sth 27, 24(1)
+8a5e0e04:      	mulhwu 0, 8, 0
+8a5e0e08:      	lis 27, 6553
+8a5e0e0c:      	ori 11, 11, 28527
+8a5e0e10:      	ori 28, 28, 3338
+8a5e0e14:      	lis 10, 20308
+8a5e0e18:      	ori 27, 27, 39322
+8a5e0e1c:      	mulhwu 30, 8, 30
+8a5e0e20:      	srwi 29, 29, 3
+8a5e0e24:      	stw 11, 27(1)
+8a5e0e28:      	rlwinm 11, 0, 27, 16, 31
+8a5e0e2c:      	stw 28, 40(1)
+8a5e0e30:      	rlwinm 28, 30, 26, 16, 31
+8a5e0e34:      	ori 10, 10, 12576
+8a5e0e38:      	mulhwu 27, 29, 27
+8a5e0e3c:      	stw 10, 16(1)
+8a5e0e40:      	lis 10, -11849
+8a5e0e44:      	ori 10, 10, 5977
+8a5e0e48:      	srwi 30, 30, 6
+8a5e0e4c:      	addi 7, 7, -1
+8a5e0e50:      	mullw 11, 11, 9
+8a5e0e54:      	srwi 11, 11, 19
+8a5e0e58:      	mullw 28, 28, 9
+8a5e0e5c:      	srwi 9, 12, 7
+8a5e0e60:      	ori 9, 9, 48
+8a5e0e64:      	stb 9, 34(1)
+8a5e0e68:      	srwi 9, 0, 5
+8a5e0e6c:      	mulli 12, 27, 10
+8a5e0e70:      	sub	12, 29, 12
+8a5e0e74:      	ori 12, 12, 48
+8a5e0e78:      	mulli 0, 29, 10
+8a5e0e7c:      	srwi 29, 28, 19
+8a5e0e80:      	sub	0, 8, 0
+8a5e0e84:      	mulhwu 10, 8, 10
+8a5e0e88:      	ori 0, 0, 48
+8a5e0e8c:      	stb 0, 39(1)
+8a5e0e90:      	stb 12, 38(1)
+8a5e0e94:      	mulli 29, 29, 10
+8a5e0e98:      	sub	30, 30, 29
+8a5e0e9c:      	srwi 29, 10, 13
+8a5e0ea0:      	rlwinm 10, 10, 19, 24, 31
+8a5e0ea4:      	mulli 10, 10, 205
+8a5e0ea8:      	srwi 10, 10, 11
+8a5e0eac:      	mulli 10, 10, 10
+8a5e0eb0:      	sub	10, 29, 10
+8a5e0eb4:      	ori 10, 10, 48
+8a5e0eb8:      	mulli 11, 11, 10
+8a5e0ebc:      	sub	11, 9, 11
+8a5e0ec0:      	stb 10, 35(1)
+8a5e0ec4:      	ori 10, 30, 48
+8a5e0ec8:      	stb 10, 36(1)
+8a5e0ecc:      	ori 10, 11, 48
+8a5e0ed0:      	stb 10, 37(1)
+8a5e0ed4:      	li 10, 32
+8a5e0ed8:      	addi 9, 1, 11
+8a5e0edc:      	mtctr 10
+8a5e0ee0:      	lbzu 10, 1(9)
+8a5e0ee4:      	lbzu 11, 1(7)
+8a5e0ee8:      	cmplw	11, 10
+8a5e0eec:      	bf	2, 0x8a5e0f00 <ns_boot_parse+0x254>
+8a5e0ef0:      	bdnz 0x8a5e0ee0 <ns_boot_parse+0x234>
+8a5e0ef4:      	li 3, 0
+8a5e0ef8:      	stw 4, 0(5)
+8a5e0efc:      	stw 8, 0(6)
+8a5e0f00:      	lwz 30, 56(1)
+8a5e0f04:      	lwz 29, 52(1)
+8a5e0f08:      	lwz 28, 48(1)
+8a5e0f0c:      	lwz 27, 44(1)
+8a5e0f10:      	addi 1, 1, 64
+8a5e0f14:      	blr
+
+8a5e0f18 <log_format>:
+8a5e0f18:      	mflr 0
+8a5e0f1c:      	stwu 1, -48(1)
+8a5e0f20:      	stw 0, 52(1)
+8a5e0f24:      	lis 11, 10
+8a5e0f28:      	stw 29, 36(1)
+8a5e0f2c:      	mr	29, 6
+8a5e0f30:      	lis 6, 17179
+8a5e0f34:      	ori 6, 6, 56963
+8a5e0f38:      	mulhwu 6, 4, 6
+8a5e0f3c:      	srwi 6, 6, 18
+8a5e0f40:      	stw 30, 40(1)
+8a5e0f44:      	mr	30, 7
+8a5e0f48:      	lis 7, 6553
+8a5e0f4c:      	ori 11, 11, 31835
+8a5e0f50:      	mulli 6, 6, 15625
+8a5e0f54:      	slwi 6, 6, 6
+8a5e0f58:      	sub	4, 4, 6
+8a5e0f5c:      	ori 7, 7, 39322
+8a5e0f60:      	lis 10, 6
+8a5e0f64:      	mulhwu 11, 4, 11
+8a5e0f68:      	lis 9, 65
+8a5e0f6c:      	ori 10, 10, 36281
+8a5e0f70:      	srwi 11, 11, 4
+8a5e0f74:      	lis 8, 655
+8a5e0f78:      	ori 9, 9, 35128
+8a5e0f7c:      	mulhwu 6, 4, 7
+8a5e0f80:      	li 12, 126
+8a5e0f84:      	ori 11, 11, 48
+8a5e0f88:      	ori 8, 8, 23593
+8a5e0f8c:      	stw 12, 28(1)
+8a5e0f90:      	li 0, 35
+8a5e0f94:      	mulhwu 10, 4, 10
+8a5e0f98:      	stb 11, 1(3)
+8a5e0f9c:      	stb 0, 0(3)
+8a5e0fa0:      	stw 28, 32(1)
+8a5e0fa4:      	mulhwu 7, 6, 7
+8a5e0fa8:      	li 28, 8
+8a5e0fac:      	stw 3, 20(1)
+8a5e0fb0:      	stw 28, 24(1)
+8a5e0fb4:      	mulhwu 9, 4, 9
+8a5e0fb8:      	mulli 12, 6, 10
+8a5e0fbc:      	mulli 7, 7, 10
+8a5e0fc0:      	sub	6, 6, 7
+8a5e0fc4:      	ori 6, 6, 48
+8a5e0fc8:      	mulli 11, 10, 103
+8a5e0fcc:      	srwi 11, 11, 10
+8a5e0fd0:      	stb 6, 5(3)
+8a5e0fd4:      	mulhwu 8, 4, 8
+8a5e0fd8:      	sub	4, 4, 12
+8a5e0fdc:      	ori 4, 4, 48
+8a5e0fe0:      	stb 4, 6(3)
+8a5e0fe4:      	mulli 7, 9, 6554
+8a5e0fe8:      	srwi 7, 7, 16
+8a5e0fec:      	mulli 0, 8, 6554
+8a5e0ff0:      	srwi 12, 0, 16
+8a5e0ff4:      	mulli 11, 11, 10
+8a5e0ff8:      	sub	4, 10, 11
+8a5e0ffc:      	ori 4, 4, 48
+8a5e1000:      	mulli 7, 7, 10
+8a5e1004:      	sub	7, 9, 7
+8a5e1008:      	stb 4, 2(3)
+8a5e100c:      	mulli 12, 12, 10
+8a5e1010:      	sub	8, 8, 12
+8a5e1014:      	ori 4, 7, 48
+8a5e1018:      	stb 4, 3(3)
+8a5e101c:      	ori 4, 8, 48
+8a5e1020:      	stb 4, 4(3)
+8a5e1024:      	li 4, 32
+8a5e1028:      	stb 4, 7(3)
+8a5e102c:      	addi 3, 1, 20
+8a5e1030:      	mr	4, 5
+8a5e1034:      	bl 0x8a5e04a4 <ns_put_time>
+8a5e1038:      	lbz 6, 0(29)
+8a5e103c:      	cmplwi	6, 0
+8a5e1040:      	bt	2, 0x8a5e107c <log_format+0x164>
+8a5e1044:      	lwz 5, 28(1)
+8a5e1048:      	lwz 4, 24(1)
+8a5e104c:      	lwz 3, 20(1)
+8a5e1050:      	b 0x8a5e1064 <log_format+0x14c>
+8a5e1054:      	lbz 6, 1(29)
+8a5e1058:      	addi 29, 29, 1
+8a5e105c:      	cmplwi	6, 0
+8a5e1060:      	bt	2, 0x8a5e1084 <log_format+0x16c>
+8a5e1064:      	cmplw	4, 5
+8a5e1068:      	bf	0, 0x8a5e1054 <log_format+0x13c>
+8a5e106c:      	addi 7, 4, 1
+8a5e1070:      	stbx 6, 3, 4
+8a5e1074:      	mr	4, 7
+8a5e1078:      	b 0x8a5e1054 <log_format+0x13c>
+8a5e107c:      	lwz 4, 24(1)
+8a5e1080:      	lwz 3, 20(1)
+8a5e1084:      	cmplwi	30, 0
+8a5e1088:      	bt	2, 0x8a5e10e4 <log_format+0x1cc>
+8a5e108c:      	lbz 7, 0(30)
+8a5e1090:      	cmplwi	7, 0
+8a5e1094:      	bt	2, 0x8a5e10e4 <log_format+0x1cc>
+8a5e1098:      	lwz 5, 28(1)
+8a5e109c:      	li 6, 63
+8a5e10a0:      	b 0x8a5e10b4 <log_format+0x19c>
+8a5e10a4:      	lbz 7, 1(30)
+8a5e10a8:      	addi 30, 30, 1
+8a5e10ac:      	cmplwi	7, 0
+8a5e10b0:      	bt	2, 0x8a5e10e4 <log_format+0x1cc>
+8a5e10b4:      	cmplw	4, 5
+8a5e10b8:      	bf	0, 0x8a5e10a4 <log_format+0x18c>
+8a5e10bc:      	addi 8, 7, -32
+8a5e10c0:      	clrlwi	8, 8, 24
+8a5e10c4:      	cmplwi	8, 95
+8a5e10c8:      	bt	0, 0x8a5e10d4 <log_format+0x1bc>
+8a5e10cc:      	ori 7, 6, 0
+8a5e10d0:      	b 0x8a5e10d4 <log_format+0x1bc>
+8a5e10d4:      	addi 8, 4, 1
+8a5e10d8:      	stbx 7, 3, 4
+8a5e10dc:      	mr	4, 8
+8a5e10e0:      	b 0x8a5e10a4 <log_format+0x18c>
+8a5e10e4:      	cmplwi	4, 125
+8a5e10e8:      	bt	1, 0x8a5e1108 <log_format+0x1f0>
+8a5e10ec:      	add 5, 4, 3
+8a5e10f0:      	subfic 6, 4, 126
+8a5e10f4:      	addi 4, 5, -1
+8a5e10f8:      	li 5, 32
+8a5e10fc:      	mtctr 6
+8a5e1100:      	stbu 5, 1(4)
+8a5e1104:      	bdnz 0x8a5e1100 <log_format+0x1e8>
+8a5e1108:      	li 4, 3338
+8a5e110c:      	sth 4, 126(3)
+8a5e1110:      	lwz 30, 40(1)
+8a5e1114:      	lwz 29, 36(1)
+8a5e1118:      	lwz 28, 32(1)
+8a5e111c:      	lwz 0, 52(1)
+8a5e1120:      	addi 1, 1, 48
+8a5e1124:      	mtlr 0
+8a5e1128:      	blr
+
+8a5e112c <ns_write_log_line>:
+8a5e112c:      	mflr 0
+8a5e1130:      	stwu 1, -336(1)
+8a5e1134:      	stw 0, 340(1)
+8a5e1138:      	stw 27, 316(1)
+8a5e113c:      	li 27, 0
+8a5e1140:      	stw 28, 320(1)
+8a5e1144:      	mr	28, 4
+8a5e1148:      	stw 30, 328(1)
+8a5e114c:      	mr	30, 3
+8a5e1150:      	addi 3, 1, 60
+8a5e1154:      	li 4, 100
+8a5e1158:      	stw 29, 324(1)
+8a5e115c:      	mr	29, 5
+8a5e1160:      	stw 27, 32(1)
+8a5e1164:      	stw 27, 28(1)
+8a5e1168:      	stw 27, 24(1)
+8a5e116c:      	stw 27, 20(1)
+8a5e1170:      	stb 27, 60(1)
+8a5e1174:      	bl 0x8a5e469c <ns_plat_image_name>
+8a5e1178:      	cmplwi	3, 0
+8a5e117c:      	bt	2, 0x8a5e1184 <ns_write_log_line+0x58>
+8a5e1180:      	stb 27, 60(1)
+8a5e1184:      	addi 3, 1, 32
+8a5e1188:      	addi 4, 1, 28
+8a5e118c:      	stb 27, 159(1)
+8a5e1190:      	bl 0x8a5e41e0 <ns_plat_time>
+8a5e1194:      	cmplwi	3, 0
+8a5e1198:      	bf	2, 0x8a5e11b4 <ns_write_log_line+0x88>
+8a5e119c:      	lwz 3, 32(1)
+8a5e11a0:      	addi 5, 1, 24
+8a5e11a4:      	lwz 4, 28(1)
+8a5e11a8:      	bl 0x8a5e0994 <ns_filetime_to_unix>
+8a5e11ac:      	cmplwi	3, 0
+8a5e11b0:      	bt	2, 0x8a5e11d0 <ns_write_log_line+0xa4>
+8a5e11b4:      	cmplwi	28, 1
+8a5e11b8:      	bf	2, 0x8a5e1374 <ns_write_log_line+0x248>
+8a5e11bc:      	lis 3, -30113
+8a5e11c0:      	addi 3, 3, 0
+8a5e11c4:      	addi 6, 3, 95
+8a5e11c8:      	addi 3, 1, 160
+8a5e11cc:      	b 0x8a5e13f0 <ns_write_log_line+0x2c4>
+8a5e11d0:      	lwz 3, 24(1)
+8a5e11d4:      	lis 4, -15826
+8a5e11d8:      	ori 4, 4, 17671
+8a5e11dc:      	lis 6, -3
+8a5e11e0:      	mulhwu 4, 3, 4
+8a5e11e4:      	srwi 7, 4, 16
+8a5e11e8:      	ori 6, 6, 50511
+8a5e11ec:      	lis 5, 7
+8a5e11f0:      	addi 4, 7, -1428
+8a5e11f4:      	addi 8, 6, -5839
+8a5e11f8:      	ori 5, 5, 11617
+8a5e11fc:      	addis 4, 4, 11
+8a5e1200:      	addis 8, 8, 1
+8a5e1204:      	mulhwu 5, 4, 5
+8a5e1208:      	srwi 5, 5, 4
+8a5e120c:      	lis 10, 114
+8a5e1210:      	ori 10, 10, 54849
+8a5e1214:      	addi 27, 1, 36
+8a5e1218:      	mullw 7, 7, 8
+8a5e121c:      	lis 8, -28254
+8a5e1220:      	ori 8, 8, 46021
+8a5e1224:      	add 3, 7, 3
+8a5e1228:      	mulhwu 7, 3, 8
+8a5e122c:      	srwi 7, 7, 11
+8a5e1230:      	lis 8, -30584
+8a5e1234:      	ori 8, 8, 34953
+8a5e1238:      	stw 7, 48(1)
+8a5e123c:      	mullw 6, 5, 6
+8a5e1240:      	add 4, 6, 4
+8a5e1244:      	srwi 11, 4, 4
+8a5e1248:      	srwi 6, 4, 2
+8a5e124c:      	mulli 9, 7, -3600
+8a5e1250:      	add 3, 9, 3
+8a5e1254:      	lis 9, 14699
+8a5e1258:      	mulhwu 10, 11, 10
+8a5e125c:      	lis 11, 22982
+8a5e1260:      	ori 9, 9, 8319
+8a5e1264:      	ori 11, 11, 31961
+8a5e1268:      	srwi 10, 10, 4
+8a5e126c:      	mulhwu 9, 6, 9
+8a5e1270:      	srwi 9, 9, 11
+8a5e1274:      	add 9, 9, 4
+8a5e1278:      	mulhwu 6, 6, 11
+8a5e127c:      	srwi 6, 6, 7
+8a5e1280:      	add 6, 6, 10
+8a5e1284:      	lis 10, 26393
+8a5e1288:      	sub	6, 9, 6
+8a5e128c:      	ori 10, 10, 62305
+8a5e1290:      	mulhwu 8, 3, 8
+8a5e1294:      	srwi 7, 8, 5
+8a5e1298:      	lis 8, -6701
+8a5e129c:      	ori 8, 8, 11039
+8a5e12a0:      	srwi 9, 6, 2
+8a5e12a4:      	stw 7, 52(1)
+8a5e12a8:      	mulhwu 10, 6, 10
+8a5e12ac:      	mulhwu 8, 6, 8
+8a5e12b0:      	sub	6, 6, 10
+8a5e12b4:      	srwi 6, 6, 1
+8a5e12b8:      	add 6, 6, 10
+8a5e12bc:      	srwi 8, 8, 15
+8a5e12c0:      	srwi 6, 6, 8
+8a5e12c4:      	mulhwu 9, 9, 11
+8a5e12c8:      	srwi 9, 9, 7
+8a5e12cc:      	sub	4, 4, 9
+8a5e12d0:      	add 4, 4, 8
+8a5e12d4:      	li 10, -9
+8a5e12d8:      	li 9, 3
+8a5e12dc:      	mulli 8, 6, -365
+8a5e12e0:      	add 4, 4, 8
+8a5e12e4:      	mulli 7, 7, -60
+8a5e12e8:      	add 3, 7, 3
+8a5e12ec:      	lis 7, -10709
+8a5e12f0:      	mulli 5, 5, 400
+8a5e12f4:      	ori 7, 7, 32983
+8a5e12f8:      	add 5, 6, 5
+8a5e12fc:      	mulli 8, 4, 5
+8a5e1300:      	addi 6, 8, 2
+8a5e1304:      	cmplwi	6, 1530
+8a5e1308:      	mulhwu 7, 6, 7
+8a5e130c:      	srwi 7, 7, 7
+8a5e1310:      	stw 3, 56(1)
+8a5e1314:      	lis 3, -13108
+8a5e1318:      	bt	0, 0x8a5e1324 <ns_write_log_line+0x1f8>
+8a5e131c:      	ori 9, 10, 0
+8a5e1320:      	b 0x8a5e1324 <ns_write_log_line+0x1f8>
+8a5e1324:      	ori 3, 3, 52429
+8a5e1328:      	li 8, 0
+8a5e132c:      	mulli 10, 7, 153
+8a5e1330:      	add 7, 9, 7
+8a5e1334:      	addi 9, 10, 2
+8a5e1338:      	mulhwu 3, 9, 3
+8a5e133c:      	li 6, 1
+8a5e1340:      	cmplwi	7, 3
+8a5e1344:      	srwi 3, 3, 2
+8a5e1348:      	bt	0, 0x8a5e1354 <ns_write_log_line+0x228>
+8a5e134c:      	ori 6, 8, 0
+8a5e1350:      	b 0x8a5e1354 <ns_write_log_line+0x228>
+8a5e1354:      	sub	3, 4, 3
+8a5e1358:      	add 5, 5, 6
+8a5e135c:      	addi 3, 3, 1
+8a5e1360:      	stw 7, 40(1)
+8a5e1364:      	stw 5, 36(1)
+8a5e1368:      	stw 3, 44(1)
+8a5e136c:      	cmplwi	28, 1
+8a5e1370:      	bt	2, 0x8a5e11bc <ns_write_log_line+0x90>
+8a5e1374:      	lis 3, 26214
+8a5e1378:      	ori 3, 3, 15664
+8a5e137c:      	stw 3, 304(1)
+8a5e1380:      	lis 3, 28523
+8a5e1384:      	li 4, 15616
+8a5e1388:      	ori 3, 3, 8303
+8a5e138c:      	sth 4, 312(1)
+8a5e1390:      	lis 4, 8297
+8a5e1394:      	stw 3, 300(1)
+8a5e1398:      	lis 3, 8307
+8a5e139c:      	ori 4, 4, 28007
+8a5e13a0:      	ori 3, 3, 29793
+8a5e13a4:      	stw 4, 308(1)
+8a5e13a8:      	lis 4, 26469
+8a5e13ac:      	clrlwi	5, 29, 28
+8a5e13b0:      	stw 3, 292(1)
+8a5e13b4:      	li 3, 48
+8a5e13b8:      	ori 4, 4, 12832
+8a5e13bc:      	rlwimi 3, 5, 0, 28, 25
+8a5e13c0:      	cmplwi	5, 10
+8a5e13c4:      	addi 5, 5, 55
+8a5e13c8:      	stw 4, 296(1)
+8a5e13cc:      	lis 4, 23072
+8a5e13d0:      	bt	0, 0x8a5e13dc <ns_write_log_line+0x2b0>
+8a5e13d4:      	ori 3, 5, 0
+8a5e13d8:      	b 0x8a5e13dc <ns_write_log_line+0x2b0>
+8a5e13dc:      	ori 4, 4, 20051
+8a5e13e0:      	stb 3, 307(1)
+8a5e13e4:      	addi 3, 1, 160
+8a5e13e8:      	addi 6, 1, 288
+8a5e13ec:      	stw 4, 288(1)
+8a5e13f0:      	addi 7, 1, 60
+8a5e13f4:      	mr	4, 30
+8a5e13f8:      	mr	5, 27
+8a5e13fc:      	bl 0x8a5e0f18 <log_format>
+8a5e1400:      	lis 3, -30113
+8a5e1404:      	addi 3, 3, 0
+8a5e1408:      	addi 3, 3, 48
+8a5e140c:      	addi 4, 1, 20
+8a5e1410:      	bl 0x8a5e42f8 <ns_plat_size>
+8a5e1414:      	cmplwi	3, 0
+8a5e1418:      	rlwinm 30, 30, 7, 20, 24
+8a5e141c:      	bf	2, 0x8a5e1450 <ns_write_log_line+0x324>
+8a5e1420:      	lwz 3, 20(1)
+8a5e1424:      	cmplwi	3, 4096
+8a5e1428:      	bf	2, 0x8a5e1450 <ns_write_log_line+0x324>
+8a5e142c:      	lis 3, -30113
+8a5e1430:      	addi 3, 3, 0
+8a5e1434:      	addi 3, 3, 48
+8a5e1438:      	addi 5, 1, 160
+8a5e143c:      	mr	4, 30
+8a5e1440:      	li 6, 128
+8a5e1444:      	bl 0x8a5e466c <ns_plat_write_at>
+8a5e1448:      	cmplwi	3, 0
+8a5e144c:      	bt	2, 0x8a5e14fc <ns_write_log_line+0x3d0>
+8a5e1450:      	li 6, 2048
+8a5e1454:      	lis 7, -30111
+8a5e1458:      	mtctr 6
+8a5e145c:      	addi 6, 7, 0
+8a5e1460:      	li 3, 0
+8a5e1464:      	li 4, 32
+8a5e1468:      	li 5, 13
+8a5e146c:      	addi 6, 6, -2
+8a5e1470:      	li 7, 10
+8a5e1474:      	not	8, 3
+8a5e1478:      	andi. 8, 8, 126
+8a5e147c:      	addi 8, 3, 1
+8a5e1480:      	not	8, 8
+8a5e1484:      	bt	2, 0x8a5e1490 <ns_write_log_line+0x364>
+8a5e1488:      	ori 9, 4, 0
+8a5e148c:      	b 0x8a5e1494 <ns_write_log_line+0x368>
+8a5e1490:      	addi 9, 5, 0
+8a5e1494:      	andi. 8, 8, 127
+8a5e1498:      	stbu 9, 2(6)
+8a5e149c:      	bt	2, 0x8a5e14a8 <ns_write_log_line+0x37c>
+8a5e14a0:      	ori 8, 4, 0
+8a5e14a4:      	b 0x8a5e14ac <ns_write_log_line+0x380>
+8a5e14a8:      	addi 8, 7, 0
+8a5e14ac:      	addi 3, 3, 2
+8a5e14b0:      	stb 8, 1(6)
+8a5e14b4:      	bdnz 0x8a5e1474 <ns_write_log_line+0x348>
+8a5e14b8:      	lis 4, -30111
+8a5e14bc:      	addi 4, 4, 0
+8a5e14c0:      	add 4, 30, 4
+8a5e14c4:      	addi 3, 1, 158
+8a5e14c8:      	li 5, 64
+8a5e14cc:      	addi 4, 4, -2
+8a5e14d0:      	mtctr 5
+8a5e14d4:      	lhzu 5, 2(3)
+8a5e14d8:      	sthu 5, 2(4)
+8a5e14dc:      	bdnz 0x8a5e14d4 <ns_write_log_line+0x3a8>
+8a5e14e0:      	lis 3, -30113
+8a5e14e4:      	lis 4, -30111
+8a5e14e8:      	addi 3, 3, 0
+8a5e14ec:      	addi 3, 3, 48
+8a5e14f0:      	addi 4, 4, 0
+8a5e14f4:      	li 5, 4096
+8a5e14f8:      	bl 0x8a5e44f4 <ns_plat_write_all>
+8a5e14fc:      	lwz 30, 328(1)
+8a5e1500:      	lwz 29, 324(1)
+8a5e1504:      	lwz 28, 320(1)
+8a5e1508:      	lwz 27, 316(1)
+8a5e150c:      	lwz 0, 340(1)
+8a5e1510:      	addi 1, 1, 336
+8a5e1514:      	mtlr 0
+8a5e1518:      	blr
+
+8a5e151c <ns_start>:
+8a5e151c:      	mflr 0
+8a5e1520:      	stwu 1, -80(1)
+8a5e1524:      	stw 0, 84(1)
+8a5e1528:      	stw 30, 72(1)
+8a5e152c:      	mr	30, 3
+8a5e1530:      	li 3, 0
+8a5e1534:      	stw 3, 20(1)
+8a5e1538:      	stw 3, 16(1)
+8a5e153c:      	stw 3, 12(1)
+8a5e1540:      	stw 3, 8(1)
+8a5e1544:      	li 3, 30000
+8a5e1548:      	stw 27, 60(1)
+8a5e154c:      	stw 28, 64(1)
+8a5e1550:      	stw 29, 68(1)
+8a5e1554:      	bl 0x8a5e4144 <ns_plat_sleep_ms>
+8a5e1558:      	cmplwi	3, 0
+8a5e155c:      	li 3, 5
+8a5e1560:      	bf	2, 0x8a5e1580 <ns_start+0x64>
+8a5e1564:      	lis 3, -30113
+8a5e1568:      	addi 29, 3, 0
+8a5e156c:      	addi 3, 29, 141
+8a5e1570:      	bl 0x8a5e423c <ns_plat_dir_ensure>
+8a5e1574:      	cmplwi	3, 0
+8a5e1578:      	li 3, 1
+8a5e157c:      	bt	2, 0x8a5e15a0 <ns_start+0x84>
+8a5e1580:      	lwz 30, 72(1)
+8a5e1584:      	lwz 29, 68(1)
+8a5e1588:      	lwz 28, 64(1)
+8a5e158c:      	lwz 27, 60(1)
+8a5e1590:      	lwz 0, 84(1)
+8a5e1594:      	addi 1, 1, 80
+8a5e1598:      	mtlr 0
+8a5e159c:      	blr
+8a5e15a0:      	addi 3, 29, 180
+8a5e15a4:      	addi 4, 1, 16
+8a5e15a8:      	bl 0x8a5e42f8 <ns_plat_size>
+8a5e15ac:      	cmplwi	3, 0
+8a5e15b0:      	bt	2, 0x8a5e1798 <ns_start+0x27c>
+8a5e15b4:      	lis 3, -30113
+8a5e15b8:      	addi 29, 3, 0
+8a5e15bc:      	addi 4, 1, 27
+8a5e15c0:      	addi 6, 1, 20
+8a5e15c4:      	mr	3, 29
+8a5e15c8:      	li 5, 33
+8a5e15cc:      	bl 0x8a5e43b4 <ns_plat_read>
+8a5e15d0:      	li 27, 49
+8a5e15d4:      	cmplwi	3, 0
+8a5e15d8:      	li 28, 1
+8a5e15dc:      	bf	2, 0x8a5e1634 <ns_start+0x118>
+8a5e15e0:      	lwz 4, 20(1)
+8a5e15e4:      	addi 3, 1, 27
+8a5e15e8:      	addi 5, 1, 12
+8a5e15ec:      	addi 6, 1, 8
+8a5e15f0:      	bl 0x8a5e0cac <ns_boot_parse>
+8a5e15f4:      	cmplwi	3, 0
+8a5e15f8:      	bf	2, 0x8a5e1634 <ns_start+0x118>
+8a5e15fc:      	lwz 4, 12(1)
+8a5e1600:      	li 3, 3
+8a5e1604:      	cmplwi	4, 1
+8a5e1608:      	bt	1, 0x8a5e1580 <ns_start+0x64>
+8a5e160c:      	lwz 3, 8(1)
+8a5e1610:      	lis 5, 17179
+8a5e1614:      	ori 5, 5, 56963
+8a5e1618:      	addi 27, 4, 49
+8a5e161c:      	addi 3, 3, 1
+8a5e1620:      	mulhwu 5, 3, 5
+8a5e1624:      	srwi 5, 5, 18
+8a5e1628:      	mulli 5, 5, 15625
+8a5e162c:      	slwi 5, 5, 6
+8a5e1630:      	sub	28, 3, 5
+8a5e1634:      	li 8, 29501
+8a5e1638:      	lis 5, 4194
+8a5e163c:      	sth 8, 39(1)
+8a5e1640:      	lis 8, 2684
+8a5e1644:      	lis 7, 20051
+8a5e1648:      	li 9, 29811
+8a5e164c:      	ori 5, 5, 19923
+8a5e1650:      	srwi 11, 28, 5
+8a5e1654:      	ori 8, 8, 23237
+8a5e1658:      	lis 3, -13108
+8a5e165c:      	lis 6, 20308
+8a5e1660:      	mulhwu 5, 28, 5
+8a5e1664:      	sth 9, 46(1)
+8a5e1668:      	lis 9, 0
+8a5e166c:      	ori 7, 7, 16975
+8a5e1670:      	ori 3, 3, 52429
+8a5e1674:      	ori 9, 9, 52429
+8a5e1678:      	mulhwu 8, 11, 8
+8a5e167c:      	lis 11, 26209
+8a5e1680:      	stw 7, 27(1)
+8a5e1684:      	rlwinm 7, 5, 26, 16, 31
+8a5e1688:      	ori 6, 6, 12576
+8a5e168c:      	ori 11, 11, 26988
+8a5e1690:      	mulhwu 3, 28, 3
+8a5e1694:      	stw 6, 31(1)
+8a5e1698:      	lis 6, -11849
+8a5e169c:      	stw 11, 35(1)
+8a5e16a0:      	lis 11, 6553
+8a5e16a4:      	lis 4, 20971
+8a5e16a8:      	mullw 7, 7, 9
+8a5e16ac:      	ori 6, 6, 5977
+8a5e16b0:      	ori 11, 11, 39322
+8a5e16b4:      	srwi 3, 3, 3
+8a5e16b8:      	srwi 8, 8, 7
+8a5e16bc:      	srwi 7, 7, 19
+8a5e16c0:      	ori 4, 4, 34079
+8a5e16c4:      	mulhwu 6, 28, 6
+8a5e16c8:      	ori 8, 8, 48
+8a5e16cc:      	srwi 5, 5, 6
+8a5e16d0:      	li 10, 61
+8a5e16d4:      	stb 8, 49(1)
+8a5e16d8:      	mulhwu 11, 3, 11
+8a5e16dc:      	stb 10, 48(1)
+8a5e16e0:      	stb 27, 41(1)
+8a5e16e4:      	mulli 7, 7, 10
+8a5e16e8:      	sub	5, 5, 7
+8a5e16ec:      	srwi 7, 6, 13
+8a5e16f0:      	mulhwu 4, 28, 4
+8a5e16f4:      	rlwinm 6, 6, 19, 24, 31
+8a5e16f8:      	rlwinm 10, 4, 27, 16, 31
+8a5e16fc:      	srwi 4, 4, 5
+8a5e1700:      	mulli 8, 11, 10
+8a5e1704:      	sub	8, 3, 8
+8a5e1708:      	ori 8, 8, 48
+8a5e170c:      	mulli 3, 3, 10
+8a5e1710:      	sub	3, 28, 3
+8a5e1714:      	ori 3, 3, 48
+8a5e1718:      	mulli 6, 6, 205
+8a5e171c:      	srwi 6, 6, 11
+8a5e1720:      	stb 3, 54(1)
+8a5e1724:      	mullw 10, 10, 9
+8a5e1728:      	lis 9, 8290
+8a5e172c:      	ori 9, 9, 28527
+8a5e1730:      	stw 9, 42(1)
+8a5e1734:      	srwi 9, 10, 19
+8a5e1738:      	mulli 6, 6, 10
+8a5e173c:      	sub	3, 7, 6
+8a5e1740:      	ori 3, 3, 48
+8a5e1744:      	mulli 9, 9, 10
+8a5e1748:      	sub	4, 4, 9
+8a5e174c:      	stb 3, 50(1)
+8a5e1750:      	ori 3, 5, 48
+8a5e1754:      	lis 9, 8224
+8a5e1758:      	stb 3, 51(1)
+8a5e175c:      	ori 3, 4, 48
+8a5e1760:      	stb 3, 52(1)
+8a5e1764:      	ori 3, 9, 3338
+8a5e1768:      	stw 3, 55(1)
+8a5e176c:      	addi 4, 1, 27
+8a5e1770:      	mr	3, 29
+8a5e1774:      	li 5, 32
+8a5e1778:      	stb 8, 53(1)
+8a5e177c:      	bl 0x8a5e44f4 <ns_plat_write_all>
+8a5e1780:      	cmplwi	3, 0
+8a5e1784:      	li 3, 4
+8a5e1788:      	bf	2, 0x8a5e1580 <ns_start+0x64>
+8a5e178c:      	li 3, 0
+8a5e1790:      	stw 28, 0(30)
+8a5e1794:      	b 0x8a5e1580 <ns_start+0x64>
+8a5e1798:      	li 3, 2
+8a5e179c:      	b 0x8a5e1580 <ns_start+0x64>
+
+8a5e17a0 <ns_mark_good>:
+8a5e17a0:      	mflr 0
+8a5e17a4:      	stwu 1, -48(1)
+8a5e17a8:      	lis 4, 17179
+8a5e17ac:      	ori 4, 4, 56963
+8a5e17b0:      	mulhwu 4, 3, 4
+8a5e17b4:      	srwi 4, 4, 18
+8a5e17b8:      	lis 5, 6553
+8a5e17bc:      	ori 7, 5, 39322
+8a5e17c0:      	lis 8, 20051
+8a5e17c4:      	lis 6, 65
+8a5e17c8:      	mulli 4, 4, 15625
+8a5e17cc:      	slwi 4, 4, 6
+8a5e17d0:      	sub	3, 3, 4
+8a5e17d4:      	mulhwu 4, 3, 7
+8a5e17d8:      	ori 8, 8, 16975
+8a5e17dc:      	stw 0, 52(1)
+8a5e17e0:      	ori 6, 6, 35128
+8a5e17e4:      	stw 8, 8(1)
+8a5e17e8:      	lis 8, 29501
+8a5e17ec:      	mulhwu 7, 4, 7
+8a5e17f0:      	ori 8, 8, 12320
+8a5e17f4:      	lis 11, 6
+8a5e17f8:      	stw 8, 20(1)
+8a5e17fc:      	lis 9, 20308
+8a5e1800:      	ori 11, 11, 36281
+8a5e1804:      	mulhwu 6, 3, 6
+8a5e1808:      	li 12, 29501
+8a5e180c:      	lis 5, 655
+8a5e1810:      	sth 12, 28(1)
+8a5e1814:      	lis 12, 10
+8a5e1818:      	ori 9, 9, 12576
+8a5e181c:      	mulli 7, 7, 10
+8a5e1820:      	ori 5, 5, 23593
+8a5e1824:      	ori 12, 12, 31835
+8a5e1828:      	mulli 8, 4, 10
+8a5e182c:      	sub	4, 4, 7
+8a5e1830:      	stw 9, 12(1)
+8a5e1834:      	mulli 7, 6, 6554
+8a5e1838:      	srwi 7, 7, 16
+8a5e183c:      	lis 9, 25199
+8a5e1840:      	mulhwu 11, 3, 11
+8a5e1844:      	ori 9, 9, 28532
+8a5e1848:      	stw 9, 24(1)
+8a5e184c:      	lis 10, 26209
+8a5e1850:      	ori 10, 10, 26988
+8a5e1854:      	stw 30, 40(1)
+8a5e1858:      	mulli 7, 7, 10
+8a5e185c:      	sub	6, 6, 7
+8a5e1860:      	stw 10, 16(1)
+8a5e1864:      	mulli 7, 11, 103
+8a5e1868:      	srwi 7, 7, 10
+8a5e186c:      	lis 10, 8224
+8a5e1870:      	mulhwu 5, 3, 5
+8a5e1874:      	ori 4, 4, 48
+8a5e1878:      	ori 10, 10, 3338
+8a5e187c:      	stb 4, 34(1)
+8a5e1880:      	li 4, 0
+8a5e1884:      	stw 10, 36(1)
+8a5e1888:      	mulhwu 12, 3, 12
+8a5e188c:      	sub	3, 3, 8
+8a5e1890:      	ori 3, 3, 48
+8a5e1894:      	srwi 8, 12, 4
+8a5e1898:      	stb 3, 35(1)
+8a5e189c:      	ori 8, 8, 48
+8a5e18a0:      	mulli 9, 5, 6554
+8a5e18a4:      	srwi 9, 9, 16
+8a5e18a8:      	stb 8, 30(1)
+8a5e18ac:      	mulli 7, 7, 10
+8a5e18b0:      	sub	3, 11, 7
+8a5e18b4:      	ori 3, 3, 48
+8a5e18b8:      	mulli 9, 9, 10
+8a5e18bc:      	sub	5, 5, 9
+8a5e18c0:      	lis 8, -30113
+8a5e18c4:      	stb 3, 31(1)
+8a5e18c8:      	ori 3, 6, 48
+8a5e18cc:      	stb 3, 32(1)
+8a5e18d0:      	ori 3, 5, 48
+8a5e18d4:      	addi 30, 8, 0
+8a5e18d8:      	stb 3, 33(1)
+8a5e18dc:      	addi 5, 1, 8
+8a5e18e0:      	mr	3, 30
+8a5e18e4:      	li 6, 32
+8a5e18e8:      	bl 0x8a5e466c <ns_plat_write_at>
+8a5e18ec:      	cmplwi	3, 0
+8a5e18f0:      	bt	2, 0x8a5e1904 <ns_mark_good+0x164>
+8a5e18f4:      	addi 4, 1, 8
+8a5e18f8:      	mr	3, 30
+8a5e18fc:      	li 5, 32
+8a5e1900:      	bl 0x8a5e44f4 <ns_plat_write_all>
+8a5e1904:      	lwz 30, 40(1)
+8a5e1908:      	lwz 0, 52(1)
+8a5e190c:      	addi 1, 1, 48
+8a5e1910:      	mtlr 0
+8a5e1914:      	blr
+
+8a5e1918 <ns_thread_entry>:
+8a5e1918:      	stwu 1, -224(1)
+8a5e191c:      	mflr 0
+8a5e1920:      	stw 0, 8(1)
+8a5e1924:      	std 14, 80(1)
+8a5e1928:      	std 15, 88(1)
+8a5e192c:      	std 16, 96(1)
+8a5e1930:      	std 17, 104(1)
+8a5e1934:      	std 18, 112(1)
+8a5e1938:      	std 19, 120(1)
+8a5e193c:      	std 20, 128(1)
+8a5e1940:      	std 21, 136(1)
+8a5e1944:      	std 22, 144(1)
+8a5e1948:      	std 23, 152(1)
+8a5e194c:      	std 24, 160(1)
+8a5e1950:      	std 25, 168(1)
+8a5e1954:      	std 26, 176(1)
+8a5e1958:      	std 27, 184(1)
+8a5e195c:      	std 28, 192(1)
+8a5e1960:      	std 29, 200(1)
+8a5e1964:      	std 30, 208(1)
+8a5e1968:      	std 31, 216(1)
+8a5e196c:      	bl 0x8a5e4958 <ns_thread_main>
+8a5e1970:      	ld 14, 80(1)
+8a5e1974:      	ld 15, 88(1)
+8a5e1978:      	ld 16, 96(1)
+8a5e197c:      	ld 17, 104(1)
+8a5e1980:      	ld 18, 112(1)
+8a5e1984:      	ld 19, 120(1)
+8a5e1988:      	ld 20, 128(1)
+8a5e198c:      	ld 21, 136(1)
+8a5e1990:      	ld 22, 144(1)
+8a5e1994:      	ld 23, 152(1)
+8a5e1998:      	ld 24, 160(1)
+8a5e199c:      	ld 25, 168(1)
+8a5e19a0:      	ld 26, 176(1)
+8a5e19a4:      	ld 27, 184(1)
+8a5e19a8:      	ld 28, 192(1)
+8a5e19ac:      	ld 29, 200(1)
+8a5e19b0:      	ld 30, 208(1)
+8a5e19b4:      	ld 31, 216(1)
+8a5e19b8:      	lwz 0, 8(1)
+8a5e19bc:      	mtlr 0
+8a5e19c0:      	addi 1, 1, 224
+8a5e19c4:      	blr
+
+8a5e19c8 <ns_sens_parse>:
+8a5e19c8:      	mflr 0
+8a5e19cc:      	stwu 1, -96(1)
+8a5e19d0:      	mr	8, 3
+8a5e19d4:      	cmplwi	4, 32
+8a5e19d8:      	li 3, 1
+8a5e19dc:      	stw 0, 100(1)
+8a5e19e0:      	stw 22, 56(1)
+8a5e19e4:      	stw 23, 60(1)
+8a5e19e8:      	stw 24, 64(1)
+8a5e19ec:      	stw 25, 68(1)
+8a5e19f0:      	stw 26, 72(1)
+8a5e19f4:      	stw 27, 76(1)
+8a5e19f8:      	stw 28, 80(1)
+8a5e19fc:      	stw 29, 84(1)
+8a5e1a00:      	stw 30, 88(1)
+8a5e1a04:      	bf	2, 0x8a5e1b54 <ns_sens_parse+0x18c>
+8a5e1a08:      	lbz 4, 12(8)
+8a5e1a0c:      	addi 9, 4, -58
+8a5e1a10:      	clrlwi	9, 9, 24
+8a5e1a14:      	cmplwi	9, 246
+8a5e1a18:      	bt	0, 0x8a5e1b54 <ns_sens_parse+0x18c>
+8a5e1a1c:      	lbz 9, 18(8)
+8a5e1a20:      	addi 10, 9, -58
+8a5e1a24:      	clrlwi	11, 10, 24
+8a5e1a28:      	li 10, -48
+8a5e1a2c:      	cmplwi	11, 245
+8a5e1a30:      	li 11, -48
+8a5e1a34:      	bt	1, 0x8a5e1a4c <ns_sens_parse+0x84>
+8a5e1a38:      	addi 11, 9, -65
+8a5e1a3c:      	clrlwi	11, 11, 24
+8a5e1a40:      	cmplwi	11, 5
+8a5e1a44:      	li 11, -55
+8a5e1a48:      	bt	1, 0x8a5e1b54 <ns_sens_parse+0x18c>
+8a5e1a4c:      	lbz 12, 23(8)
+8a5e1a50:      	addi 0, 12, -58
+8a5e1a54:      	clrlwi	0, 0, 24
+8a5e1a58:      	cmplwi	0, 245
+8a5e1a5c:      	bt	1, 0x8a5e1a74 <ns_sens_parse+0xac>
+8a5e1a60:      	addi 10, 12, -65
+8a5e1a64:      	clrlwi	10, 10, 24
+8a5e1a68:      	cmplwi	10, 5
+8a5e1a6c:      	li 10, -55
+8a5e1a70:      	bt	1, 0x8a5e1b54 <ns_sens_parse+0x18c>
+8a5e1a74:      	addi 30, 4, -48
+8a5e1a78:      	cmplwi	30, 4
+8a5e1a7c:      	bt	1, 0x8a5e1b54 <ns_sens_parse+0x18c>
+8a5e1a80:      	li 4, 0
+8a5e1a84:      	addi 3, 1, 12
+8a5e1a88:      	stw 4, 48(1)
+8a5e1a8c:      	lis 4, -30113
+8a5e1a90:      	stw 3, 44(1)
+8a5e1a94:      	li 3, 30
+8a5e1a98:      	addi 23, 4, 227
+8a5e1a9c:      	addi 27, 1, 44
+8a5e1aa0:      	stw 3, 52(1)
+8a5e1aa4:      	addi 4, 23, 114
+8a5e1aa8:      	mr	3, 27
+8a5e1aac:      	add 29, 11, 9
+8a5e1ab0:      	add 28, 10, 12
+8a5e1ab4:      	mr	22, 8
+8a5e1ab8:      	mr	26, 7
+8a5e1abc:      	mr	25, 6
+8a5e1ac0:      	mr	24, 5
+8a5e1ac4:      	bl 0x8a5e0284 <ns_put_text>
+8a5e1ac8:      	mr	3, 27
+8a5e1acc:      	mr	4, 30
+8a5e1ad0:      	li 5, 1
+8a5e1ad4:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e1ad8:      	addi 4, 23, 108
+8a5e1adc:      	mr	3, 27
+8a5e1ae0:      	bl 0x8a5e0284 <ns_put_text>
+8a5e1ae4:      	mr	3, 27
+8a5e1ae8:      	mr	4, 29
+8a5e1aec:      	li 5, 1
+8a5e1af0:      	bl 0x8a5e0424 <ns_put_hex>
+8a5e1af4:      	addi 4, 23, 103
+8a5e1af8:      	mr	3, 27
+8a5e1afc:      	bl 0x8a5e0284 <ns_put_text>
+8a5e1b00:      	mr	3, 27
+8a5e1b04:      	mr	4, 28
+8a5e1b08:      	li 5, 1
+8a5e1b0c:      	bl 0x8a5e0424 <ns_put_hex>
+8a5e1b10:      	mr	3, 27
+8a5e1b14:      	li 4, 32
+8a5e1b18:      	li 27, 32
+8a5e1b1c:      	bl 0x8a5e093c <ns_end_line>
+8a5e1b20:      	li 3, 1
+8a5e1b24:      	addi 4, 22, -1
+8a5e1b28:      	addi 5, 1, 11
+8a5e1b2c:      	mtctr 27
+8a5e1b30:      	lbzu 6, 1(5)
+8a5e1b34:      	lbzu 7, 1(4)
+8a5e1b38:      	cmplw	7, 6
+8a5e1b3c:      	bf	2, 0x8a5e1b54 <ns_sens_parse+0x18c>
+8a5e1b40:      	bdnz 0x8a5e1b30 <ns_sens_parse+0x168>
+8a5e1b44:      	li 3, 0
+8a5e1b48:      	stw 30, 0(24)
+8a5e1b4c:      	stw 29, 0(25)
+8a5e1b50:      	stw 28, 0(26)
+8a5e1b54:      	lwz 30, 88(1)
+8a5e1b58:      	lwz 29, 84(1)
+8a5e1b5c:      	lwz 28, 80(1)
+8a5e1b60:      	lwz 27, 76(1)
+8a5e1b64:      	lwz 26, 72(1)
+8a5e1b68:      	lwz 25, 68(1)
+8a5e1b6c:      	lwz 24, 64(1)
+8a5e1b70:      	lwz 23, 60(1)
+8a5e1b74:      	lwz 22, 56(1)
+8a5e1b78:      	lwz 0, 100(1)
+8a5e1b7c:      	addi 1, 1, 96
+8a5e1b80:      	mtlr 0
+8a5e1b84:      	blr
+
+8a5e1b88 <ns_run_stage2>:
+8a5e1b88:      	mflr 0
+8a5e1b8c:      	stwu 1, -640(1)
+8a5e1b90:      	stw 0, 644(1)
+8a5e1b94:      	li 3, 1374
+8a5e1b98:      	stw 14, 568(1)
+8a5e1b9c:      	lis 4, -30111
+8a5e1ba0:      	stw 15, 572(1)
+8a5e1ba4:      	stw 16, 576(1)
+8a5e1ba8:      	stw 17, 580(1)
+8a5e1bac:      	stw 18, 584(1)
+8a5e1bb0:      	stw 19, 588(1)
+8a5e1bb4:      	stw 20, 592(1)
+8a5e1bb8:      	stw 21, 596(1)
+8a5e1bbc:      	stw 22, 600(1)
+8a5e1bc0:      	stw 23, 604(1)
+8a5e1bc4:      	stw 24, 608(1)
+8a5e1bc8:      	stw 25, 612(1)
+8a5e1bcc:      	stw 26, 616(1)
+8a5e1bd0:      	stw 27, 620(1)
+8a5e1bd4:      	stw 28, 624(1)
+8a5e1bd8:      	stw 29, 628(1)
+8a5e1bdc:      	stw 30, 632(1)
+8a5e1be0:      	stw 31, 636(1)
+8a5e1be4:      	mtctr 3
+8a5e1be8:      	addi 3, 4, 4096
+8a5e1bec:      	addi 3, 3, -2
+8a5e1bf0:      	li 4, 0
+8a5e1bf4:      	sthu 4, 2(3)
+8a5e1bf8:      	bdnz 0x8a5e1bf4 <ns_run_stage2+0x6c>
+8a5e1bfc:      	lis 3, -30111
+8a5e1c00:      	addi 3, 3, 4096
+8a5e1c04:      	bl 0x8a5e151c <ns_start>
+8a5e1c08:      	cmplwi	3, 0
+8a5e1c0c:      	bf	2, 0x8a5e3f40 <ns_run_stage2+0x23b8>
+8a5e1c10:      	lis 3, -30113
+8a5e1c14:      	addi 3, 3, 227
+8a5e1c18:      	li 30, 0
+8a5e1c1c:      	addi 3, 3, 6
+8a5e1c20:      	addi 4, 1, 116
+8a5e1c24:      	addi 6, 1, 108
+8a5e1c28:      	li 5, 33
+8a5e1c2c:      	stw 30, 108(1)
+8a5e1c30:      	stw 30, 104(1)
+8a5e1c34:      	stw 30, 100(1)
+8a5e1c38:      	stw 30, 96(1)
+8a5e1c3c:      	stw 30, 92(1)
+8a5e1c40:      	bl 0x8a5e43b4 <ns_plat_read>
+8a5e1c44:      	cmplwi	3, 0
+8a5e1c48:      	bf	2, 0x8a5e1c6c <ns_run_stage2+0xe4>
+8a5e1c4c:      	lwz 4, 108(1)
+8a5e1c50:      	addi 3, 1, 116
+8a5e1c54:      	addi 5, 1, 104
+8a5e1c58:      	addi 6, 1, 100
+8a5e1c5c:      	addi 7, 1, 96
+8a5e1c60:      	bl 0x8a5e19c8 <ns_sens_parse>
+8a5e1c64:      	cmplwi	3, 0
+8a5e1c68:      	bt	2, 0x8a5e3f98 <ns_run_stage2+0x2410>
+8a5e1c6c:      	stw 30, 96(1)
+8a5e1c70:      	li 18, 1
+8a5e1c74:      	lwz 3, 96(1)
+8a5e1c78:      	li 21, 1
+8a5e1c7c:      	li 20, 0
+8a5e1c80:      	addi 28, 1, 92
+8a5e1c84:      	addi 27, 1, 372
+8a5e1c88:      	addi 26, 1, 532
+8a5e1c8c:      	addi 25, 1, 556
+8a5e1c90:      	addi 24, 1, 112
+8a5e1c94:      	li 22, 0
+8a5e1c98:      	andc 29, 3, 30
+8a5e1c9c:      	li 23, 1
+8a5e1ca0:      	addi 3, 23, -1
+8a5e1ca4:      	slw 19, 21, 3
+8a5e1ca8:      	or 3, 30, 29
+8a5e1cac:      	and. 3, 19, 3
+8a5e1cb0:      	bf	2, 0x8a5e1e04 <ns_run_stage2+0x27c>
+8a5e1cb4:      	mr	3, 28
+8a5e1cb8:      	mr	4, 23
+8a5e1cbc:      	mr	5, 30
+8a5e1cc0:      	mr	6, 29
+8a5e1cc4:      	bl 0x8a5e3fc8 <sens_save>
+8a5e1cc8:      	cmplwi	3, 0
+8a5e1ccc:      	bf	2, 0x8a5e1e00 <ns_run_stage2+0x278>
+8a5e1cd0:      	cmplwi	23, 1
+8a5e1cd4:      	stw 20, 112(1)
+8a5e1cd8:      	bt	2, 0x8a5e1d14 <ns_run_stage2+0x18c>
+8a5e1cdc:      	cmplwi	23, 2
+8a5e1ce0:      	bt	2, 0x8a5e1d00 <ns_run_stage2+0x178>
+8a5e1ce4:      	cmplwi	23, 3
+8a5e1ce8:      	bf	2, 0x8a5e1d28 <ns_run_stage2+0x1a0>
+8a5e1cec:      	li 3, 1
+8a5e1cf0:      	mr	4, 26
+8a5e1cf4:      	mr	5, 25
+8a5e1cf8:      	bl 0x8a5e4850 <ns_plat_net>
+8a5e1cfc:      	b 0x8a5e1d1c <ns_run_stage2+0x194>
+8a5e1d00:      	mr	3, 26
+8a5e1d04:      	mr	4, 25
+8a5e1d08:      	mr	5, 24
+8a5e1d0c:      	bl 0x8a5e47bc <ns_plat_memory>
+8a5e1d10:      	b 0x8a5e1d1c <ns_run_stage2+0x194>
+8a5e1d14:      	mr	3, 27
+8a5e1d18:      	bl 0x8a5e4718 <ns_plat_temps>
+8a5e1d1c:      	or 29, 19, 29
+8a5e1d20:      	addi 23, 23, 1
+8a5e1d24:      	b 0x8a5e1d48 <ns_run_stage2+0x1c0>
+8a5e1d28:      	li 3, 2
+8a5e1d2c:      	mr	4, 26
+8a5e1d30:      	mr	5, 25
+8a5e1d34:      	bl 0x8a5e4850 <ns_plat_net>
+8a5e1d38:      	addi 23, 23, 1
+8a5e1d3c:      	cmplwi	23, 5
+8a5e1d40:      	or 29, 19, 29
+8a5e1d44:      	bt	2, 0x8a5e1e18 <ns_run_stage2+0x290>
+8a5e1d48:      	subfic 18, 23, 5
+8a5e1d4c:      	b 0x8a5e1d74 <ns_run_stage2+0x1ec>
+8a5e1d50:      	mr	3, 26
+8a5e1d54:      	mr	4, 25
+8a5e1d58:      	mr	5, 24
+8a5e1d5c:      	bl 0x8a5e47bc <ns_plat_memory>
+8a5e1d60:      	addi 18, 18, -1
+8a5e1d64:      	or 29, 19, 29
+8a5e1d68:      	cmplwi	18, 0
+8a5e1d6c:      	addi 23, 23, 1
+8a5e1d70:      	bf	1, 0x8a5e1e18 <ns_run_stage2+0x290>
+8a5e1d74:      	addi 3, 23, -1
+8a5e1d78:      	slw 19, 21, 3
+8a5e1d7c:      	or 3, 30, 29
+8a5e1d80:      	and. 3, 19, 3
+8a5e1d84:      	bf	2, 0x8a5e1de8 <ns_run_stage2+0x260>
+8a5e1d88:      	mr	3, 28
+8a5e1d8c:      	mr	4, 23
+8a5e1d90:      	mr	5, 30
+8a5e1d94:      	mr	6, 29
+8a5e1d98:      	bl 0x8a5e3fc8 <sens_save>
+8a5e1d9c:      	cmplwi	3, 0
+8a5e1da0:      	bf	2, 0x8a5e1dfc <ns_run_stage2+0x274>
+8a5e1da4:      	cmplwi	23, 3
+8a5e1da8:      	stw 20, 112(1)
+8a5e1dac:      	bt	2, 0x8a5e1dcc <ns_run_stage2+0x244>
+8a5e1db0:      	cmplwi	23, 2
+8a5e1db4:      	bt	2, 0x8a5e1d50 <ns_run_stage2+0x1c8>
+8a5e1db8:      	cmplwi	23, 1
+8a5e1dbc:      	bf	2, 0x8a5e1dd4 <ns_run_stage2+0x24c>
+8a5e1dc0:      	mr	3, 27
+8a5e1dc4:      	bl 0x8a5e4718 <ns_plat_temps>
+8a5e1dc8:      	b 0x8a5e1d60 <ns_run_stage2+0x1d8>
+8a5e1dcc:      	li 3, 1
+8a5e1dd0:      	b 0x8a5e1dd8 <ns_run_stage2+0x250>
+8a5e1dd4:      	li 3, 2
+8a5e1dd8:      	mr	4, 26
+8a5e1ddc:      	mr	5, 25
+8a5e1de0:      	bl 0x8a5e4850 <ns_plat_net>
+8a5e1de4:      	b 0x8a5e1d60 <ns_run_stage2+0x1d8>
+8a5e1de8:      	addi 23, 23, 1
+8a5e1dec:      	cmplwi	23, 5
+8a5e1df0:      	li 18, 1
+8a5e1df4:      	bf	2, 0x8a5e1ca0 <ns_run_stage2+0x118>
+8a5e1df8:      	b 0x8a5e1e18 <ns_run_stage2+0x290>
+8a5e1dfc:      	li 18, 1
+8a5e1e00:      	or 22, 19, 22
+8a5e1e04:      	addi 23, 23, 1
+8a5e1e08:      	cmplwi	23, 5
+8a5e1e0c:      	bf	2, 0x8a5e1ca0 <ns_run_stage2+0x118>
+8a5e1e10:      	cmplwi	18, 0
+8a5e1e14:      	bt	2, 0x8a5e1e48 <ns_run_stage2+0x2c0>
+8a5e1e18:      	addi 3, 1, 92
+8a5e1e1c:      	li 4, 0
+8a5e1e20:      	mr	5, 30
+8a5e1e24:      	mr	6, 29
+8a5e1e28:      	bl 0x8a5e3fc8 <sens_save>
+8a5e1e2c:      	cmplwi	3, 0
+8a5e1e30:      	bt	2, 0x8a5e1e48 <ns_run_stage2+0x2c0>
+8a5e1e34:      	addi 3, 1, 92
+8a5e1e38:      	li 4, 0
+8a5e1e3c:      	mr	5, 30
+8a5e1e40:      	mr	6, 29
+8a5e1e44:      	bl 0x8a5e3fc8 <sens_save>
+8a5e1e48:      	lis 29, -30111
+8a5e1e4c:      	lwzu 3, 4096(29)
+8a5e1e50:      	or 4, 22, 30
+8a5e1e54:      	clrlwi	5, 4, 28
+8a5e1e58:      	li 4, 2
+8a5e1e5c:      	stw 5, 8(29)
+8a5e1e60:      	bl 0x8a5e112c <ns_write_log_line>
+8a5e1e64:      	li 3, 1
+8a5e1e68:      	stw 3, 2744(29)
+8a5e1e6c:      	lis 3, -30113
+8a5e1e70:      	lis 4, -30111
+8a5e1e74:      	addi 3, 3, 227
+8a5e1e78:      	addi 30, 4, 6844
+8a5e1e7c:      	li 28, 0
+8a5e1e80:      	addi 3, 3, 54
+8a5e1e84:      	addi 6, 1, 372
+8a5e1e88:      	mr	4, 30
+8a5e1e8c:      	li 5, 32001
+8a5e1e90:      	stw 28, 372(1)
+8a5e1e94:      	bl 0x8a5e43b4 <ns_plat_read>
+8a5e1e98:      	cmplwi	3, 0
+8a5e1e9c:      	bf	2, 0x8a5e2038 <ns_run_stage2+0x4b0>
+8a5e1ea0:      	lwz 3, 372(1)
+8a5e1ea4:      	cmplwi	3, 32000
+8a5e1ea8:      	bf	2, 0x8a5e2038 <ns_run_stage2+0x4b0>
+8a5e1eac:      	lis 4, -30111
+8a5e1eb0:      	lis 6, -30111
+8a5e1eb4:      	lis 7, 20971
+8a5e1eb8:      	li 5, 1
+8a5e1ebc:      	li 3, 0
+8a5e1ec0:      	addi 8, 4, 4096
+8a5e1ec4:      	addi 4, 6, 6844
+8a5e1ec8:      	ori 6, 7, 34079
+8a5e1ecc:      	li 7, 0
+8a5e1ed0:      	stw 5, 2740(8)
+8a5e1ed4:      	mulli 8, 7, 160
+8a5e1ed8:      	add 8, 4, 8
+8a5e1edc:      	subfic 9, 7, 200
+8a5e1ee0:      	addi 8, 8, -160
+8a5e1ee4:      	mtctr 9
+8a5e1ee8:      	b 0x8a5e1ef4 <ns_run_stage2+0x36c>
+8a5e1eec:      	addi 7, 7, 1
+8a5e1ef0:      	bdz 0x8a5e20a0 <ns_run_stage2+0x518>
+8a5e1ef4:      	lbzu 9, 160(8)
+8a5e1ef8:      	cmplwi	9, 71
+8a5e1efc:      	bf	2, 0x8a5e1eec <ns_run_stage2+0x364>
+8a5e1f00:      	lbz 9, 1(8)
+8a5e1f04:      	cmplwi	9, 49
+8a5e1f08:      	bf	2, 0x8a5e1eec <ns_run_stage2+0x364>
+8a5e1f0c:      	lbz 9, 2(8)
+8a5e1f10:      	cmplwi	9, 124
+8a5e1f14:      	bf	2, 0x8a5e1eec <ns_run_stage2+0x364>
+8a5e1f18:      	lbz 9, 9(8)
+8a5e1f1c:      	cmplwi	9, 124
+8a5e1f20:      	bf	2, 0x8a5e1eec <ns_run_stage2+0x364>
+8a5e1f24:      	lbz 9, 158(8)
+8a5e1f28:      	cmplwi	9, 13
+8a5e1f2c:      	bf	2, 0x8a5e1eec <ns_run_stage2+0x364>
+8a5e1f30:      	lbz 9, 159(8)
+8a5e1f34:      	cmplwi	9, 10
+8a5e1f38:      	bf	2, 0x8a5e1eec <ns_run_stage2+0x364>
+8a5e1f3c:      	lbz 9, 3(8)
+8a5e1f40:      	addi 10, 9, -58
+8a5e1f44:      	clrlwi	10, 10, 24
+8a5e1f48:      	cmplwi	10, 246
+8a5e1f4c:      	bt	0, 0x8a5e1eec <ns_run_stage2+0x364>
+8a5e1f50:      	lbz 10, 4(8)
+8a5e1f54:      	addi 11, 10, -58
+8a5e1f58:      	clrlwi	11, 11, 24
+8a5e1f5c:      	cmplwi	11, 246
+8a5e1f60:      	bt	0, 0x8a5e1eec <ns_run_stage2+0x364>
+8a5e1f64:      	lbz 11, 5(8)
+8a5e1f68:      	addi 12, 11, -58
+8a5e1f6c:      	clrlwi	12, 12, 24
+8a5e1f70:      	cmplwi	12, 246
+8a5e1f74:      	bt	0, 0x8a5e1eec <ns_run_stage2+0x364>
+8a5e1f78:      	lbz 12, 6(8)
+8a5e1f7c:      	addi 0, 12, -58
+8a5e1f80:      	clrlwi	0, 0, 24
+8a5e1f84:      	cmplwi	0, 246
+8a5e1f88:      	bt	0, 0x8a5e1eec <ns_run_stage2+0x364>
+8a5e1f8c:      	lbz 30, 7(8)
+8a5e1f90:      	addi 0, 30, -58
+8a5e1f94:      	clrlwi	0, 0, 24
+8a5e1f98:      	cmplwi	0, 246
+8a5e1f9c:      	bt	0, 0x8a5e1eec <ns_run_stage2+0x364>
+8a5e1fa0:      	lbz 29, 8(8)
+8a5e1fa4:      	addi 0, 29, -58
+8a5e1fa8:      	clrlwi	0, 0, 24
+8a5e1fac:      	cmplwi	0, 246
+8a5e1fb0:      	bt	0, 0x8a5e1eec <ns_run_stage2+0x364>
+8a5e1fb4:      	mulli 9, 9, 10
+8a5e1fb8:      	add 9, 9, 10
+8a5e1fbc:      	mulli 9, 9, 10
+8a5e1fc0:      	add 9, 9, 11
+8a5e1fc4:      	mulli 9, 9, 10
+8a5e1fc8:      	add 9, 9, 12
+8a5e1fcc:      	mulli 9, 9, 10
+8a5e1fd0:      	add 9, 9, 30
+8a5e1fd4:      	mulli 9, 9, 10
+8a5e1fd8:      	add 9, 9, 29
+8a5e1fdc:      	addi 9, 9, -24912
+8a5e1fe0:      	addis 9, 9, -81
+8a5e1fe4:      	cmplwi	9, 0
+8a5e1fe8:      	bt	2, 0x8a5e1eec <ns_run_stage2+0x364>
+8a5e1fec:      	mulhwu 10, 9, 6
+8a5e1ff0:      	srwi 10, 10, 6
+8a5e1ff4:      	mulli 10, 10, 200
+8a5e1ff8:      	sub	10, 9, 10
+8a5e1ffc:      	cmplw	7, 10
+8a5e2000:      	bf	2, 0x8a5e1eec <ns_run_stage2+0x364>
+8a5e2004:      	cmplw 1, 9, 3
+8a5e2008:      	andi. 5, 5, 1
+8a5e200c:      	bt	5, 0x8a5e2014 <ns_run_stage2+0x48c>
+8a5e2010:      	b 0x8a5e2018 <ns_run_stage2+0x490>
+8a5e2014:      	addi 3, 9, 0
+8a5e2018:      	addi 7, 7, 1
+8a5e201c:      	bt	2, 0x8a5e2028 <ns_run_stage2+0x4a0>
+8a5e2020:      	ori 3, 9, 0
+8a5e2024:      	b 0x8a5e2028 <ns_run_stage2+0x4a0>
+8a5e2028:      	cmplwi	7, 200
+8a5e202c:      	li 5, 0
+8a5e2030:      	bf	2, 0x8a5e1ed4 <ns_run_stage2+0x34c>
+8a5e2034:      	b 0x8a5e20a8 <ns_run_stage2+0x520>
+8a5e2038:      	li 27, 200
+8a5e203c:      	li 26, 158
+8a5e2040:      	addi 29, 1, 116
+8a5e2044:      	mr	3, 29
+8a5e2048:      	li 4, 160
+8a5e204c:      	stw 30, 116(1)
+8a5e2050:      	stw 28, 120(1)
+8a5e2054:      	stw 26, 124(1)
+8a5e2058:      	bl 0x8a5e093c <ns_end_line>
+8a5e205c:      	addi 27, 27, -1
+8a5e2060:      	cmplwi	27, 0
+8a5e2064:      	addi 30, 30, 160
+8a5e2068:      	bt	1, 0x8a5e2044 <ns_run_stage2+0x4bc>
+8a5e206c:      	lis 3, -30113
+8a5e2070:      	addi 3, 3, 227
+8a5e2074:      	lis 4, -30111
+8a5e2078:      	addi 3, 3, 54
+8a5e207c:      	addi 4, 4, 6844
+8a5e2080:      	li 5, 32000
+8a5e2084:      	bl 0x8a5e44f4 <ns_plat_write_all>
+8a5e2088:      	lis 4, -30111
+8a5e208c:      	cntlzw	3, 3
+8a5e2090:      	srwi 3, 3, 5
+8a5e2094:      	addi 4, 4, 4096
+8a5e2098:      	stw 3, 2740(4)
+8a5e209c:      	b 0x8a5e20d4 <ns_run_stage2+0x54c>
+8a5e20a0:      	andi. 4, 5, 1
+8a5e20a4:      	bf	2, 0x8a5e20d4 <ns_run_stage2+0x54c>
+8a5e20a8:      	lis 5, 15
+8a5e20ac:      	ori 5, 5, 16958
+8a5e20b0:      	addi 4, 3, 1
+8a5e20b4:      	cmplw	3, 5
+8a5e20b8:      	li 3, 1
+8a5e20bc:      	lis 5, -30111
+8a5e20c0:      	bt	1, 0x8a5e20cc <ns_run_stage2+0x544>
+8a5e20c4:      	ori 3, 4, 0
+8a5e20c8:      	b 0x8a5e20cc <ns_run_stage2+0x544>
+8a5e20cc:      	addi 4, 5, 4096
+8a5e20d0:      	stw 3, 2744(4)
+8a5e20d4:      	li 3, 5000
+8a5e20d8:      	bl 0x8a5e4144 <ns_plat_sleep_ms>
+8a5e20dc:      	cmplwi	3, 0
+8a5e20e0:      	li 3, 5
+8a5e20e4:      	bf	2, 0x8a5e3f40 <ns_run_stage2+0x23b8>
+8a5e20e8:      	lis 3, -2
+8a5e20ec:      	lis 5, -21846
+8a5e20f0:      	lis 6, -30110
+8a5e20f4:      	ori 20, 3, 2001
+8a5e20f8:      	ori 3, 5, 43691
+8a5e20fc:      	lis 9, 15258
+8a5e2100:      	stw 3, 84(1)
+8a5e2104:      	addi 3, 6, -26691
+8a5e2108:      	lis 28, -30111
+8a5e210c:      	lis 10, 20971
+8a5e2110:      	stw 3, 32(1)
+8a5e2114:      	ori 3, 9, 51711
+8a5e2118:      	addi 19, 28, 4096
+8a5e211c:      	stw 3, 36(1)
+8a5e2120:      	ori 3, 10, 34079
+8a5e2124:      	stw 3, 12(1)
+8a5e2128:      	addi 3, 19, 120
+8a5e212c:      	stw 3, 48(1)
+8a5e2130:      	addi 3, 20, -993
+8a5e2134:      	addis 3, 3, 1
+8a5e2138:      	stw 3, 28(1)
+8a5e213c:      	addi 3, 19, 16
+8a5e2140:      	stw 3, 80(1)
+8a5e2144:      	addi 3, 19, 64
+8a5e2148:      	lis 30, 15
+8a5e214c:      	stw 3, 76(1)
+8a5e2150:      	addi 3, 19, 68
+8a5e2154:      	ori 11, 30, 16958
+8a5e2158:      	stw 3, 72(1)
+8a5e215c:      	addi 3, 19, 72
+8a5e2160:      	stw 3, 68(1)
+8a5e2164:      	addi 3, 11, 32450
+8a5e2168:      	stw 3, 44(1)
+8a5e216c:      	addi 3, 19, 84
+8a5e2170:      	stw 3, 64(1)
+8a5e2174:      	addi 3, 19, 92
+8a5e2178:      	addi 4, 1, 116
+8a5e217c:      	lis 7, -30113
+8a5e2180:      	stw 3, 60(1)
+8a5e2184:      	addi 3, 19, 100
+8a5e2188:      	stw 4, 88(1)
+8a5e218c:      	lis 4, -30584
+8a5e2190:      	lis 8, -13108
+8a5e2194:      	addi 26, 7, 227
+8a5e2198:      	stw 3, 56(1)
+8a5e219c:      	addi 3, 19, 108
+8a5e21a0:      	addi 23, 1, 115
+8a5e21a4:      	li 25, 0
+8a5e21a8:      	li 22, 116
+8a5e21ac:      	addi 14, 1, 372
+8a5e21b0:      	addi 29, 1, 532
+8a5e21b4:      	li 24, 1
+8a5e21b8:      	li 21, -1
+8a5e21bc:      	ori 18, 4, 34953
+8a5e21c0:      	ori 17, 8, 52429
+8a5e21c4:      	addi 27, 19, 11
+8a5e21c8:      	stw 3, 52(1)
+8a5e21cc:      	addi 16, 19, 116
+8a5e21d0:      	addi 3, 26, 352
+8a5e21d4:      	stw 11, 8(1)
+8a5e21d8:      	stw 3, 16(1)
+8a5e21dc:      	stw 14, 24(1)
+8a5e21e0:      	stw 29, 40(1)
+8a5e21e4:      	stw 23, 20(1)
+8a5e21e8:      	b 0x8a5e2204 <ns_run_stage2+0x67c>
+8a5e21ec:      	lwz 3, 4096(28)
+8a5e21f0:      	bl 0x8a5e17a0 <ns_mark_good>
+8a5e21f4:      	li 3, 5000
+8a5e21f8:      	bl 0x8a5e4144 <ns_plat_sleep_ms>
+8a5e21fc:      	cmplwi	3, 0
+8a5e2200:      	bf	2, 0x8a5e3f3c <ns_run_stage2+0x23b4>
+8a5e2204:      	lwz 3, 4(19)
+8a5e2208:      	stw 25, 372(1)
+8a5e220c:      	addi 3, 3, 1
+8a5e2210:      	stw 3, 4(19)
+8a5e2214:      	mr	3, 27
+8a5e2218:      	stw 25, 532(1)
+8a5e221c:      	mtctr 22
+8a5e2220:      	stbu 25, 1(3)
+8a5e2224:      	bdnz 0x8a5e2220 <ns_run_stage2+0x698>
+8a5e2228:      	mr	3, 14
+8a5e222c:      	mr	4, 29
+8a5e2230:      	bl 0x8a5e41e0 <ns_plat_time>
+8a5e2234:      	cmplwi	3, 0
+8a5e2238:      	bf	2, 0x8a5e2258 <ns_run_stage2+0x6d0>
+8a5e223c:      	lwz 3, 372(1)
+8a5e2240:      	lwz 4, 532(1)
+8a5e2244:      	lwz 5, 48(1)
+8a5e2248:      	bl 0x8a5e0994 <ns_filetime_to_unix>
+8a5e224c:      	cmplwi	3, 0
+8a5e2250:      	bf	2, 0x8a5e2258 <ns_run_stage2+0x6d0>
+8a5e2254:      	stw 24, 124(19)
+8a5e2258:      	lbz 3, 11(19)
+8a5e225c:      	andi. 3, 3, 1
+8a5e2260:      	bf	2, 0x8a5e2300 <ns_run_stage2+0x778>
+8a5e2264:      	lwz 3, 80(1)
+8a5e2268:      	bl 0x8a5e4718 <ns_plat_temps>
+8a5e226c:      	cmplwi	3, 0
+8a5e2270:      	bf	2, 0x8a5e2300 <ns_run_stage2+0x778>
+8a5e2274:      	lwz 3, 12(19)
+8a5e2278:      	lbz 4, 17(19)
+8a5e227c:      	lbz 5, 18(19)
+8a5e2280:      	ori 3, 3, 1
+8a5e2284:      	lbz 6, 19(19)
+8a5e2288:      	stw 3, 12(19)
+8a5e228c:      	srwi 3, 4, 7
+8a5e2290:      	lbz 7, 20(19)
+8a5e2294:      	add 3, 5, 3
+8a5e2298:      	lbz 8, 21(19)
+8a5e229c:      	mulli 4, 4, 10
+8a5e22a0:      	stw 3, 32(19)
+8a5e22a4:      	srwi 4, 4, 8
+8a5e22a8:      	lbz 3, 22(19)
+8a5e22ac:      	mulli 5, 6, 10
+8a5e22b0:      	stw 4, 48(19)
+8a5e22b4:      	srwi 4, 6, 7
+8a5e22b8:      	srwi 5, 5, 8
+8a5e22bc:      	add 4, 7, 4
+8a5e22c0:      	stw 5, 52(19)
+8a5e22c4:      	srwi 5, 8, 7
+8a5e22c8:      	stw 4, 36(19)
+8a5e22cc:      	add 3, 3, 5
+8a5e22d0:      	lbz 4, 23(19)
+8a5e22d4:      	mulli 5, 8, 10
+8a5e22d8:      	stw 3, 40(19)
+8a5e22dc:      	srwi 5, 5, 8
+8a5e22e0:      	lbz 3, 24(19)
+8a5e22e4:      	stw 5, 56(19)
+8a5e22e8:      	srwi 5, 4, 7
+8a5e22ec:      	mulli 4, 4, 10
+8a5e22f0:      	add 3, 3, 5
+8a5e22f4:      	stw 3, 44(19)
+8a5e22f8:      	srwi 3, 4, 8
+8a5e22fc:      	stw 3, 60(19)
+8a5e2300:      	lbz 3, 11(19)
+8a5e2304:      	andi. 3, 3, 2
+8a5e2308:      	bf	2, 0x8a5e23a4 <ns_run_stage2+0x81c>
+8a5e230c:      	lwz 3, 76(1)
+8a5e2310:      	lwz 4, 72(1)
+8a5e2314:      	lwz 5, 68(1)
+8a5e2318:      	bl 0x8a5e47bc <ns_plat_memory>
+8a5e231c:      	cmplwi	3, 0
+8a5e2320:      	bf	2, 0x8a5e23a4 <ns_run_stage2+0x81c>
+8a5e2324:      	lwz 3, 64(19)
+8a5e2328:      	lwz 5, 44(1)
+8a5e232c:      	addi 4, 3, -16384
+8a5e2330:      	cmplw	4, 5
+8a5e2334:      	li 4, 8
+8a5e2338:      	bt	0, 0x8a5e2358 <ns_run_stage2+0x7d0>
+8a5e233c:      	lwz 5, 28(1)
+8a5e2340:      	add 4, 20, 3
+8a5e2344:      	addi 4, 4, -2017
+8a5e2348:      	addis 4, 4, 1
+8a5e234c:      	cmplw	4, 5
+8a5e2350:      	li 4, 4
+8a5e2354:      	bt	0, 0x8a5e23a4 <ns_run_stage2+0x81c>
+8a5e2358:      	lwz 6, 68(19)
+8a5e235c:      	lwz 5, 12(19)
+8a5e2360:      	sub	6, 3, 6
+8a5e2364:      	cmplw	6, 3
+8a5e2368:      	ori 5, 5, 2
+8a5e236c:      	stw 5, 12(19)
+8a5e2370:      	bt	1, 0x8a5e237c <ns_run_stage2+0x7f4>
+8a5e2374:      	ori 5, 25, 0
+8a5e2378:      	b 0x8a5e2380 <ns_run_stage2+0x7f8>
+8a5e237c:      	addi 5, 24, 0
+8a5e2380:      	srw 3, 3, 4
+8a5e2384:      	cmplwi	5, 0
+8a5e2388:      	stw 3, 76(19)
+8a5e238c:      	bt	2, 0x8a5e2398 <ns_run_stage2+0x810>
+8a5e2390:      	ori 3, 25, 0
+8a5e2394:      	b 0x8a5e239c <ns_run_stage2+0x814>
+8a5e2398:      	addi 3, 6, 0
+8a5e239c:      	srw 3, 3, 4
+8a5e23a0:      	stw 3, 80(19)
+8a5e23a4:      	lbz 3, 11(19)
+8a5e23a8:      	andi. 3, 3, 4
+8a5e23ac:      	bf	2, 0x8a5e23d4 <ns_run_stage2+0x84c>
+8a5e23b0:      	lwz 4, 64(1)
+8a5e23b4:      	li 3, 1
+8a5e23b8:      	lwz 5, 60(1)
+8a5e23bc:      	bl 0x8a5e4850 <ns_plat_net>
+8a5e23c0:      	cmplwi	3, 0
+8a5e23c4:      	bf	2, 0x8a5e23d4 <ns_run_stage2+0x84c>
+8a5e23c8:      	lwz 3, 12(19)
+8a5e23cc:      	ori 3, 3, 4
+8a5e23d0:      	stw 3, 12(19)
+8a5e23d4:      	lbz 3, 11(19)
+8a5e23d8:      	andi. 3, 3, 8
+8a5e23dc:      	bf	2, 0x8a5e2404 <ns_run_stage2+0x87c>
+8a5e23e0:      	lwz 4, 56(1)
+8a5e23e4:      	li 3, 2
+8a5e23e8:      	lwz 5, 52(1)
+8a5e23ec:      	bl 0x8a5e4850 <ns_plat_net>
+8a5e23f0:      	cmplwi	3, 0
+8a5e23f4:      	bf	2, 0x8a5e2404 <ns_run_stage2+0x87c>
+8a5e23f8:      	lwz 3, 12(19)
+8a5e23fc:      	ori 3, 3, 8
+8a5e2400:      	stw 3, 12(19)
+8a5e2404:      	mr	3, 16
+8a5e2408:      	bl 0x8a5e4920 <ns_plat_title>
+8a5e240c:      	cmplwi	3, 0
+8a5e2410:      	bt	2, 0x8a5e2418 <ns_run_stage2+0x890>
+8a5e2414:      	stw 25, 116(19)
+8a5e2418:      	lwz 3, 88(1)
+8a5e241c:      	li 4, 256
+8a5e2420:      	stb 25, 116(1)
+8a5e2424:      	bl 0x8a5e469c <ns_plat_image_name>
+8a5e2428:      	cmplwi	3, 0
+8a5e242c:      	bt	2, 0x8a5e2434 <ns_run_stage2+0x8ac>
+8a5e2430:      	stb 25, 116(1)
+8a5e2434:      	lwz 3, 12(19)
+8a5e2438:      	li 4, 0
+8a5e243c:      	lwz 6, 512(19)
+8a5e2440:      	andi. 5, 3, 4
+8a5e2444:      	stb 4, 371(1)
+8a5e2448:      	stw 4, 548(19)
+8a5e244c:      	bt	2, 0x8a5e248c <ns_run_stage2+0x904>
+8a5e2450:      	andi. 5, 6, 4
+8a5e2454:      	bt	2, 0x8a5e248c <ns_run_stage2+0x904>
+8a5e2458:      	lwz 7, 84(19)
+8a5e245c:      	lwz 8, 516(19)
+8a5e2460:      	cmplw	7, 8
+8a5e2464:      	bt	0, 0x8a5e248c <ns_run_stage2+0x904>
+8a5e2468:      	bf	2, 0x8a5e247c <ns_run_stage2+0x8f4>
+8a5e246c:      	lwz 5, 88(19)
+8a5e2470:      	lwz 9, 520(19)
+8a5e2474:      	cmplw	5, 9
+8a5e2478:      	bt	0, 0x8a5e248c <ns_run_stage2+0x904>
+8a5e247c:      	lwz 9, 92(19)
+8a5e2480:      	lwz 10, 524(19)
+8a5e2484:      	cmplw 1, 9, 10
+8a5e2488:      	bf	4, 0x8a5e2d34 <ns_run_stage2+0x11ac>
+8a5e248c:      	li 5, 0
+8a5e2490:      	andi. 7, 3, 8
+8a5e2494:      	bt	2, 0x8a5e25b0 <ns_run_stage2+0xa28>
+8a5e2498:      	andi. 6, 6, 8
+8a5e249c:      	bt	2, 0x8a5e25b0 <ns_run_stage2+0xa28>
+8a5e24a0:      	lwz 6, 100(19)
+8a5e24a4:      	lwz 7, 532(19)
+8a5e24a8:      	cmplw	6, 7
+8a5e24ac:      	bt	0, 0x8a5e25b4 <ns_run_stage2+0xa2c>
+8a5e24b0:      	bf	2, 0x8a5e24c4 <ns_run_stage2+0x93c>
+8a5e24b4:      	lwz 8, 104(19)
+8a5e24b8:      	lwz 9, 536(19)
+8a5e24bc:      	cmplw	8, 9
+8a5e24c0:      	bt	0, 0x8a5e25b4 <ns_run_stage2+0xa2c>
+8a5e24c4:      	lwz 8, 108(19)
+8a5e24c8:      	lwz 9, 540(19)
+8a5e24cc:      	cmplw 1, 8, 9
+8a5e24d0:      	bt	4, 0x8a5e25b4 <ns_run_stage2+0xa2c>
+8a5e24d4:      	lwz 10, 112(19)
+8a5e24d8:      	lwz 11, 544(19)
+8a5e24dc:      	cmplw	10, 11
+8a5e24e0:      	bf	6, 0x8a5e24e8 <ns_run_stage2+0x960>
+8a5e24e4:      	bt	0, 0x8a5e25b4 <ns_run_stage2+0xa2c>
+8a5e24e8:      	lwz 12, 104(19)
+8a5e24ec:      	bt	0, 0x8a5e24f8 <ns_run_stage2+0x970>
+8a5e24f0:      	ori 0, 25, 0
+8a5e24f4:      	b 0x8a5e24fc <ns_run_stage2+0x974>
+8a5e24f8:      	addi 0, 24, 0
+8a5e24fc:      	sub	8, 8, 9
+8a5e2500:      	lwz 29, 536(19)
+8a5e2504:      	sub	10, 10, 11
+8a5e2508:      	cmplw	8, 0
+8a5e250c:      	bt	2, 0x8a5e2518 <ns_run_stage2+0x990>
+8a5e2510:      	ori 8, 21, 0
+8a5e2514:      	b 0x8a5e251c <ns_run_stage2+0x994>
+8a5e2518:      	addi 8, 10, 0
+8a5e251c:      	sub	7, 6, 7
+8a5e2520:      	add 8, 4, 8
+8a5e2524:      	cmplw	12, 29
+8a5e2528:      	cmplw 1, 8, 4
+8a5e252c:      	bt	0, 0x8a5e2538 <ns_run_stage2+0x9b0>
+8a5e2530:      	ori 4, 25, 0
+8a5e2534:      	b 0x8a5e253c <ns_run_stage2+0x9b4>
+8a5e2538:      	addi 4, 24, 0
+8a5e253c:      	sub	9, 12, 29
+8a5e2540:      	cmplw	7, 4
+8a5e2544:      	bt	2, 0x8a5e2550 <ns_run_stage2+0x9c8>
+8a5e2548:      	ori 7, 21, 0
+8a5e254c:      	b 0x8a5e2554 <ns_run_stage2+0x9cc>
+8a5e2550:      	addi 7, 9, 0
+8a5e2554:      	lwz 29, 40(1)
+8a5e2558:      	add 7, 5, 7
+8a5e255c:      	bt	4, 0x8a5e2568 <ns_run_stage2+0x9e0>
+8a5e2560:      	ori 4, 25, 0
+8a5e2564:      	b 0x8a5e256c <ns_run_stage2+0x9e4>
+8a5e2568:      	addi 4, 24, 0
+8a5e256c:      	cmplw	7, 5
+8a5e2570:      	cmplwi 1, 4, 0
+8a5e2574:      	bt	0, 0x8a5e2580 <ns_run_stage2+0x9f8>
+8a5e2578:      	ori 4, 25, 0
+8a5e257c:      	b 0x8a5e2584 <ns_run_stage2+0x9fc>
+8a5e2580:      	addi 4, 24, 0
+8a5e2584:      	stw 24, 548(19)
+8a5e2588:      	cmplwi	4, 0
+8a5e258c:      	bt	6, 0x8a5e2598 <ns_run_stage2+0xa10>
+8a5e2590:      	ori 4, 21, 0
+8a5e2594:      	b 0x8a5e259c <ns_run_stage2+0xa14>
+8a5e2598:      	addi 4, 8, 0
+8a5e259c:      	bt	2, 0x8a5e25a8 <ns_run_stage2+0xa20>
+8a5e25a0:      	ori 5, 21, 0
+8a5e25a4:      	b 0x8a5e25ac <ns_run_stage2+0xa24>
+8a5e25a8:      	addi 5, 7, 0
+8a5e25ac:      	b 0x8a5e25b4 <ns_run_stage2+0xa2c>
+8a5e25b0:      	lwz 6, 100(19)
+8a5e25b4:      	stw 3, 512(19)
+8a5e25b8:      	srwi 4, 4, 9
+8a5e25bc:      	lwz 3, 84(19)
+8a5e25c0:      	srwi 5, 5, 9
+8a5e25c4:      	stw 4, 556(19)
+8a5e25c8:      	lwz 4, 96(19)
+8a5e25cc:      	stw 3, 516(19)
+8a5e25d0:      	lwz 3, 104(19)
+8a5e25d4:      	stw 6, 532(19)
+8a5e25d8:      	lwz 6, 88(19)
+8a5e25dc:      	stw 5, 552(19)
+8a5e25e0:      	lwz 5, 92(19)
+8a5e25e4:      	stw 4, 528(19)
+8a5e25e8:      	lwz 4, 404(19)
+8a5e25ec:      	stw 3, 536(19)
+8a5e25f0:      	lwz 3, 116(19)
+8a5e25f4:      	addi 4, 4, 1
+8a5e25f8:      	stw 6, 520(19)
+8a5e25fc:      	lwz 6, 108(19)
+8a5e2600:      	cmplwi	3, 0
+8a5e2604:      	stw 5, 524(19)
+8a5e2608:      	lwz 5, 112(19)
+8a5e260c:      	stw 6, 540(19)
+8a5e2610:      	stw 5, 544(19)
+8a5e2614:      	stw 4, 404(19)
+8a5e2618:      	bt	2, 0x8a5e2620 <ns_run_stage2+0xa98>
+8a5e261c:      	stw 3, 136(19)
+8a5e2620:      	lbz 3, 116(1)
+8a5e2624:      	cmplwi	3, 0
+8a5e2628:      	bt	2, 0x8a5e2668 <ns_run_stage2+0xae0>
+8a5e262c:      	li 3, 255
+8a5e2630:      	mtctr 3
+8a5e2634:      	addi 5, 19, 139
+8a5e2638:      	li 3, 0
+8a5e263c:      	mr	4, 23
+8a5e2640:      	lbzu 6, 1(4)
+8a5e2644:      	cmplwi	6, 0
+8a5e2648:      	bt	2, 0x8a5e2660 <ns_run_stage2+0xad8>
+8a5e264c:      	stb 6, 1(5)
+8a5e2650:      	addi 5, 5, 1
+8a5e2654:      	addi 3, 3, 1
+8a5e2658:      	bdnz 0x8a5e2640 <ns_run_stage2+0xab8>
+8a5e265c:      	li 3, 255
+8a5e2660:      	add 3, 19, 3
+8a5e2664:      	stb 25, 140(3)
+8a5e2668:      	li 4, 0
+8a5e266c:      	add 3, 19, 4
+8a5e2670:      	addi 5, 3, 139
+8a5e2674:      	lbzu 6, 1(5)
+8a5e2678:      	cmplwi	6, 0
+8a5e267c:      	bt	2, 0x8a5e2690 <ns_run_stage2+0xb08>
+8a5e2680:      	addi 4, 4, 1
+8a5e2684:      	cmplwi	6, 92
+8a5e2688:      	bf	2, 0x8a5e2674 <ns_run_stage2+0xaec>
+8a5e268c:      	b 0x8a5e266c <ns_run_stage2+0xae4>
+8a5e2690:      	mr	4, 3
+8a5e2694:      	lbzu 5, 140(4)
+8a5e2698:      	addi 6, 5, -65
+8a5e269c:      	clrlwi	6, 6, 24
+8a5e26a0:      	addi 7, 5, 32
+8a5e26a4:      	cmplwi	6, 26
+8a5e26a8:      	bt	0, 0x8a5e26b0 <ns_run_stage2+0xb28>
+8a5e26ac:      	b 0x8a5e26b4 <ns_run_stage2+0xb2c>
+8a5e26b0:      	addi 5, 7, 0
+8a5e26b4:      	clrlwi	5, 5, 24
+8a5e26b8:      	cmplwi	5, 97
+8a5e26bc:      	bf	2, 0x8a5e2858 <ns_run_stage2+0xcd0>
+8a5e26c0:      	lbz 5, 1(4)
+8a5e26c4:      	addi 6, 5, -65
+8a5e26c8:      	clrlwi	6, 6, 24
+8a5e26cc:      	addi 7, 5, 32
+8a5e26d0:      	cmplwi	6, 26
+8a5e26d4:      	bt	0, 0x8a5e26dc <ns_run_stage2+0xb54>
+8a5e26d8:      	b 0x8a5e26e0 <ns_run_stage2+0xb58>
+8a5e26dc:      	addi 5, 7, 0
+8a5e26e0:      	clrlwi	5, 5, 24
+8a5e26e4:      	cmplwi	5, 117
+8a5e26e8:      	bf	2, 0x8a5e2858 <ns_run_stage2+0xcd0>
+8a5e26ec:      	lbz 5, 2(4)
+8a5e26f0:      	addi 6, 5, -65
+8a5e26f4:      	clrlwi	6, 6, 24
+8a5e26f8:      	addi 7, 5, 32
+8a5e26fc:      	cmplwi	6, 26
+8a5e2700:      	bt	0, 0x8a5e2708 <ns_run_stage2+0xb80>
+8a5e2704:      	b 0x8a5e270c <ns_run_stage2+0xb84>
+8a5e2708:      	addi 5, 7, 0
+8a5e270c:      	clrlwi	5, 5, 24
+8a5e2710:      	cmplwi	5, 114
+8a5e2714:      	bf	2, 0x8a5e2858 <ns_run_stage2+0xcd0>
+8a5e2718:      	lbz 5, 3(4)
+8a5e271c:      	addi 6, 5, -65
+8a5e2720:      	clrlwi	6, 6, 24
+8a5e2724:      	addi 7, 5, 32
+8a5e2728:      	cmplwi	6, 26
+8a5e272c:      	bt	0, 0x8a5e2734 <ns_run_stage2+0xbac>
+8a5e2730:      	b 0x8a5e2738 <ns_run_stage2+0xbb0>
+8a5e2734:      	addi 5, 7, 0
+8a5e2738:      	clrlwi	5, 5, 24
+8a5e273c:      	cmplwi	5, 111
+8a5e2740:      	bf	2, 0x8a5e2858 <ns_run_stage2+0xcd0>
+8a5e2744:      	lbz 5, 4(4)
+8a5e2748:      	addi 6, 5, -65
+8a5e274c:      	clrlwi	6, 6, 24
+8a5e2750:      	addi 7, 5, 32
+8a5e2754:      	cmplwi	6, 26
+8a5e2758:      	bt	0, 0x8a5e2760 <ns_run_stage2+0xbd8>
+8a5e275c:      	b 0x8a5e2764 <ns_run_stage2+0xbdc>
+8a5e2760:      	addi 5, 7, 0
+8a5e2764:      	clrlwi	5, 5, 24
+8a5e2768:      	cmplwi	5, 114
+8a5e276c:      	bf	2, 0x8a5e2858 <ns_run_stage2+0xcd0>
+8a5e2770:      	lbz 5, 5(4)
+8a5e2774:      	addi 6, 5, -65
+8a5e2778:      	clrlwi	6, 6, 24
+8a5e277c:      	addi 7, 5, 32
+8a5e2780:      	cmplwi	6, 26
+8a5e2784:      	bt	0, 0x8a5e278c <ns_run_stage2+0xc04>
+8a5e2788:      	b 0x8a5e2790 <ns_run_stage2+0xc08>
+8a5e278c:      	addi 5, 7, 0
+8a5e2790:      	clrlwi	5, 5, 24
+8a5e2794:      	cmplwi	5, 97
+8a5e2798:      	bf	2, 0x8a5e2858 <ns_run_stage2+0xcd0>
+8a5e279c:      	lbz 5, 6(4)
+8a5e27a0:      	addi 6, 5, -65
+8a5e27a4:      	clrlwi	6, 6, 24
+8a5e27a8:      	addi 7, 5, 32
+8a5e27ac:      	cmplwi	6, 26
+8a5e27b0:      	bt	0, 0x8a5e27b8 <ns_run_stage2+0xc30>
+8a5e27b4:      	b 0x8a5e27bc <ns_run_stage2+0xc34>
+8a5e27b8:      	addi 5, 7, 0
+8a5e27bc:      	clrlwi	5, 5, 24
+8a5e27c0:      	cmplwi	5, 46
+8a5e27c4:      	bf	2, 0x8a5e2858 <ns_run_stage2+0xcd0>
+8a5e27c8:      	lbz 5, 7(4)
+8a5e27cc:      	addi 6, 5, -65
+8a5e27d0:      	clrlwi	6, 6, 24
+8a5e27d4:      	addi 7, 5, 32
+8a5e27d8:      	cmplwi	6, 26
+8a5e27dc:      	bt	0, 0x8a5e27e4 <ns_run_stage2+0xc5c>
+8a5e27e0:      	b 0x8a5e27e8 <ns_run_stage2+0xc60>
+8a5e27e4:      	addi 5, 7, 0
+8a5e27e8:      	clrlwi	5, 5, 24
+8a5e27ec:      	cmplwi	5, 120
+8a5e27f0:      	bf	2, 0x8a5e2858 <ns_run_stage2+0xcd0>
+8a5e27f4:      	lbz 5, 8(4)
+8a5e27f8:      	addi 6, 5, -65
+8a5e27fc:      	clrlwi	6, 6, 24
+8a5e2800:      	addi 7, 5, 32
+8a5e2804:      	cmplwi	6, 26
+8a5e2808:      	bt	0, 0x8a5e2810 <ns_run_stage2+0xc88>
+8a5e280c:      	b 0x8a5e2814 <ns_run_stage2+0xc8c>
+8a5e2810:      	addi 5, 7, 0
+8a5e2814:      	clrlwi	5, 5, 24
+8a5e2818:      	cmplwi	5, 101
+8a5e281c:      	bf	2, 0x8a5e2858 <ns_run_stage2+0xcd0>
+8a5e2820:      	lbz 4, 9(4)
+8a5e2824:      	addi 5, 4, -65
+8a5e2828:      	clrlwi	5, 5, 24
+8a5e282c:      	addi 6, 4, 32
+8a5e2830:      	cmplwi	5, 26
+8a5e2834:      	bt	0, 0x8a5e283c <ns_run_stage2+0xcb4>
+8a5e2838:      	b 0x8a5e2840 <ns_run_stage2+0xcb8>
+8a5e283c:      	addi 4, 6, 0
+8a5e2840:      	clrlwi	4, 4, 24
+8a5e2844:      	cmplwi	4, 120
+8a5e2848:      	bf	2, 0x8a5e2858 <ns_run_stage2+0xcd0>
+8a5e284c:      	lbz 3, 150(3)
+8a5e2850:      	cmplwi	3, 0
+8a5e2854:      	bt	2, 0x8a5e3f34 <ns_run_stage2+0x23ac>
+8a5e2858:      	lwz 4, 136(19)
+8a5e285c:      	li 3, 0
+8a5e2860:      	cmplw	4, 20
+8a5e2864:      	bt	2, 0x8a5e2880 <ns_run_stage2+0xcf8>
+8a5e2868:      	lbz 3, 140(19)
+8a5e286c:      	cmplwi	3, 0
+8a5e2870:      	li 3, 1
+8a5e2874:      	bf	2, 0x8a5e2880 <ns_run_stage2+0xcf8>
+8a5e2878:      	addic 3, 4, -1
+8a5e287c:      	subfe 3, 3, 4
+8a5e2880:      	lwz 4, 400(19)
+8a5e2884:      	stw 3, 508(19)
+8a5e2888:      	cmplwi	4, 0
+8a5e288c:      	bf	2, 0x8a5e28c0 <ns_run_stage2+0xd38>
+8a5e2890:      	lwz 3, 124(19)
+8a5e2894:      	cmplwi	3, 0
+8a5e2898:      	bt	2, 0x8a5e28c0 <ns_run_stage2+0xd38>
+8a5e289c:      	lwz 4, 404(19)
+8a5e28a0:      	lwz 3, 120(19)
+8a5e28a4:      	mulli 4, 4, 5
+8a5e28a8:      	addi 4, 4, 30
+8a5e28ac:      	cmplw	3, 4
+8a5e28b0:      	bt	0, 0x8a5e28c0 <ns_run_stage2+0xd38>
+8a5e28b4:      	sub	3, 3, 4
+8a5e28b8:      	stw 3, 396(19)
+8a5e28bc:      	stw 24, 400(19)
+8a5e28c0:      	lwz 3, 12(19)
+8a5e28c4:      	andi. 4, 3, 1
+8a5e28c8:      	bt	2, 0x8a5e2958 <ns_run_stage2+0xdd0>
+8a5e28cc:      	lwz 4, 32(19)
+8a5e28d0:      	lwz 5, 424(19)
+8a5e28d4:      	lwz 6, 440(19)
+8a5e28d8:      	lwz 7, 408(19)
+8a5e28dc:      	cmplw	4, 5
+8a5e28e0:      	addi 5, 6, 1
+8a5e28e4:      	stw 5, 440(19)
+8a5e28e8:      	add 5, 7, 4
+8a5e28ec:      	stw 5, 408(19)
+8a5e28f0:      	bf	1, 0x8a5e28f8 <ns_run_stage2+0xd70>
+8a5e28f4:      	stw 4, 424(19)
+8a5e28f8:      	lwz 4, 36(19)
+8a5e28fc:      	lwz 5, 428(19)
+8a5e2900:      	lwz 6, 412(19)
+8a5e2904:      	cmplw	4, 5
+8a5e2908:      	add 5, 6, 4
+8a5e290c:      	stw 5, 412(19)
+8a5e2910:      	bf	1, 0x8a5e2918 <ns_run_stage2+0xd90>
+8a5e2914:      	stw 4, 428(19)
+8a5e2918:      	lwz 4, 40(19)
+8a5e291c:      	lwz 5, 432(19)
+8a5e2920:      	lwz 6, 416(19)
+8a5e2924:      	cmplw	4, 5
+8a5e2928:      	add 5, 6, 4
+8a5e292c:      	stw 5, 416(19)
+8a5e2930:      	bf	1, 0x8a5e2938 <ns_run_stage2+0xdb0>
+8a5e2934:      	stw 4, 432(19)
+8a5e2938:      	lwz 4, 44(19)
+8a5e293c:      	lwz 5, 436(19)
+8a5e2940:      	lwz 6, 420(19)
+8a5e2944:      	cmplw	4, 5
+8a5e2948:      	add 5, 6, 4
+8a5e294c:      	stw 5, 420(19)
+8a5e2950:      	bf	1, 0x8a5e2958 <ns_run_stage2+0xdd0>
+8a5e2954:      	stw 4, 436(19)
+8a5e2958:      	andi. 4, 3, 2
+8a5e295c:      	bt	2, 0x8a5e297c <ns_run_stage2+0xdf4>
+8a5e2960:      	lwz 4, 80(19)
+8a5e2964:      	lwz 5, 444(19)
+8a5e2968:      	lwz 6, 76(19)
+8a5e296c:      	cmplw	4, 5
+8a5e2970:      	stw 6, 448(19)
+8a5e2974:      	bf	1, 0x8a5e297c <ns_run_stage2+0xdf4>
+8a5e2978:      	stw 4, 444(19)
+8a5e297c:      	li 4, 2
+8a5e2980:      	mtctr 4
+8a5e2984:      	li 4, 0
+8a5e2988:      	b 0x8a5e2a5c <ns_run_stage2+0xed4>
+8a5e298c:      	add 6, 19, 5
+8a5e2990:      	lwz 6, 84(6)
+8a5e2994:      	add 10, 19, 5
+8a5e2998:      	lwz 11, 88(10)
+8a5e299c:      	lwz 8, 92(10)
+8a5e29a0:      	lwz 9, 96(10)
+8a5e29a4:      	stw 6, 460(10)
+8a5e29a8:      	stw 11, 464(10)
+8a5e29ac:      	mr	12, 9
+8a5e29b0:      	stw 8, 468(10)
+8a5e29b4:      	mr	11, 6
+8a5e29b8:      	stw 9, 472(10)
+8a5e29bc:      	mr	10, 8
+8a5e29c0:      	stw 24, 452(7)
+8a5e29c4:      	add 5, 19, 5
+8a5e29c8:      	sub	8, 10, 8
+8a5e29cc:      	lwz 10, 88(5)
+8a5e29d0:      	cmplw	12, 9
+8a5e29d4:      	lwz 5, 464(5)
+8a5e29d8:      	sub	7, 12, 9
+8a5e29dc:      	bt	0, 0x8a5e29e8 <ns_run_stage2+0xe60>
+8a5e29e0:      	ori 9, 25, 0
+8a5e29e4:      	b 0x8a5e29ec <ns_run_stage2+0xe64>
+8a5e29e8:      	addi 9, 24, 0
+8a5e29ec:      	sub	6, 6, 11
+8a5e29f0:      	sub	8, 8, 9
+8a5e29f4:      	cmplw	10, 5
+8a5e29f8:      	sub	5, 10, 5
+8a5e29fc:      	bt	0, 0x8a5e2a08 <ns_run_stage2+0xe80>
+8a5e2a00:      	ori 9, 25, 0
+8a5e2a04:      	b 0x8a5e2a0c <ns_run_stage2+0xe84>
+8a5e2a08:      	addi 9, 24, 0
+8a5e2a0c:      	rotlwi	5, 5, 22
+8a5e2a10:      	sub	6, 6, 9
+8a5e2a14:      	slwi 4, 4, 3
+8a5e2a18:      	rotlwi	7, 7, 22
+8a5e2a1c:      	rlwimi 5, 6, 22, 0, 9
+8a5e2a20:      	cmplwi	6, 1023
+8a5e2a24:      	add 4, 19, 4
+8a5e2a28:      	rlwimi 7, 8, 22, 0, 9
+8a5e2a2c:      	bt	1, 0x8a5e2a34 <ns_run_stage2+0xeac>
+8a5e2a30:      	b 0x8a5e2a38 <ns_run_stage2+0xeb0>
+8a5e2a34:      	addi 5, 21, 0
+8a5e2a38:      	cmplwi	8, 1023
+8a5e2a3c:      	stw 5, 492(4)
+8a5e2a40:      	bt	1, 0x8a5e2a4c <ns_run_stage2+0xec4>
+8a5e2a44:      	ori 5, 7, 0
+8a5e2a48:      	b 0x8a5e2a50 <ns_run_stage2+0xec8>
+8a5e2a4c:      	addi 5, 21, 0
+8a5e2a50:      	stw 5, 496(4)
+8a5e2a54:      	li 4, 1
+8a5e2a58:      	bdz 0x8a5e2ad4 <ns_run_stage2+0xf4c>
+8a5e2a5c:      	srw 5, 3, 4
+8a5e2a60:      	andi. 5, 5, 4
+8a5e2a64:      	bt	2, 0x8a5e2a54 <ns_run_stage2+0xecc>
+8a5e2a68:      	slwi 5, 4, 2
+8a5e2a6c:      	add 7, 19, 5
+8a5e2a70:      	lwz 5, 452(7)
+8a5e2a74:      	cmplwi	5, 0
+8a5e2a78:      	slwi 5, 4, 4
+8a5e2a7c:      	bt	2, 0x8a5e298c <ns_run_stage2+0xe04>
+8a5e2a80:      	add 9, 19, 5
+8a5e2a84:      	lwz 6, 84(9)
+8a5e2a88:      	lwz 11, 460(9)
+8a5e2a8c:      	cmplw	6, 11
+8a5e2a90:      	bt	0, 0x8a5e2994 <ns_run_stage2+0xe0c>
+8a5e2a94:      	bf	2, 0x8a5e2aa8 <ns_run_stage2+0xf20>
+8a5e2a98:      	lwz 8, 88(9)
+8a5e2a9c:      	lwz 10, 464(9)
+8a5e2aa0:      	cmplw	8, 10
+8a5e2aa4:      	bt	0, 0x8a5e2994 <ns_run_stage2+0xe0c>
+8a5e2aa8:      	lwz 10, 92(9)
+8a5e2aac:      	lwz 8, 468(9)
+8a5e2ab0:      	cmplw	10, 8
+8a5e2ab4:      	bt	0, 0x8a5e2994 <ns_run_stage2+0xe0c>
+8a5e2ab8:      	lwz 12, 96(9)
+8a5e2abc:      	lwz 9, 472(9)
+8a5e2ac0:      	bf	2, 0x8a5e29c4 <ns_run_stage2+0xe3c>
+8a5e2ac4:      	cmplw	12, 9
+8a5e2ac8:      	mr	8, 10
+8a5e2acc:      	bt	0, 0x8a5e2994 <ns_run_stage2+0xe0c>
+8a5e2ad0:      	b 0x8a5e29c4 <ns_run_stage2+0xe3c>
+8a5e2ad4:      	lwz 3, 548(19)
+8a5e2ad8:      	cmplwi	3, 0
+8a5e2adc:      	bt	2, 0x8a5e2b58 <ns_run_stage2+0xfd0>
+8a5e2ae0:      	lwz 3, 2728(19)
+8a5e2ae4:      	lwz 4, 552(19)
+8a5e2ae8:      	lwz 5, 2732(19)
+8a5e2aec:      	lwz 6, 556(19)
+8a5e2af0:      	add 4, 3, 4
+8a5e2af4:      	cmplw	4, 3
+8a5e2af8:      	bt	0, 0x8a5e2b04 <ns_run_stage2+0xf7c>
+8a5e2afc:      	ori 3, 25, 0
+8a5e2b00:      	b 0x8a5e2b08 <ns_run_stage2+0xf80>
+8a5e2b04:      	addi 3, 24, 0
+8a5e2b08:      	add 6, 5, 6
+8a5e2b0c:      	cmplwi	3, 0
+8a5e2b10:      	lwz 3, 2736(19)
+8a5e2b14:      	cmplw 1, 6, 5
+8a5e2b18:      	bt	4, 0x8a5e2b24 <ns_run_stage2+0xf9c>
+8a5e2b1c:      	ori 5, 25, 0
+8a5e2b20:      	b 0x8a5e2b28 <ns_run_stage2+0xfa0>
+8a5e2b24:      	addi 5, 24, 0
+8a5e2b28:      	bt	2, 0x8a5e2b34 <ns_run_stage2+0xfac>
+8a5e2b2c:      	ori 4, 21, 0
+8a5e2b30:      	b 0x8a5e2b34 <ns_run_stage2+0xfac>
+8a5e2b34:      	cmplwi	5, 0
+8a5e2b38:      	stw 4, 2728(19)
+8a5e2b3c:      	bt	2, 0x8a5e2b48 <ns_run_stage2+0xfc0>
+8a5e2b40:      	ori 4, 21, 0
+8a5e2b44:      	b 0x8a5e2b4c <ns_run_stage2+0xfc4>
+8a5e2b48:      	addi 4, 6, 0
+8a5e2b4c:      	addi 3, 3, 1
+8a5e2b50:      	stw 4, 2732(19)
+8a5e2b54:      	stw 3, 2736(19)
+8a5e2b58:      	lwz 3, 4(19)
+8a5e2b5c:      	andi. 4, 3, 1
+8a5e2b60:      	bf	2, 0x8a5e2c90 <ns_run_stage2+0x1108>
+8a5e2b64:      	lwz 3, 2720(19)
+8a5e2b68:      	lwz 4, 2724(19)
+8a5e2b6c:      	addi 5, 3, 1
+8a5e2b70:      	mulhwu 6, 5, 18
+8a5e2b74:      	srwi 6, 6, 5
+8a5e2b78:      	cmplwi	4, 59
+8a5e2b7c:      	mulli 6, 6, 60
+8a5e2b80:      	sub	5, 5, 6
+8a5e2b84:      	stw 5, 2720(19)
+8a5e2b88:      	bt	1, 0x8a5e2b94 <ns_run_stage2+0x100c>
+8a5e2b8c:      	addi 4, 4, 1
+8a5e2b90:      	stw 4, 2724(19)
+8a5e2b94:      	mulli 3, 3, 36
+8a5e2b98:      	add 3, 19, 3
+8a5e2b9c:      	stw 25, 564(3)
+8a5e2ba0:      	stw 25, 568(3)
+8a5e2ba4:      	stw 25, 572(3)
+8a5e2ba8:      	stw 25, 576(3)
+8a5e2bac:      	stw 25, 580(3)
+8a5e2bb0:      	stw 25, 584(3)
+8a5e2bb4:      	stw 25, 588(3)
+8a5e2bb8:      	stw 25, 592(3)
+8a5e2bbc:      	lwz 5, 4(19)
+8a5e2bc0:      	lwz 4, 12(19)
+8a5e2bc4:      	mulli 5, 5, 5
+8a5e2bc8:      	addi 5, 5, 30
+8a5e2bcc:      	andi. 6, 4, 1
+8a5e2bd0:      	stw 5, 560(3)
+8a5e2bd4:      	bt	2, 0x8a5e2c34 <ns_run_stage2+0x10ac>
+8a5e2bd8:      	lwz 5, 564(3)
+8a5e2bdc:      	ori 5, 5, 1
+8a5e2be0:      	stw 5, 564(3)
+8a5e2be4:      	lbz 5, 18(19)
+8a5e2be8:      	lwz 6, 48(19)
+8a5e2bec:      	mulli 5, 5, 10
+8a5e2bf0:      	add 5, 5, 6
+8a5e2bf4:      	stw 5, 568(3)
+8a5e2bf8:      	lbz 5, 20(19)
+8a5e2bfc:      	lwz 6, 52(19)
+8a5e2c00:      	mulli 5, 5, 10
+8a5e2c04:      	add 5, 5, 6
+8a5e2c08:      	stw 5, 572(3)
+8a5e2c0c:      	lbz 5, 22(19)
+8a5e2c10:      	lwz 6, 56(19)
+8a5e2c14:      	mulli 5, 5, 10
+8a5e2c18:      	add 5, 5, 6
+8a5e2c1c:      	stw 5, 576(3)
+8a5e2c20:      	lbz 5, 24(19)
+8a5e2c24:      	lwz 6, 60(19)
+8a5e2c28:      	mulli 5, 5, 10
+8a5e2c2c:      	add 5, 5, 6
+8a5e2c30:      	stw 5, 580(3)
+8a5e2c34:      	andi. 4, 4, 2
+8a5e2c38:      	bt	2, 0x8a5e2c50 <ns_run_stage2+0x10c8>
+8a5e2c3c:      	lwz 4, 564(3)
+8a5e2c40:      	lwz 5, 80(19)
+8a5e2c44:      	ori 4, 4, 2
+8a5e2c48:      	stw 4, 564(3)
+8a5e2c4c:      	stw 5, 584(3)
+8a5e2c50:      	lwz 4, 2736(19)
+8a5e2c54:      	cmplwi	4, 0
+8a5e2c58:      	bt	2, 0x8a5e2c80 <ns_run_stage2+0x10f8>
+8a5e2c5c:      	lwz 5, 564(3)
+8a5e2c60:      	ori 5, 5, 4
+8a5e2c64:      	stw 5, 564(3)
+8a5e2c68:      	lwz 5, 2728(19)
+8a5e2c6c:      	divwu 5, 5, 4
+8a5e2c70:      	stw 5, 588(3)
+8a5e2c74:      	lwz 5, 2732(19)
+8a5e2c78:      	divwu 4, 5, 4
+8a5e2c7c:      	stw 4, 592(3)
+8a5e2c80:      	lwz 3, 4(19)
+8a5e2c84:      	stw 25, 2728(19)
+8a5e2c88:      	stw 25, 2732(19)
+8a5e2c8c:      	stw 25, 2736(19)
+8a5e2c90:      	cmplwi	3, 18
+8a5e2c94:      	bt	0, 0x8a5e21f4 <ns_run_stage2+0x66c>
+8a5e2c98:      	addi 4, 3, -18
+8a5e2c9c:      	lwz 3, 84(1)
+8a5e2ca0:      	mulhwu 3, 4, 3
+8a5e2ca4:      	srwi 3, 3, 3
+8a5e2ca8:      	mulli 5, 3, 12
+8a5e2cac:      	sub.	5, 4, 5
+8a5e2cb0:      	bf	2, 0x8a5e21f4 <ns_run_stage2+0x66c>
+8a5e2cb4:      	cmplwi	4, 11
+8a5e2cb8:      	bf	1, 0x8a5e21ec <ns_run_stage2+0x664>
+8a5e2cbc:      	andi. 3, 3, 1
+8a5e2cc0:      	ori 15, 30, 16959
+8a5e2cc4:      	bf	2, 0x8a5e2db4 <ns_run_stage2+0x122c>
+8a5e2cc8:      	lwz 22, 32(1)
+8a5e2ccc:      	addi 14, 1, 532
+8a5e2cd0:      	lwz 4, 16(1)
+8a5e2cd4:      	li 30, 78
+8a5e2cd8:      	mr	3, 14
+8a5e2cdc:      	stw 22, 532(1)
+8a5e2ce0:      	stw 25, 536(1)
+8a5e2ce4:      	stw 30, 540(1)
+8a5e2ce8:      	bl 0x8a5e0284 <ns_put_text>
+8a5e2cec:      	lis 29, -30111
+8a5e2cf0:      	lwzu 4, 4096(29)
+8a5e2cf4:      	mr	3, 14
+8a5e2cf8:      	li 5, 6
+8a5e2cfc:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e2d00:      	mr	3, 14
+8a5e2d04:      	li 4, 32
+8a5e2d08:      	bl 0x8a5e0260 <ns_put_char>
+8a5e2d0c:      	lwz 3, 124(29)
+8a5e2d10:      	cmplwi	3, 0
+8a5e2d14:      	bt	2, 0x8a5e2e84 <ns_run_stage2+0x12fc>
+8a5e2d18:      	lwz 3, 120(19)
+8a5e2d1c:      	addi 14, 1, 372
+8a5e2d20:      	mr	4, 14
+8a5e2d24:      	bl 0x8a5e0b14 <ns_unix_to_time>
+8a5e2d28:      	addi 3, 1, 532
+8a5e2d2c:      	mr	4, 14
+8a5e2d30:      	b 0x8a5e2e8c <ns_run_stage2+0x1304>
+8a5e2d34:      	lwz 11, 96(19)
+8a5e2d38:      	lwz 12, 528(19)
+8a5e2d3c:      	cmplw	11, 12
+8a5e2d40:      	bf	6, 0x8a5e2d4c <ns_run_stage2+0x11c4>
+8a5e2d44:      	li 5, 0
+8a5e2d48:      	bt	0, 0x8a5e2490 <ns_run_stage2+0x908>
+8a5e2d4c:      	lwz 4, 88(19)
+8a5e2d50:      	bt	0, 0x8a5e2d5c <ns_run_stage2+0x11d4>
+8a5e2d54:      	ori 5, 25, 0
+8a5e2d58:      	b 0x8a5e2d60 <ns_run_stage2+0x11d8>
+8a5e2d5c:      	addi 5, 24, 0
+8a5e2d60:      	sub	9, 9, 10
+8a5e2d64:      	lwz 0, 520(19)
+8a5e2d68:      	sub	7, 7, 8
+8a5e2d6c:      	cmplw	9, 5
+8a5e2d70:      	sub	8, 11, 12
+8a5e2d74:      	cmplw 1, 4, 0
+8a5e2d78:      	sub	5, 4, 0
+8a5e2d7c:      	bt	4, 0x8a5e2d88 <ns_run_stage2+0x1200>
+8a5e2d80:      	ori 4, 25, 0
+8a5e2d84:      	b 0x8a5e2d8c <ns_run_stage2+0x1204>
+8a5e2d88:      	addi 4, 24, 0
+8a5e2d8c:      	stw 24, 548(19)
+8a5e2d90:      	cmplw 1, 7, 4
+8a5e2d94:      	bt	2, 0x8a5e2da0 <ns_run_stage2+0x1218>
+8a5e2d98:      	ori 4, 21, 0
+8a5e2d9c:      	b 0x8a5e2da4 <ns_run_stage2+0x121c>
+8a5e2da0:      	addi 4, 8, 0
+8a5e2da4:      	bt	6, 0x8a5e2db0 <ns_run_stage2+0x1228>
+8a5e2da8:      	ori 5, 21, 0
+8a5e2dac:      	b 0x8a5e2db0 <ns_run_stage2+0x1228>
+8a5e2db0:      	b 0x8a5e2490 <ns_run_stage2+0x908>
+8a5e2db4:      	lwz 3, 508(19)
+8a5e2db8:      	cmplwi	3, 0
+8a5e2dbc:      	bt	2, 0x8a5e21f4 <ns_run_stage2+0x66c>
+8a5e2dc0:      	lwz 3, 2740(19)
+8a5e2dc4:      	cmplwi	3, 0
+8a5e2dc8:      	bt	2, 0x8a5e21f4 <ns_run_stage2+0x66c>
+8a5e2dcc:      	lwz 3, 128(19)
+8a5e2dd0:      	cmplwi	3, 0
+8a5e2dd4:      	bf	2, 0x8a5e2e04 <ns_run_stage2+0x127c>
+8a5e2dd8:      	lwz 3, 2744(19)
+8a5e2ddc:      	lwz 5, 8(1)
+8a5e2de0:      	addi 4, 3, 1
+8a5e2de4:      	stw 3, 132(19)
+8a5e2de8:      	cmplw	3, 5
+8a5e2dec:      	bt	1, 0x8a5e2df8 <ns_run_stage2+0x1270>
+8a5e2df0:      	ori 3, 4, 0
+8a5e2df4:      	b 0x8a5e2dfc <ns_run_stage2+0x1274>
+8a5e2df8:      	addi 3, 24, 0
+8a5e2dfc:      	stw 24, 128(19)
+8a5e2e00:      	stw 3, 2744(19)
+8a5e2e04:      	stw 14, 556(1)
+8a5e2e08:      	li 3, 158
+8a5e2e0c:      	addi 14, 1, 556
+8a5e2e10:      	stw 3, 564(1)
+8a5e2e14:      	addi 4, 26, 213
+8a5e2e18:      	mr	3, 14
+8a5e2e1c:      	stw 25, 560(1)
+8a5e2e20:      	bl 0x8a5e0284 <ns_put_text>
+8a5e2e24:      	lwz 4, 132(19)
+8a5e2e28:      	mr	3, 14
+8a5e2e2c:      	li 5, 6
+8a5e2e30:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e2e34:      	mr	3, 14
+8a5e2e38:      	li 4, 124
+8a5e2e3c:      	bl 0x8a5e0260 <ns_put_char>
+8a5e2e40:      	lwz 4, 136(19)
+8a5e2e44:      	mr	3, 14
+8a5e2e48:      	li 5, 8
+8a5e2e4c:      	bl 0x8a5e0424 <ns_put_hex>
+8a5e2e50:      	mr	3, 14
+8a5e2e54:      	li 4, 124
+8a5e2e58:      	bl 0x8a5e0260 <ns_put_char>
+8a5e2e5c:      	lwz 3, 400(19)
+8a5e2e60:      	cmplwi	3, 0
+8a5e2e64:      	bt	2, 0x8a5e39f4 <ns_run_stage2+0x1e6c>
+8a5e2e68:      	lwz 3, 396(19)
+8a5e2e6c:      	addi 14, 1, 532
+8a5e2e70:      	mr	4, 14
+8a5e2e74:      	bl 0x8a5e0b14 <ns_unix_to_time>
+8a5e2e78:      	addi 3, 1, 556
+8a5e2e7c:      	mr	4, 14
+8a5e2e80:      	b 0x8a5e39fc <ns_run_stage2+0x1e74>
+8a5e2e84:      	addi 3, 1, 532
+8a5e2e88:      	li 4, 0
+8a5e2e8c:      	bl 0x8a5e04a4 <ns_put_time>
+8a5e2e90:      	addi 14, 1, 532
+8a5e2e94:      	addi 4, 26, 311
+8a5e2e98:      	mr	3, 14
+8a5e2e9c:      	bl 0x8a5e0284 <ns_put_text>
+8a5e2ea0:      	lwz 3, 4(19)
+8a5e2ea4:      	mulli 3, 3, 5
+8a5e2ea8:      	addi 4, 3, 30
+8a5e2eac:      	mr	3, 14
+8a5e2eb0:      	bl 0x8a5e035c <ns_put_decimal>
+8a5e2eb4:      	addi 4, 26, 203
+8a5e2eb8:      	mr	3, 14
+8a5e2ebc:      	bl 0x8a5e0284 <ns_put_text>
+8a5e2ec0:      	mr	3, 14
+8a5e2ec4:      	li 4, 80
+8a5e2ec8:      	bl 0x8a5e093c <ns_end_line>
+8a5e2ecc:      	addi 3, 22, 80
+8a5e2ed0:      	stw 3, 532(1)
+8a5e2ed4:      	addi 4, 26, 304
+8a5e2ed8:      	mr	3, 14
+8a5e2edc:      	stw 25, 536(1)
+8a5e2ee0:      	stw 30, 540(1)
+8a5e2ee4:      	bl 0x8a5e0284 <ns_put_text>
+8a5e2ee8:      	lwz 4, 136(19)
+8a5e2eec:      	mr	3, 14
+8a5e2ef0:      	li 5, 8
+8a5e2ef4:      	bl 0x8a5e0424 <ns_put_hex>
+8a5e2ef8:      	addi 4, 26, 343
+8a5e2efc:      	mr	3, 14
+8a5e2f00:      	bl 0x8a5e0284 <ns_put_text>
+8a5e2f04:      	lwz 3, 508(19)
+8a5e2f08:      	li 5, 1
+8a5e2f0c:      	addic 4, 3, -1
+8a5e2f10:      	subfe 4, 4, 3
+8a5e2f14:      	mr	3, 14
+8a5e2f18:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e2f1c:      	addi 4, 26, 381
+8a5e2f20:      	mr	3, 14
+8a5e2f24:      	bl 0x8a5e0284 <ns_put_text>
+8a5e2f28:      	lwz 3, 128(19)
+8a5e2f2c:      	li 5, 6
+8a5e2f30:      	lwz 4, 132(19)
+8a5e2f34:      	cmplwi	3, 0
+8a5e2f38:      	mr	3, 14
+8a5e2f3c:      	bt	2, 0x8a5e2f44 <ns_run_stage2+0x13bc>
+8a5e2f40:      	b 0x8a5e2f48 <ns_run_stage2+0x13c0>
+8a5e2f44:      	li 4, 0
+8a5e2f48:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e2f4c:      	mr	3, 14
+8a5e2f50:      	li 4, 80
+8a5e2f54:      	bl 0x8a5e093c <ns_end_line>
+8a5e2f58:      	addi 3, 22, 160
+8a5e2f5c:      	stw 3, 532(1)
+8a5e2f60:      	addi 4, 26, 241
+8a5e2f64:      	mr	3, 14
+8a5e2f68:      	stw 25, 536(1)
+8a5e2f6c:      	stw 30, 540(1)
+8a5e2f70:      	bl 0x8a5e0284 <ns_put_text>
+8a5e2f74:      	lbz 3, 140(19)
+8a5e2f78:      	li 28, 63
+8a5e2f7c:      	cmplwi	3, 0
+8a5e2f80:      	bt	2, 0x8a5e2fb8 <ns_run_stage2+0x1430>
+8a5e2f84:      	addi 29, 19, 140
+8a5e2f88:      	addi 4, 3, -32
+8a5e2f8c:      	clrlwi	4, 4, 24
+8a5e2f90:      	cmplwi	4, 95
+8a5e2f94:      	bt	0, 0x8a5e2fa0 <ns_run_stage2+0x1418>
+8a5e2f98:      	ori 3, 28, 0
+8a5e2f9c:      	b 0x8a5e2fa0 <ns_run_stage2+0x1418>
+8a5e2fa0:      	clrlwi	4, 3, 24
+8a5e2fa4:      	addi 3, 1, 532
+8a5e2fa8:      	bl 0x8a5e0260 <ns_put_char>
+8a5e2fac:      	lbzu 3, 1(29)
+8a5e2fb0:      	cmplwi	3, 0
+8a5e2fb4:      	bf	2, 0x8a5e2f88 <ns_run_stage2+0x1400>
+8a5e2fb8:      	addi 3, 1, 532
+8a5e2fbc:      	li 4, 80
+8a5e2fc0:      	bl 0x8a5e093c <ns_end_line>
+8a5e2fc4:      	lbz 3, 15(19)
+8a5e2fc8:      	addi 4, 22, 240
+8a5e2fcc:      	stw 4, 532(1)
+8a5e2fd0:      	andi. 3, 3, 1
+8a5e2fd4:      	stw 25, 536(1)
+8a5e2fd8:      	stw 30, 540(1)
+8a5e2fdc:      	bf	2, 0x8a5e2ff0 <ns_run_stage2+0x1468>
+8a5e2fe0:      	addi 4, 26, 361
+8a5e2fe4:      	addi 3, 1, 532
+8a5e2fe8:      	bl 0x8a5e0284 <ns_put_text>
+8a5e2fec:      	b 0x8a5e30f0 <ns_run_stage2+0x1568>
+8a5e2ff0:      	addi 14, 1, 532
+8a5e2ff4:      	addi 4, 26, 371
+8a5e2ff8:      	mr	3, 14
+8a5e2ffc:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3000:      	lbz 4, 18(19)
+8a5e3004:      	mr	3, 14
+8a5e3008:      	li 5, 3
+8a5e300c:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3010:      	mr	3, 14
+8a5e3014:      	li 4, 46
+8a5e3018:      	bl 0x8a5e0260 <ns_put_char>
+8a5e301c:      	lwz 4, 48(19)
+8a5e3020:      	mr	3, 14
+8a5e3024:      	li 5, 1
+8a5e3028:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e302c:      	addi 4, 26, 264
+8a5e3030:      	mr	3, 14
+8a5e3034:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3038:      	lbz 4, 20(19)
+8a5e303c:      	mr	3, 14
+8a5e3040:      	li 5, 3
+8a5e3044:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3048:      	mr	3, 14
+8a5e304c:      	li 4, 46
+8a5e3050:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3054:      	lwz 4, 52(19)
+8a5e3058:      	mr	3, 14
+8a5e305c:      	li 5, 1
+8a5e3060:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3064:      	addi 4, 26, 270
+8a5e3068:      	mr	3, 14
+8a5e306c:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3070:      	lbz 4, 22(19)
+8a5e3074:      	mr	3, 14
+8a5e3078:      	li 5, 3
+8a5e307c:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3080:      	mr	3, 14
+8a5e3084:      	li 4, 46
+8a5e3088:      	bl 0x8a5e0260 <ns_put_char>
+8a5e308c:      	lwz 4, 56(19)
+8a5e3090:      	mr	3, 14
+8a5e3094:      	li 5, 1
+8a5e3098:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e309c:      	addi 4, 26, 290
+8a5e30a0:      	mr	3, 14
+8a5e30a4:      	bl 0x8a5e0284 <ns_put_text>
+8a5e30a8:      	lbz 4, 24(19)
+8a5e30ac:      	mr	3, 14
+8a5e30b0:      	li 5, 3
+8a5e30b4:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e30b8:      	mr	3, 14
+8a5e30bc:      	li 4, 46
+8a5e30c0:      	bl 0x8a5e0260 <ns_put_char>
+8a5e30c4:      	lwz 4, 60(19)
+8a5e30c8:      	mr	3, 14
+8a5e30cc:      	li 5, 1
+8a5e30d0:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e30d4:      	addi 4, 26, 252
+8a5e30d8:      	mr	3, 14
+8a5e30dc:      	bl 0x8a5e0284 <ns_put_text>
+8a5e30e0:      	lbz 4, 25(19)
+8a5e30e4:      	mr	3, 14
+8a5e30e8:      	li 5, 3
+8a5e30ec:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e30f0:      	addi 14, 1, 532
+8a5e30f4:      	mr	3, 14
+8a5e30f8:      	li 4, 80
+8a5e30fc:      	bl 0x8a5e093c <ns_end_line>
+8a5e3100:      	addi 3, 22, 320
+8a5e3104:      	stw 3, 532(1)
+8a5e3108:      	addi 4, 26, 221
+8a5e310c:      	mr	3, 14
+8a5e3110:      	stw 25, 536(1)
+8a5e3114:      	stw 30, 540(1)
+8a5e3118:      	bl 0x8a5e0284 <ns_put_text>
+8a5e311c:      	lbz 3, 15(19)
+8a5e3120:      	andi. 3, 3, 1
+8a5e3124:      	bf	2, 0x8a5e3138 <ns_run_stage2+0x15b0>
+8a5e3128:      	addi 4, 26, 226
+8a5e312c:      	addi 3, 1, 532
+8a5e3130:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3134:      	b 0x8a5e317c <ns_run_stage2+0x15f4>
+8a5e3138:      	mr	29, 19
+8a5e313c:      	lbzu 4, 16(29)
+8a5e3140:      	addi 3, 1, 532
+8a5e3144:      	li 5, 2
+8a5e3148:      	bl 0x8a5e0424 <ns_put_hex>
+8a5e314c:      	li 28, 15
+8a5e3150:      	addi 14, 1, 532
+8a5e3154:      	mr	3, 14
+8a5e3158:      	li 4, 32
+8a5e315c:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3160:      	lbzu 4, 1(29)
+8a5e3164:      	mr	3, 14
+8a5e3168:      	li 5, 2
+8a5e316c:      	bl 0x8a5e0424 <ns_put_hex>
+8a5e3170:      	addi 28, 28, -1
+8a5e3174:      	cmplwi	28, 0
+8a5e3178:      	bt	1, 0x8a5e3150 <ns_run_stage2+0x15c8>
+8a5e317c:      	addi 3, 1, 532
+8a5e3180:      	li 4, 80
+8a5e3184:      	bl 0x8a5e093c <ns_end_line>
+8a5e3188:      	lbz 3, 15(19)
+8a5e318c:      	addi 4, 22, 400
+8a5e3190:      	stw 4, 532(1)
+8a5e3194:      	andi. 3, 3, 2
+8a5e3198:      	stw 25, 536(1)
+8a5e319c:      	stw 30, 540(1)
+8a5e31a0:      	bf	2, 0x8a5e31b4 <ns_run_stage2+0x162c>
+8a5e31a4:      	addi 4, 26, 334
+8a5e31a8:      	addi 3, 1, 532
+8a5e31ac:      	bl 0x8a5e0284 <ns_put_text>
+8a5e31b0:      	b 0x8a5e3270 <ns_run_stage2+0x16e8>
+8a5e31b4:      	addi 14, 1, 532
+8a5e31b8:      	addi 4, 26, 391
+8a5e31bc:      	mr	3, 14
+8a5e31c0:      	bl 0x8a5e0284 <ns_put_text>
+8a5e31c4:      	lwz 3, 80(19)
+8a5e31c8:      	li 29, 9999
+8a5e31cc:      	li 5, 4
+8a5e31d0:      	cmplwi	3, 9999
+8a5e31d4:      	bt	0, 0x8a5e31e0 <ns_run_stage2+0x1658>
+8a5e31d8:      	ori 4, 29, 0
+8a5e31dc:      	b 0x8a5e31e4 <ns_run_stage2+0x165c>
+8a5e31e0:      	addi 4, 3, 0
+8a5e31e4:      	mr	3, 14
+8a5e31e8:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e31ec:      	addi 4, 26, 326
+8a5e31f0:      	mr	3, 14
+8a5e31f4:      	bl 0x8a5e0284 <ns_put_text>
+8a5e31f8:      	lwz 3, 76(19)
+8a5e31fc:      	li 5, 4
+8a5e3200:      	cmplwi	3, 9999
+8a5e3204:      	bt	0, 0x8a5e3210 <ns_run_stage2+0x1688>
+8a5e3208:      	ori 4, 29, 0
+8a5e320c:      	b 0x8a5e3214 <ns_run_stage2+0x168c>
+8a5e3210:      	addi 4, 3, 0
+8a5e3214:      	mr	3, 14
+8a5e3218:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e321c:      	addi 4, 26, 412
+8a5e3220:      	mr	3, 14
+8a5e3224:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3228:      	lwz 4, 64(19)
+8a5e322c:      	mr	3, 14
+8a5e3230:      	li 5, 8
+8a5e3234:      	bl 0x8a5e0424 <ns_put_hex>
+8a5e3238:      	mr	3, 14
+8a5e323c:      	li 4, 44
+8a5e3240:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3244:      	lwz 4, 68(19)
+8a5e3248:      	mr	3, 14
+8a5e324c:      	li 5, 8
+8a5e3250:      	bl 0x8a5e0424 <ns_put_hex>
+8a5e3254:      	mr	3, 14
+8a5e3258:      	li 4, 44
+8a5e325c:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3260:      	lwz 4, 72(19)
+8a5e3264:      	mr	3, 14
+8a5e3268:      	li 5, 8
+8a5e326c:      	bl 0x8a5e0424 <ns_put_hex>
+8a5e3270:      	addi 14, 1, 532
+8a5e3274:      	mr	3, 14
+8a5e3278:      	li 4, 80
+8a5e327c:      	bl 0x8a5e093c <ns_end_line>
+8a5e3280:      	addi 3, 22, 480
+8a5e3284:      	stw 3, 532(1)
+8a5e3288:      	addi 4, 26, 217
+8a5e328c:      	mr	3, 14
+8a5e3290:      	stw 25, 536(1)
+8a5e3294:      	stw 30, 540(1)
+8a5e3298:      	bl 0x8a5e0284 <ns_put_text>
+8a5e329c:      	addi 4, 26, 297
+8a5e32a0:      	mr	3, 14
+8a5e32a4:      	bl 0x8a5e0284 <ns_put_text>
+8a5e32a8:      	lbz 3, 15(19)
+8a5e32ac:      	addi 14, 26, 188
+8a5e32b0:      	mr	4, 14
+8a5e32b4:      	andi. 3, 3, 4
+8a5e32b8:      	bt	2, 0x8a5e3358 <ns_run_stage2+0x17d0>
+8a5e32bc:      	addi 4, 26, 183
+8a5e32c0:      	addi 3, 1, 532
+8a5e32c4:      	bl 0x8a5e0284 <ns_put_text>
+8a5e32c8:      	lwz 3, 84(19)
+8a5e32cc:      	li 29, -1
+8a5e32d0:      	li 4, -1
+8a5e32d4:      	cmplwi	3, 1023
+8a5e32d8:      	bt	1, 0x8a5e32e8 <ns_run_stage2+0x1760>
+8a5e32dc:      	lwz 4, 88(19)
+8a5e32e0:      	rotlwi	4, 4, 22
+8a5e32e4:      	rlwimi 4, 3, 22, 0, 9
+8a5e32e8:      	lwz 3, 36(1)
+8a5e32ec:      	addi 31, 1, 532
+8a5e32f0:      	li 5, 9
+8a5e32f4:      	cmplw	4, 3
+8a5e32f8:      	bt	0, 0x8a5e3304 <ns_run_stage2+0x177c>
+8a5e32fc:      	ori 4, 3, 0
+8a5e3300:      	b 0x8a5e3304 <ns_run_stage2+0x177c>
+8a5e3304:      	mr	3, 31
+8a5e3308:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e330c:      	addi 4, 26, 178
+8a5e3310:      	mr	3, 31
+8a5e3314:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3318:      	lwz 3, 92(19)
+8a5e331c:      	cmplwi	3, 1023
+8a5e3320:      	bt	1, 0x8a5e3330 <ns_run_stage2+0x17a8>
+8a5e3324:      	lwz 4, 96(19)
+8a5e3328:      	rotlwi	29, 4, 22
+8a5e332c:      	rlwimi 29, 3, 22, 0, 9
+8a5e3330:      	lwz 3, 36(1)
+8a5e3334:      	li 5, 9
+8a5e3338:      	cmplw	29, 3
+8a5e333c:      	bt	0, 0x8a5e3348 <ns_run_stage2+0x17c0>
+8a5e3340:      	ori 4, 3, 0
+8a5e3344:      	b 0x8a5e334c <ns_run_stage2+0x17c4>
+8a5e3348:      	addi 4, 29, 0
+8a5e334c:      	addi 3, 1, 532
+8a5e3350:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3354:      	addi 4, 26, 174
+8a5e3358:      	addi 31, 1, 532
+8a5e335c:      	mr	3, 31
+8a5e3360:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3364:      	addi 4, 26, 258
+8a5e3368:      	mr	3, 31
+8a5e336c:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3370:      	lbz 3, 15(19)
+8a5e3374:      	andi. 3, 3, 8
+8a5e3378:      	bt	2, 0x8a5e3418 <ns_run_stage2+0x1890>
+8a5e337c:      	addi 4, 26, 183
+8a5e3380:      	addi 3, 1, 532
+8a5e3384:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3388:      	lwz 3, 100(19)
+8a5e338c:      	li 29, -1
+8a5e3390:      	li 4, -1
+8a5e3394:      	cmplwi	3, 1023
+8a5e3398:      	bt	1, 0x8a5e33a8 <ns_run_stage2+0x1820>
+8a5e339c:      	lwz 4, 104(19)
+8a5e33a0:      	rotlwi	4, 4, 22
+8a5e33a4:      	rlwimi 4, 3, 22, 0, 9
+8a5e33a8:      	lwz 3, 36(1)
+8a5e33ac:      	addi 14, 1, 532
+8a5e33b0:      	li 5, 9
+8a5e33b4:      	cmplw	4, 3
+8a5e33b8:      	bt	0, 0x8a5e33c4 <ns_run_stage2+0x183c>
+8a5e33bc:      	ori 4, 3, 0
+8a5e33c0:      	b 0x8a5e33c4 <ns_run_stage2+0x183c>
+8a5e33c4:      	mr	3, 14
+8a5e33c8:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e33cc:      	addi 4, 26, 178
+8a5e33d0:      	mr	3, 14
+8a5e33d4:      	bl 0x8a5e0284 <ns_put_text>
+8a5e33d8:      	lwz 3, 108(19)
+8a5e33dc:      	cmplwi	3, 1023
+8a5e33e0:      	bt	1, 0x8a5e33f0 <ns_run_stage2+0x1868>
+8a5e33e4:      	lwz 4, 112(19)
+8a5e33e8:      	rotlwi	29, 4, 22
+8a5e33ec:      	rlwimi 29, 3, 22, 0, 9
+8a5e33f0:      	lwz 3, 36(1)
+8a5e33f4:      	li 5, 9
+8a5e33f8:      	cmplw	29, 3
+8a5e33fc:      	bt	0, 0x8a5e3408 <ns_run_stage2+0x1880>
+8a5e3400:      	ori 4, 3, 0
+8a5e3404:      	b 0x8a5e340c <ns_run_stage2+0x1884>
+8a5e3408:      	addi 4, 29, 0
+8a5e340c:      	addi 3, 1, 532
+8a5e3410:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3414:      	addi 14, 26, 174
+8a5e3418:      	addi 31, 1, 532
+8a5e341c:      	mr	3, 31
+8a5e3420:      	mr	4, 14
+8a5e3424:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3428:      	mr	3, 31
+8a5e342c:      	li 4, 80
+8a5e3430:      	bl 0x8a5e093c <ns_end_line>
+8a5e3434:      	addi 3, 22, 560
+8a5e3438:      	stw 3, 532(1)
+8a5e343c:      	addi 4, 26, 435
+8a5e3440:      	mr	3, 31
+8a5e3444:      	stw 25, 536(1)
+8a5e3448:      	stw 30, 540(1)
+8a5e344c:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3450:      	lwz 4, 8(19)
+8a5e3454:      	mr	3, 31
+8a5e3458:      	li 5, 1
+8a5e345c:      	bl 0x8a5e0424 <ns_put_hex>
+8a5e3460:      	addi 4, 26, 318
+8a5e3464:      	mr	3, 31
+8a5e3468:      	bl 0x8a5e0284 <ns_put_text>
+8a5e346c:      	lwz 3, 2740(19)
+8a5e3470:      	li 5, 1
+8a5e3474:      	addic 4, 3, -1
+8a5e3478:      	subfe 4, 4, 3
+8a5e347c:      	mr	3, 31
+8a5e3480:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3484:      	addi 4, 26, 276
+8a5e3488:      	mr	3, 31
+8a5e348c:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3490:      	lwz 4, 2744(19)
+8a5e3494:      	mr	3, 31
+8a5e3498:      	li 5, 6
+8a5e349c:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e34a0:      	mr	3, 31
+8a5e34a4:      	li 4, 80
+8a5e34a8:      	bl 0x8a5e093c <ns_end_line>
+8a5e34ac:      	lwz 3, 548(19)
+8a5e34b0:      	addi 4, 22, 640
+8a5e34b4:      	stw 4, 532(1)
+8a5e34b8:      	cmplwi	3, 0
+8a5e34bc:      	stw 25, 536(1)
+8a5e34c0:      	stw 30, 540(1)
+8a5e34c4:      	bt	2, 0x8a5e3564 <ns_run_stage2+0x19dc>
+8a5e34c8:      	addi 14, 1, 532
+8a5e34cc:      	addi 4, 26, 423
+8a5e34d0:      	mr	3, 14
+8a5e34d4:      	bl 0x8a5e0284 <ns_put_text>
+8a5e34d8:      	lwz 29, 552(19)
+8a5e34dc:      	li 5, 6
+8a5e34e0:      	mulhwu 3, 29, 17
+8a5e34e4:      	srwi 31, 3, 3
+8a5e34e8:      	mr	3, 14
+8a5e34ec:      	mr	4, 31
+8a5e34f0:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e34f4:      	mr	3, 14
+8a5e34f8:      	li 4, 46
+8a5e34fc:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3500:      	mulli 3, 31, 10
+8a5e3504:      	sub	4, 29, 3
+8a5e3508:      	mr	3, 14
+8a5e350c:      	li 5, 1
+8a5e3510:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3514:      	addi 4, 26, 231
+8a5e3518:      	mr	3, 14
+8a5e351c:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3520:      	lwz 29, 556(19)
+8a5e3524:      	li 5, 6
+8a5e3528:      	mulhwu 3, 29, 17
+8a5e352c:      	srwi 31, 3, 3
+8a5e3530:      	mr	3, 14
+8a5e3534:      	mr	4, 31
+8a5e3538:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e353c:      	mr	3, 14
+8a5e3540:      	li 4, 46
+8a5e3544:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3548:      	mulli 3, 31, 10
+8a5e354c:      	sub	4, 29, 3
+8a5e3550:      	mr	3, 14
+8a5e3554:      	li 5, 1
+8a5e3558:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e355c:      	addi 4, 26, 246
+8a5e3560:      	b 0x8a5e3568 <ns_run_stage2+0x19e0>
+8a5e3564:      	addi 4, 26, 401
+8a5e3568:      	addi 14, 1, 532
+8a5e356c:      	mr	3, 14
+8a5e3570:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3574:      	mr	3, 14
+8a5e3578:      	li 4, 80
+8a5e357c:      	bl 0x8a5e093c <ns_end_line>
+8a5e3580:      	addi 3, 22, 720
+8a5e3584:      	stw 3, 532(1)
+8a5e3588:      	addi 4, 26, 448
+8a5e358c:      	mr	3, 14
+8a5e3590:      	stw 25, 536(1)
+8a5e3594:      	stw 30, 540(1)
+8a5e3598:      	bl 0x8a5e0284 <ns_put_text>
+8a5e359c:      	lwz 4, 2724(19)
+8a5e35a0:      	mr	3, 14
+8a5e35a4:      	li 5, 2
+8a5e35a8:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e35ac:      	addi 4, 26, 283
+8a5e35b0:      	mr	3, 14
+8a5e35b4:      	bl 0x8a5e0284 <ns_put_text>
+8a5e35b8:      	mr	3, 14
+8a5e35bc:      	li 4, 10
+8a5e35c0:      	bl 0x8a5e035c <ns_put_decimal>
+8a5e35c4:      	addi 4, 26, 461
+8a5e35c8:      	mr	3, 14
+8a5e35cc:      	bl 0x8a5e0284 <ns_put_text>
+8a5e35d0:      	mr	3, 14
+8a5e35d4:      	li 4, 80
+8a5e35d8:      	bl 0x8a5e093c <ns_end_line>
+8a5e35dc:      	mr	3, 22
+8a5e35e0:      	li 22, 60
+8a5e35e4:      	addi 23, 3, 800
+8a5e35e8:      	li 29, 60
+8a5e35ec:      	b 0x8a5e3620 <ns_run_stage2+0x1a98>
+8a5e35f0:      	addi 4, 26, 194
+8a5e35f4:      	addi 3, 1, 532
+8a5e35f8:      	bl 0x8a5e0284 <ns_put_text>
+8a5e35fc:      	li 30, 78
+8a5e3600:      	addi 3, 1, 532
+8a5e3604:      	li 4, 80
+8a5e3608:      	bl 0x8a5e093c <ns_end_line>
+8a5e360c:      	addi 29, 29, -1
+8a5e3610:      	addi 22, 22, 1
+8a5e3614:      	cmplwi	29, 0
+8a5e3618:      	addi 23, 23, 80
+8a5e361c:      	bf	1, 0x8a5e396c <ns_run_stage2+0x1de4>
+8a5e3620:      	lwz 3, 2724(19)
+8a5e3624:      	addi 4, 22, -60
+8a5e3628:      	stw 23, 532(1)
+8a5e362c:      	cmplw	4, 3
+8a5e3630:      	stw 25, 536(1)
+8a5e3634:      	stw 30, 540(1)
+8a5e3638:      	bf	0, 0x8a5e3600 <ns_run_stage2+0x1a78>
+8a5e363c:      	lwz 4, 2720(19)
+8a5e3640:      	addi 14, 1, 532
+8a5e3644:      	add 5, 4, 22
+8a5e3648:      	sub	5, 5, 3
+8a5e364c:      	mulhwu 5, 5, 18
+8a5e3650:      	sub	3, 4, 3
+8a5e3654:      	srwi 4, 5, 5
+8a5e3658:      	mulli 4, 4, 60
+8a5e365c:      	sub	3, 3, 4
+8a5e3660:      	add 3, 22, 3
+8a5e3664:      	mulli 3, 3, 36
+8a5e3668:      	add 28, 19, 3
+8a5e366c:      	addi 4, 26, 206
+8a5e3670:      	mr	3, 14
+8a5e3674:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3678:      	lwz 3, 560(28)
+8a5e367c:      	li 5, 6
+8a5e3680:      	cmplw	3, 15
+8a5e3684:      	bt	0, 0x8a5e3690 <ns_run_stage2+0x1b08>
+8a5e3688:      	ori 4, 15, 0
+8a5e368c:      	b 0x8a5e3694 <ns_run_stage2+0x1b0c>
+8a5e3690:      	addi 4, 3, 0
+8a5e3694:      	mr	3, 14
+8a5e3698:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e369c:      	mr	3, 14
+8a5e36a0:      	li 4, 124
+8a5e36a4:      	bl 0x8a5e0260 <ns_put_char>
+8a5e36a8:      	lbz 3, 567(28)
+8a5e36ac:      	andi. 3, 3, 1
+8a5e36b0:      	bf	2, 0x8a5e36c4 <ns_run_stage2+0x1b3c>
+8a5e36b4:      	addi 3, 1, 532
+8a5e36b8:      	mr	4, 26
+8a5e36bc:      	bl 0x8a5e0284 <ns_put_text>
+8a5e36c0:      	b 0x8a5e370c <ns_run_stage2+0x1b84>
+8a5e36c4:      	lwz 3, 568(28)
+8a5e36c8:      	addi 14, 1, 532
+8a5e36cc:      	li 5, 3
+8a5e36d0:      	mulhwu 3, 3, 17
+8a5e36d4:      	srwi 4, 3, 3
+8a5e36d8:      	mr	3, 14
+8a5e36dc:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e36e0:      	mr	3, 14
+8a5e36e4:      	li 4, 46
+8a5e36e8:      	bl 0x8a5e0260 <ns_put_char>
+8a5e36ec:      	lwz 3, 568(28)
+8a5e36f0:      	li 5, 1
+8a5e36f4:      	mulhwu 4, 3, 17
+8a5e36f8:      	srwi 4, 4, 3
+8a5e36fc:      	mulli 4, 4, 10
+8a5e3700:      	sub	4, 3, 4
+8a5e3704:      	mr	3, 14
+8a5e3708:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e370c:      	addi 3, 1, 532
+8a5e3710:      	li 4, 124
+8a5e3714:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3718:      	lbz 3, 567(28)
+8a5e371c:      	andi. 3, 3, 1
+8a5e3720:      	bf	2, 0x8a5e3734 <ns_run_stage2+0x1bac>
+8a5e3724:      	addi 3, 1, 532
+8a5e3728:      	mr	4, 26
+8a5e372c:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3730:      	b 0x8a5e377c <ns_run_stage2+0x1bf4>
+8a5e3734:      	lwz 3, 572(28)
+8a5e3738:      	addi 14, 1, 532
+8a5e373c:      	li 5, 3
+8a5e3740:      	mulhwu 3, 3, 17
+8a5e3744:      	srwi 4, 3, 3
+8a5e3748:      	mr	3, 14
+8a5e374c:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3750:      	mr	3, 14
+8a5e3754:      	li 4, 46
+8a5e3758:      	bl 0x8a5e0260 <ns_put_char>
+8a5e375c:      	lwz 3, 572(28)
+8a5e3760:      	li 5, 1
+8a5e3764:      	mulhwu 4, 3, 17
+8a5e3768:      	srwi 4, 4, 3
+8a5e376c:      	mulli 4, 4, 10
+8a5e3770:      	sub	4, 3, 4
+8a5e3774:      	mr	3, 14
+8a5e3778:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e377c:      	addi 3, 1, 532
+8a5e3780:      	li 4, 124
+8a5e3784:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3788:      	lbz 3, 567(28)
+8a5e378c:      	andi. 3, 3, 1
+8a5e3790:      	bf	2, 0x8a5e37a4 <ns_run_stage2+0x1c1c>
+8a5e3794:      	addi 3, 1, 532
+8a5e3798:      	mr	4, 26
+8a5e379c:      	bl 0x8a5e0284 <ns_put_text>
+8a5e37a0:      	b 0x8a5e37ec <ns_run_stage2+0x1c64>
+8a5e37a4:      	lwz 3, 576(28)
+8a5e37a8:      	addi 14, 1, 532
+8a5e37ac:      	li 5, 3
+8a5e37b0:      	mulhwu 3, 3, 17
+8a5e37b4:      	srwi 4, 3, 3
+8a5e37b8:      	mr	3, 14
+8a5e37bc:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e37c0:      	mr	3, 14
+8a5e37c4:      	li 4, 46
+8a5e37c8:      	bl 0x8a5e0260 <ns_put_char>
+8a5e37cc:      	lwz 3, 576(28)
+8a5e37d0:      	li 5, 1
+8a5e37d4:      	mulhwu 4, 3, 17
+8a5e37d8:      	srwi 4, 4, 3
+8a5e37dc:      	mulli 4, 4, 10
+8a5e37e0:      	sub	4, 3, 4
+8a5e37e4:      	mr	3, 14
+8a5e37e8:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e37ec:      	addi 3, 1, 532
+8a5e37f0:      	li 4, 124
+8a5e37f4:      	bl 0x8a5e0260 <ns_put_char>
+8a5e37f8:      	lbz 3, 567(28)
+8a5e37fc:      	andi. 3, 3, 1
+8a5e3800:      	bf	2, 0x8a5e3814 <ns_run_stage2+0x1c8c>
+8a5e3804:      	addi 3, 1, 532
+8a5e3808:      	mr	4, 26
+8a5e380c:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3810:      	b 0x8a5e385c <ns_run_stage2+0x1cd4>
+8a5e3814:      	lwz 3, 580(28)
+8a5e3818:      	addi 14, 1, 532
+8a5e381c:      	li 5, 3
+8a5e3820:      	mulhwu 3, 3, 17
+8a5e3824:      	srwi 4, 3, 3
+8a5e3828:      	mr	3, 14
+8a5e382c:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3830:      	mr	3, 14
+8a5e3834:      	li 4, 46
+8a5e3838:      	bl 0x8a5e0260 <ns_put_char>
+8a5e383c:      	lwz 3, 580(28)
+8a5e3840:      	li 5, 1
+8a5e3844:      	mulhwu 4, 3, 17
+8a5e3848:      	srwi 4, 4, 3
+8a5e384c:      	mulli 4, 4, 10
+8a5e3850:      	sub	4, 3, 4
+8a5e3854:      	mr	3, 14
+8a5e3858:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e385c:      	addi 3, 1, 532
+8a5e3860:      	li 4, 124
+8a5e3864:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3868:      	lbz 3, 567(28)
+8a5e386c:      	andi. 3, 3, 2
+8a5e3870:      	bf	2, 0x8a5e3884 <ns_run_stage2+0x1cfc>
+8a5e3874:      	addi 4, 26, 236
+8a5e3878:      	addi 3, 1, 532
+8a5e387c:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3880:      	b 0x8a5e38a8 <ns_run_stage2+0x1d20>
+8a5e3884:      	lwz 3, 584(28)
+8a5e3888:      	li 4, 9999
+8a5e388c:      	li 5, 4
+8a5e3890:      	cmplwi	3, 9999
+8a5e3894:      	bt	0, 0x8a5e389c <ns_run_stage2+0x1d14>
+8a5e3898:      	b 0x8a5e38a0 <ns_run_stage2+0x1d18>
+8a5e389c:      	addi 4, 3, 0
+8a5e38a0:      	addi 3, 1, 532
+8a5e38a4:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e38a8:      	addi 3, 1, 532
+8a5e38ac:      	li 4, 124
+8a5e38b0:      	bl 0x8a5e0260 <ns_put_char>
+8a5e38b4:      	lbz 3, 567(28)
+8a5e38b8:      	andi. 3, 3, 4
+8a5e38bc:      	bf	2, 0x8a5e38d0 <ns_run_stage2+0x1d48>
+8a5e38c0:      	addi 4, 26, 194
+8a5e38c4:      	addi 3, 1, 532
+8a5e38c8:      	bl 0x8a5e0284 <ns_put_text>
+8a5e38cc:      	b 0x8a5e3910 <ns_run_stage2+0x1d88>
+8a5e38d0:      	lwz 30, 588(28)
+8a5e38d4:      	addi 31, 1, 532
+8a5e38d8:      	li 5, 6
+8a5e38dc:      	mulhwu 3, 30, 17
+8a5e38e0:      	srwi 14, 3, 3
+8a5e38e4:      	mr	4, 14
+8a5e38e8:      	mr	3, 31
+8a5e38ec:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e38f0:      	mr	3, 31
+8a5e38f4:      	li 4, 46
+8a5e38f8:      	bl 0x8a5e0260 <ns_put_char>
+8a5e38fc:      	mulli 3, 14, 10
+8a5e3900:      	sub	4, 30, 3
+8a5e3904:      	mr	3, 31
+8a5e3908:      	li 5, 1
+8a5e390c:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3910:      	addi 3, 1, 532
+8a5e3914:      	li 4, 124
+8a5e3918:      	bl 0x8a5e0260 <ns_put_char>
+8a5e391c:      	lbz 3, 567(28)
+8a5e3920:      	andi. 3, 3, 4
+8a5e3924:      	bt	2, 0x8a5e35f0 <ns_run_stage2+0x1a68>
+8a5e3928:      	lwz 30, 592(28)
+8a5e392c:      	addi 31, 1, 532
+8a5e3930:      	li 5, 6
+8a5e3934:      	mulhwu 3, 30, 17
+8a5e3938:      	srwi 14, 3, 3
+8a5e393c:      	mr	4, 14
+8a5e3940:      	mr	3, 31
+8a5e3944:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3948:      	mr	3, 31
+8a5e394c:      	li 4, 46
+8a5e3950:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3954:      	mulli 3, 14, 10
+8a5e3958:      	sub	4, 30, 3
+8a5e395c:      	mr	3, 31
+8a5e3960:      	li 5, 1
+8a5e3964:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3968:      	b 0x8a5e35fc <ns_run_stage2+0x1a74>
+8a5e396c:      	addi 14, 26, 127
+8a5e3970:      	addi 4, 1, 556
+8a5e3974:      	mr	3, 14
+8a5e3978:      	stw 25, 556(1)
+8a5e397c:      	bl 0x8a5e42f8 <ns_plat_size>
+8a5e3980:      	cmplwi	3, 0
+8a5e3984:      	bf	2, 0x8a5e39c8 <ns_run_stage2+0x1e40>
+8a5e3988:      	lwz 3, 556(1)
+8a5e398c:      	cmplwi	3, 5600
+8a5e3990:      	bf	2, 0x8a5e39c8 <ns_run_stage2+0x1e40>
+8a5e3994:      	lwz 5, 32(1)
+8a5e3998:      	mr	3, 14
+8a5e399c:      	li 4, 0
+8a5e39a0:      	li 6, 5600
+8a5e39a4:      	bl 0x8a5e466c <ns_plat_write_at>
+8a5e39a8:      	lwz 23, 20(1)
+8a5e39ac:      	cmplwi	3, 0
+8a5e39b0:      	lwz 29, 40(1)
+8a5e39b4:      	lis 30, 15
+8a5e39b8:      	lis 28, -30111
+8a5e39bc:      	li 22, 116
+8a5e39c0:      	bf	2, 0x8a5e39dc <ns_run_stage2+0x1e54>
+8a5e39c4:      	b 0x8a5e39ec <ns_run_stage2+0x1e64>
+8a5e39c8:      	lis 30, 15
+8a5e39cc:      	lwz 23, 20(1)
+8a5e39d0:      	lis 28, -30111
+8a5e39d4:      	li 22, 116
+8a5e39d8:      	lwz 29, 40(1)
+8a5e39dc:      	lwz 4, 32(1)
+8a5e39e0:      	mr	3, 14
+8a5e39e4:      	li 5, 5600
+8a5e39e8:      	bl 0x8a5e44f4 <ns_plat_write_all>
+8a5e39ec:      	lwz 14, 24(1)
+8a5e39f0:      	b 0x8a5e21f4 <ns_run_stage2+0x66c>
+8a5e39f4:      	addi 3, 1, 556
+8a5e39f8:      	li 4, 0
+8a5e39fc:      	bl 0x8a5e04a4 <ns_put_time>
+8a5e3a00:      	addi 14, 1, 556
+8a5e3a04:      	mr	3, 14
+8a5e3a08:      	li 4, 124
+8a5e3a0c:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3a10:      	lwz 3, 404(19)
+8a5e3a14:      	li 5, 6
+8a5e3a18:      	mulli 3, 3, 5
+8a5e3a1c:      	addi 3, 3, 30
+8a5e3a20:      	cmplw	3, 15
+8a5e3a24:      	bt	0, 0x8a5e3a30 <ns_run_stage2+0x1ea8>
+8a5e3a28:      	ori 4, 15, 0
+8a5e3a2c:      	b 0x8a5e3a34 <ns_run_stage2+0x1eac>
+8a5e3a30:      	addi 4, 3, 0
+8a5e3a34:      	mr	3, 14
+8a5e3a38:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3a3c:      	addi 4, 26, 209
+8a5e3a40:      	mr	3, 14
+8a5e3a44:      	bl 0x8a5e0284 <ns_put_text>
+8a5e3a48:      	lwz 3, 440(19)
+8a5e3a4c:      	li 29, 0
+8a5e3a50:      	li 4, 0
+8a5e3a54:      	cmplwi	3, 0
+8a5e3a58:      	bt	2, 0x8a5e3a6c <ns_run_stage2+0x1ee4>
+8a5e3a5c:      	lwz 4, 408(19)
+8a5e3a60:      	srwi 5, 3, 1
+8a5e3a64:      	add 4, 4, 5
+8a5e3a68:      	divwu 4, 4, 3
+8a5e3a6c:      	cmplwi	4, 999
+8a5e3a70:      	li 15, 999
+8a5e3a74:      	addi 14, 1, 556
+8a5e3a78:      	bt	0, 0x8a5e3a84 <ns_run_stage2+0x1efc>
+8a5e3a7c:      	ori 4, 15, 0
+8a5e3a80:      	b 0x8a5e3a84 <ns_run_stage2+0x1efc>
+8a5e3a84:      	mr	3, 14
+8a5e3a88:      	li 5, 3
+8a5e3a8c:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3a90:      	mr	3, 14
+8a5e3a94:      	li 4, 32
+8a5e3a98:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3a9c:      	lwz 3, 424(19)
+8a5e3aa0:      	li 5, 3
+8a5e3aa4:      	cmplwi	3, 999
+8a5e3aa8:      	bt	0, 0x8a5e3ab4 <ns_run_stage2+0x1f2c>
+8a5e3aac:      	ori 4, 15, 0
+8a5e3ab0:      	b 0x8a5e3ab8 <ns_run_stage2+0x1f30>
+8a5e3ab4:      	addi 4, 3, 0
+8a5e3ab8:      	mr	3, 14
+8a5e3abc:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3ac0:      	mr	3, 14
+8a5e3ac4:      	li 4, 124
+8a5e3ac8:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3acc:      	lwz 3, 440(19)
+8a5e3ad0:      	cmplwi	3, 0
+8a5e3ad4:      	bt	2, 0x8a5e3ae8 <ns_run_stage2+0x1f60>
+8a5e3ad8:      	lwz 4, 412(19)
+8a5e3adc:      	srwi 5, 3, 1
+8a5e3ae0:      	add 4, 4, 5
+8a5e3ae4:      	divwu 29, 4, 3
+8a5e3ae8:      	cmplwi	29, 999
+8a5e3aec:      	li 15, 999
+8a5e3af0:      	addi 14, 1, 556
+8a5e3af4:      	bt	0, 0x8a5e3b00 <ns_run_stage2+0x1f78>
+8a5e3af8:      	ori 4, 15, 0
+8a5e3afc:      	b 0x8a5e3b04 <ns_run_stage2+0x1f7c>
+8a5e3b00:      	addi 4, 29, 0
+8a5e3b04:      	mr	3, 14
+8a5e3b08:      	li 5, 3
+8a5e3b0c:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3b10:      	mr	3, 14
+8a5e3b14:      	li 4, 32
+8a5e3b18:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3b1c:      	lwz 3, 428(19)
+8a5e3b20:      	li 5, 3
+8a5e3b24:      	cmplwi	3, 999
+8a5e3b28:      	bt	0, 0x8a5e3b34 <ns_run_stage2+0x1fac>
+8a5e3b2c:      	ori 4, 15, 0
+8a5e3b30:      	b 0x8a5e3b38 <ns_run_stage2+0x1fb0>
+8a5e3b34:      	addi 4, 3, 0
+8a5e3b38:      	mr	3, 14
+8a5e3b3c:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3b40:      	mr	3, 14
+8a5e3b44:      	li 4, 124
+8a5e3b48:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3b4c:      	lwz 3, 440(19)
+8a5e3b50:      	li 29, 0
+8a5e3b54:      	li 4, 0
+8a5e3b58:      	cmplwi	3, 0
+8a5e3b5c:      	bt	2, 0x8a5e3b70 <ns_run_stage2+0x1fe8>
+8a5e3b60:      	lwz 4, 416(19)
+8a5e3b64:      	srwi 5, 3, 1
+8a5e3b68:      	add 4, 4, 5
+8a5e3b6c:      	divwu 4, 4, 3
+8a5e3b70:      	cmplwi	4, 999
+8a5e3b74:      	li 15, 999
+8a5e3b78:      	addi 14, 1, 556
+8a5e3b7c:      	bt	0, 0x8a5e3b88 <ns_run_stage2+0x2000>
+8a5e3b80:      	ori 4, 15, 0
+8a5e3b84:      	b 0x8a5e3b88 <ns_run_stage2+0x2000>
+8a5e3b88:      	mr	3, 14
+8a5e3b8c:      	li 5, 3
+8a5e3b90:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3b94:      	mr	3, 14
+8a5e3b98:      	li 4, 32
+8a5e3b9c:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3ba0:      	lwz 3, 432(19)
+8a5e3ba4:      	li 5, 3
+8a5e3ba8:      	cmplwi	3, 999
+8a5e3bac:      	bt	0, 0x8a5e3bb8 <ns_run_stage2+0x2030>
+8a5e3bb0:      	ori 4, 15, 0
+8a5e3bb4:      	b 0x8a5e3bbc <ns_run_stage2+0x2034>
+8a5e3bb8:      	addi 4, 3, 0
+8a5e3bbc:      	mr	3, 14
+8a5e3bc0:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3bc4:      	mr	3, 14
+8a5e3bc8:      	li 4, 124
+8a5e3bcc:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3bd0:      	lwz 3, 440(19)
+8a5e3bd4:      	cmplwi	3, 0
+8a5e3bd8:      	bt	2, 0x8a5e3bec <ns_run_stage2+0x2064>
+8a5e3bdc:      	lwz 4, 420(19)
+8a5e3be0:      	srwi 5, 3, 1
+8a5e3be4:      	add 4, 4, 5
+8a5e3be8:      	divwu 29, 4, 3
+8a5e3bec:      	cmplwi	29, 999
+8a5e3bf0:      	li 15, 999
+8a5e3bf4:      	addi 14, 1, 556
+8a5e3bf8:      	bt	0, 0x8a5e3c04 <ns_run_stage2+0x207c>
+8a5e3bfc:      	ori 4, 15, 0
+8a5e3c00:      	b 0x8a5e3c08 <ns_run_stage2+0x2080>
+8a5e3c04:      	addi 4, 29, 0
+8a5e3c08:      	mr	3, 14
+8a5e3c0c:      	li 5, 3
+8a5e3c10:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3c14:      	mr	3, 14
+8a5e3c18:      	li 4, 32
+8a5e3c1c:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3c20:      	lwz 3, 436(19)
+8a5e3c24:      	li 5, 3
+8a5e3c28:      	cmplwi	3, 999
+8a5e3c2c:      	bt	0, 0x8a5e3c38 <ns_run_stage2+0x20b0>
+8a5e3c30:      	ori 4, 15, 0
+8a5e3c34:      	b 0x8a5e3c3c <ns_run_stage2+0x20b4>
+8a5e3c38:      	addi 4, 3, 0
+8a5e3c3c:      	mr	3, 14
+8a5e3c40:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3c44:      	mr	3, 14
+8a5e3c48:      	li 4, 124
+8a5e3c4c:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3c50:      	lwz 3, 444(19)
+8a5e3c54:      	li 29, 9999
+8a5e3c58:      	li 5, 4
+8a5e3c5c:      	cmplwi	3, 9999
+8a5e3c60:      	bt	0, 0x8a5e3c6c <ns_run_stage2+0x20e4>
+8a5e3c64:      	ori 4, 29, 0
+8a5e3c68:      	b 0x8a5e3c70 <ns_run_stage2+0x20e8>
+8a5e3c6c:      	addi 4, 3, 0
+8a5e3c70:      	mr	3, 14
+8a5e3c74:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3c78:      	mr	3, 14
+8a5e3c7c:      	li 4, 32
+8a5e3c80:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3c84:      	lwz 3, 448(19)
+8a5e3c88:      	li 5, 4
+8a5e3c8c:      	cmplwi	3, 9999
+8a5e3c90:      	bt	0, 0x8a5e3c9c <ns_run_stage2+0x2114>
+8a5e3c94:      	ori 4, 29, 0
+8a5e3c98:      	b 0x8a5e3ca0 <ns_run_stage2+0x2118>
+8a5e3c9c:      	addi 4, 3, 0
+8a5e3ca0:      	mr	3, 14
+8a5e3ca4:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3ca8:      	mr	3, 14
+8a5e3cac:      	li 4, 124
+8a5e3cb0:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3cb4:      	lwz 3, 492(19)
+8a5e3cb8:      	li 29, 0
+8a5e3cbc:      	lwz 4, 500(19)
+8a5e3cc0:      	li 5, 9
+8a5e3cc4:      	lwz 15, 36(1)
+8a5e3cc8:      	add 4, 3, 4
+8a5e3ccc:      	cmplw	4, 3
+8a5e3cd0:      	bt	0, 0x8a5e3cdc <ns_run_stage2+0x2154>
+8a5e3cd4:      	ori 3, 29, 0
+8a5e3cd8:      	b 0x8a5e3ce0 <ns_run_stage2+0x2158>
+8a5e3cdc:      	addi 3, 24, 0
+8a5e3ce0:      	cmplwi	3, 0
+8a5e3ce4:      	bt	2, 0x8a5e3cf0 <ns_run_stage2+0x2168>
+8a5e3ce8:      	ori 3, 21, 0
+8a5e3cec:      	b 0x8a5e3cf4 <ns_run_stage2+0x216c>
+8a5e3cf0:      	addi 3, 4, 0
+8a5e3cf4:      	cmplw	3, 15
+8a5e3cf8:      	bt	0, 0x8a5e3d04 <ns_run_stage2+0x217c>
+8a5e3cfc:      	ori 4, 15, 0
+8a5e3d00:      	b 0x8a5e3d08 <ns_run_stage2+0x2180>
+8a5e3d04:      	addi 4, 3, 0
+8a5e3d08:      	mr	3, 14
+8a5e3d0c:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3d10:      	mr	3, 14
+8a5e3d14:      	li 4, 124
+8a5e3d18:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3d1c:      	lwz 3, 496(19)
+8a5e3d20:      	li 5, 9
+8a5e3d24:      	lwz 4, 504(19)
+8a5e3d28:      	add 4, 3, 4
+8a5e3d2c:      	cmplw	4, 3
+8a5e3d30:      	bt	0, 0x8a5e3d3c <ns_run_stage2+0x21b4>
+8a5e3d34:      	ori 3, 29, 0
+8a5e3d38:      	b 0x8a5e3d40 <ns_run_stage2+0x21b8>
+8a5e3d3c:      	addi 3, 24, 0
+8a5e3d40:      	cmplwi	3, 0
+8a5e3d44:      	bt	2, 0x8a5e3d50 <ns_run_stage2+0x21c8>
+8a5e3d48:      	ori 3, 21, 0
+8a5e3d4c:      	b 0x8a5e3d54 <ns_run_stage2+0x21cc>
+8a5e3d50:      	addi 3, 4, 0
+8a5e3d54:      	cmplw	3, 15
+8a5e3d58:      	bt	0, 0x8a5e3d64 <ns_run_stage2+0x21dc>
+8a5e3d5c:      	ori 4, 15, 0
+8a5e3d60:      	b 0x8a5e3d68 <ns_run_stage2+0x21e0>
+8a5e3d64:      	addi 4, 3, 0
+8a5e3d68:      	mr	3, 14
+8a5e3d6c:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e3d70:      	mr	3, 14
+8a5e3d74:      	li 4, 124
+8a5e3d78:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3d7c:      	mr	3, 19
+8a5e3d80:      	lbzu 4, 140(3)
+8a5e3d84:      	lbz 8, 7(3)
+8a5e3d88:      	xori 4, 4, 92
+8a5e3d8c:      	lbz 9, 6(3)
+8a5e3d90:      	cmplwi	8, 92
+8a5e3d94:      	lbz 8, 5(3)
+8a5e3d98:      	cmplwi 1, 9, 101
+8a5e3d9c:      	lbz 5, 1(3)
+8a5e3da0:      	addi 9, 3, 8
+8a5e3da4:      	lbz 10, 4(3)
+8a5e3da8:      	bt	2, 0x8a5e3db4 <ns_run_stage2+0x222c>
+8a5e3dac:      	ori 9, 3, 0
+8a5e3db0:      	b 0x8a5e3db4 <ns_run_stage2+0x222c>
+8a5e3db4:      	cmplwi	8, 99
+8a5e3db8:      	lbz 7, 3(3)
+8a5e3dbc:      	bt	6, 0x8a5e3dc8 <ns_run_stage2+0x2240>
+8a5e3dc0:      	ori 8, 3, 0
+8a5e3dc4:      	b 0x8a5e3dcc <ns_run_stage2+0x2244>
+8a5e3dc8:      	addi 8, 9, 0
+8a5e3dcc:      	xori 5, 5, 68
+8a5e3dd0:      	lbz 6, 2(3)
+8a5e3dd4:      	cmplwi 1, 10, 105
+8a5e3dd8:      	bt	2, 0x8a5e3de4 <ns_run_stage2+0x225c>
+8a5e3ddc:      	ori 8, 3, 0
+8a5e3de0:      	b 0x8a5e3de4 <ns_run_stage2+0x225c>
+8a5e3de4:      	cmplwi 5, 7, 118
+8a5e3de8:      	bt	6, 0x8a5e3df4 <ns_run_stage2+0x226c>
+8a5e3dec:      	ori 7, 3, 0
+8a5e3df0:      	b 0x8a5e3df8 <ns_run_stage2+0x2270>
+8a5e3df4:      	addi 7, 8, 0
+8a5e3df8:      	or. 4, 4, 5
+8a5e3dfc:      	bt	22, 0x8a5e3e08 <ns_run_stage2+0x2280>
+8a5e3e00:      	ori 4, 3, 0
+8a5e3e04:      	b 0x8a5e3e0c <ns_run_stage2+0x2284>
+8a5e3e08:      	addi 4, 7, 0
+8a5e3e0c:      	cmplwi 1, 6, 101
+8a5e3e10:      	bt	6, 0x8a5e3e1c <ns_run_stage2+0x2294>
+8a5e3e14:      	ori 4, 3, 0
+8a5e3e18:      	b 0x8a5e3e1c <ns_run_stage2+0x2294>
+8a5e3e1c:      	bt	2, 0x8a5e3e24 <ns_run_stage2+0x229c>
+8a5e3e20:      	b 0x8a5e3e28 <ns_run_stage2+0x22a0>
+8a5e3e24:      	addi 3, 4, 0
+8a5e3e28:      	addi 4, 3, -1
+8a5e3e2c:      	lbzu 6, 1(4)
+8a5e3e30:      	mr	5, 29
+8a5e3e34:      	addi 29, 29, 1
+8a5e3e38:      	cmplwi	6, 0
+8a5e3e3c:      	bf	2, 0x8a5e3e2c <ns_run_stage2+0x22a4>
+8a5e3e40:      	add 4, 3, 5
+8a5e3e44:      	addi 4, 4, -48
+8a5e3e48:      	cmplwi	5, 48
+8a5e3e4c:      	bt	1, 0x8a5e3e58 <ns_run_stage2+0x22d0>
+8a5e3e50:      	ori 4, 3, 0
+8a5e3e54:      	b 0x8a5e3e58 <ns_run_stage2+0x22d0>
+8a5e3e58:      	li 15, 63
+8a5e3e5c:      	lbz 4, 0(4)
+8a5e3e60:      	cmplwi 1, 4, 0
+8a5e3e64:      	bt	6, 0x8a5e3ec8 <ns_run_stage2+0x2340>
+8a5e3e68:      	li 6, 48
+8a5e3e6c:      	bt	1, 0x8a5e3e78 <ns_run_stage2+0x22f0>
+8a5e3e70:      	ori 5, 6, 0
+8a5e3e74:      	b 0x8a5e3e78 <ns_run_stage2+0x22f0>
+8a5e3e78:      	add 3, 3, 5
+8a5e3e7c:      	addi 29, 3, -48
+8a5e3e80:      	addi 3, 4, -32
+8a5e3e84:      	clrlwi	3, 3, 24
+8a5e3e88:      	cmplwi	3, 95
+8a5e3e8c:      	clrlwi	3, 4, 24
+8a5e3e90:      	bt	0, 0x8a5e3e9c <ns_run_stage2+0x2314>
+8a5e3e94:      	ori 4, 15, 0
+8a5e3e98:      	b 0x8a5e3e9c <ns_run_stage2+0x2314>
+8a5e3e9c:      	cmplwi	3, 124
+8a5e3ea0:      	bt	2, 0x8a5e3eac <ns_run_stage2+0x2324>
+8a5e3ea4:      	ori 3, 4, 0
+8a5e3ea8:      	b 0x8a5e3eb0 <ns_run_stage2+0x2328>
+8a5e3eac:      	addi 3, 15, 0
+8a5e3eb0:      	clrlwi	4, 3, 24
+8a5e3eb4:      	addi 3, 1, 556
+8a5e3eb8:      	bl 0x8a5e0260 <ns_put_char>
+8a5e3ebc:      	lbzu 4, 1(29)
+8a5e3ec0:      	cmplwi	4, 0
+8a5e3ec4:      	bf	2, 0x8a5e3e80 <ns_run_stage2+0x22f8>
+8a5e3ec8:      	addi 3, 1, 556
+8a5e3ecc:      	li 4, 160
+8a5e3ed0:      	bl 0x8a5e093c <ns_end_line>
+8a5e3ed4:      	addi 14, 26, 54
+8a5e3ed8:      	addi 4, 1, 532
+8a5e3edc:      	mr	3, 14
+8a5e3ee0:      	lwz 29, 132(19)
+8a5e3ee4:      	stw 25, 532(1)
+8a5e3ee8:      	bl 0x8a5e42f8 <ns_plat_size>
+8a5e3eec:      	cmplwi	3, 0
+8a5e3ef0:      	bf	2, 0x8a5e3f28 <ns_run_stage2+0x23a0>
+8a5e3ef4:      	lwz 3, 532(1)
+8a5e3ef8:      	cmplwi	3, 32000
+8a5e3efc:      	bf	2, 0x8a5e3f28 <ns_run_stage2+0x23a0>
+8a5e3f00:      	lwz 3, 12(1)
+8a5e3f04:      	addi 5, 1, 372
+8a5e3f08:      	li 6, 160
+8a5e3f0c:      	mulhwu 3, 29, 3
+8a5e3f10:      	srwi 3, 3, 6
+8a5e3f14:      	mulli 3, 3, 200
+8a5e3f18:      	sub	3, 29, 3
+8a5e3f1c:      	mulli 4, 3, 160
+8a5e3f20:      	mr	3, 14
+8a5e3f24:      	bl 0x8a5e466c <ns_plat_write_at>
+8a5e3f28:      	lwz 14, 24(1)
+8a5e3f2c:      	lwz 29, 40(1)
+8a5e3f30:      	b 0x8a5e21f4 <ns_run_stage2+0x66c>
+8a5e3f34:      	li 3, 0
+8a5e3f38:      	b 0x8a5e2880 <ns_run_stage2+0xcf8>
+8a5e3f3c:      	li 3, 5
+8a5e3f40:      	lwz 31, 636(1)
+8a5e3f44:      	lwz 30, 632(1)
+8a5e3f48:      	lwz 29, 628(1)
+8a5e3f4c:      	lwz 28, 624(1)
+8a5e3f50:      	lwz 27, 620(1)
+8a5e3f54:      	lwz 26, 616(1)
+8a5e3f58:      	lwz 25, 612(1)
+8a5e3f5c:      	lwz 24, 608(1)
+8a5e3f60:      	lwz 23, 604(1)
+8a5e3f64:      	lwz 22, 600(1)
+8a5e3f68:      	lwz 21, 596(1)
+8a5e3f6c:      	lwz 20, 592(1)
+8a5e3f70:      	lwz 19, 588(1)
+8a5e3f74:      	lwz 18, 584(1)
+8a5e3f78:      	lwz 17, 580(1)
+8a5e3f7c:      	lwz 16, 576(1)
+8a5e3f80:      	lwz 15, 572(1)
+8a5e3f84:      	lwz 14, 568(1)
+8a5e3f88:      	lwz 0, 644(1)
+8a5e3f8c:      	addi 1, 1, 640
+8a5e3f90:      	mtlr 0
+8a5e3f94:      	blr
+8a5e3f98:      	lwz 3, 104(1)
+8a5e3f9c:      	li 18, 1
+8a5e3fa0:      	lwz 30, 100(1)
+8a5e3fa4:      	cmplwi	3, 0
+8a5e3fa8:      	stw 18, 92(1)
+8a5e3fac:      	bt	2, 0x8a5e3fc0 <ns_run_stage2+0x2438>
+8a5e3fb0:      	addi 3, 3, -1
+8a5e3fb4:      	slw 3, 18, 3
+8a5e3fb8:      	or 30, 3, 30
+8a5e3fbc:      	b 0x8a5e1c74 <ns_run_stage2+0xec>
+8a5e3fc0:      	li 18, 0
+8a5e3fc4:      	b 0x8a5e1c74 <ns_run_stage2+0xec>
+
+8a5e3fc8 <sens_save>:
+8a5e3fc8:      	mflr 0
+8a5e3fcc:      	stwu 1, -96(1)
+8a5e3fd0:      	stw 0, 100(1)
+8a5e3fd4:      	stw 27, 76(1)
+8a5e3fd8:      	mr	27, 4
+8a5e3fdc:      	stw 30, 88(1)
+8a5e3fe0:      	mr	30, 3
+8a5e3fe4:      	addi 3, 1, 20
+8a5e3fe8:      	lis 4, -30113
+8a5e3fec:      	stw 25, 68(1)
+8a5e3ff0:      	addi 25, 4, 227
+8a5e3ff4:      	stw 26, 72(1)
+8a5e3ff8:      	addi 26, 1, 52
+8a5e3ffc:      	stw 3, 52(1)
+8a5e4000:      	li 3, 30
+8a5e4004:      	stw 24, 64(1)
+8a5e4008:      	li 24, 0
+8a5e400c:      	stw 3, 60(1)
+8a5e4010:      	addi 4, 25, 114
+8a5e4014:      	mr	3, 26
+8a5e4018:      	stw 28, 80(1)
+8a5e401c:      	mr	28, 5
+8a5e4020:      	stw 29, 84(1)
+8a5e4024:      	mr	29, 6
+8a5e4028:      	stw 24, 56(1)
+8a5e402c:      	bl 0x8a5e0284 <ns_put_text>
+8a5e4030:      	cmplwi	27, 4
+8a5e4034:      	li 3, 4
+8a5e4038:      	bt	0, 0x8a5e4044 <sens_save+0x7c>
+8a5e403c:      	ori 4, 3, 0
+8a5e4040:      	b 0x8a5e4048 <sens_save+0x80>
+8a5e4044:      	addi 4, 27, 0
+8a5e4048:      	mr	3, 26
+8a5e404c:      	li 5, 1
+8a5e4050:      	bl 0x8a5e02c0 <ns_put_number>
+8a5e4054:      	addi 4, 25, 108
+8a5e4058:      	mr	3, 26
+8a5e405c:      	bl 0x8a5e0284 <ns_put_text>
+8a5e4060:      	mr	3, 26
+8a5e4064:      	mr	4, 28
+8a5e4068:      	li 5, 1
+8a5e406c:      	bl 0x8a5e0424 <ns_put_hex>
+8a5e4070:      	addi 4, 25, 103
+8a5e4074:      	mr	3, 26
+8a5e4078:      	bl 0x8a5e0284 <ns_put_text>
+8a5e407c:      	mr	3, 26
+8a5e4080:      	mr	4, 29
+8a5e4084:      	li 5, 1
+8a5e4088:      	bl 0x8a5e0424 <ns_put_hex>
+8a5e408c:      	mr	3, 26
+8a5e4090:      	li 4, 32
+8a5e4094:      	bl 0x8a5e093c <ns_end_line>
+8a5e4098:      	lwz 3, 0(30)
+8a5e409c:      	cmplwi	3, 0
+8a5e40a0:      	bt	2, 0x8a5e40f4 <sens_save+0x12c>
+8a5e40a4:      	addi 3, 25, 6
+8a5e40a8:      	addi 4, 1, 52
+8a5e40ac:      	stw 24, 52(1)
+8a5e40b0:      	bl 0x8a5e42f8 <ns_plat_size>
+8a5e40b4:      	cmplwi	3, 0
+8a5e40b8:      	bf	2, 0x8a5e40f4 <sens_save+0x12c>
+8a5e40bc:      	lwz 3, 52(1)
+8a5e40c0:      	cmplwi	3, 32
+8a5e40c4:      	bf	2, 0x8a5e40f4 <sens_save+0x12c>
+8a5e40c8:      	lis 3, -30113
+8a5e40cc:      	addi 3, 3, 227
+8a5e40d0:      	addi 3, 3, 6
+8a5e40d4:      	addi 5, 1, 20
+8a5e40d8:      	li 4, 0
+8a5e40dc:      	li 6, 32
+8a5e40e0:      	bl 0x8a5e466c <ns_plat_write_at>
+8a5e40e4:      	mr	4, 3
+8a5e40e8:      	li 3, 0
+8a5e40ec:      	cmplwi	4, 0
+8a5e40f0:      	bt	2, 0x8a5e4118 <sens_save+0x150>
+8a5e40f4:      	addi 3, 25, 6
+8a5e40f8:      	addi 4, 1, 20
+8a5e40fc:      	li 5, 32
+8a5e4100:      	bl 0x8a5e44f4 <ns_plat_write_all>
+8a5e4104:      	cmplwi	3, 0
+8a5e4108:      	li 3, 1
+8a5e410c:      	bf	2, 0x8a5e4118 <sens_save+0x150>
+8a5e4110:      	stw 3, 0(30)
+8a5e4114:      	li 3, 0
+8a5e4118:      	lwz 30, 88(1)
+8a5e411c:      	lwz 29, 84(1)
+8a5e4120:      	lwz 28, 80(1)
+8a5e4124:      	lwz 27, 76(1)
+8a5e4128:      	lwz 26, 72(1)
+8a5e412c:      	lwz 25, 68(1)
+8a5e4130:      	lwz 24, 64(1)
+8a5e4134:      	lwz 0, 100(1)
+8a5e4138:      	addi 1, 1, 96
+8a5e413c:      	mtlr 0
+8a5e4140:      	blr
+
+8a5e4144 <ns_plat_sleep_ms>:
+8a5e4144:      	mflr 0
+8a5e4148:      	stwu 1, -48(1)
+8a5e414c:      	cmplwi	3, 0
+8a5e4150:      	stw 0, 52(1)
+8a5e4154:      	stw 26, 24(1)
+8a5e4158:      	stw 27, 28(1)
+8a5e415c:      	stw 28, 32(1)
+8a5e4160:      	stw 29, 36(1)
+8a5e4164:      	stw 30, 40(1)
+8a5e4168:      	bt	2, 0x8a5e41b8 <ns_plat_sleep_ms+0x74>
+8a5e416c:      	mr	30, 3
+8a5e4170:      	lis 3, 0
+8a5e4174:      	li 28, -1
+8a5e4178:      	ori 27, 3, 60000
+8a5e417c:      	addi 29, 1, 16
+8a5e4180:      	cmplwi	30, 60000
+8a5e4184:      	bt	0, 0x8a5e4190 <ns_plat_sleep_ms+0x4c>
+8a5e4188:      	ori 26, 27, 0
+8a5e418c:      	b 0x8a5e4194 <ns_plat_sleep_ms+0x50>
+8a5e4190:      	addi 26, 30, 0
+8a5e4194:      	li 4, 0
+8a5e4198:      	mulli 3, 26, -10000
+8a5e419c:      	stw 3, 20(1)
+8a5e41a0:      	li 3, 0
+8a5e41a4:      	mr	5, 29
+8a5e41a8:      	stw 28, 16(1)
+8a5e41ac:      	bl 0x8a5e00f0 <KeDelayExecutionThread>
+8a5e41b0:      	sub.	30, 30, 26
+8a5e41b4:      	bf	2, 0x8a5e4180 <ns_plat_sleep_ms+0x3c>
+8a5e41b8:      	li 3, 0
+8a5e41bc:      	lwz 30, 40(1)
+8a5e41c0:      	lwz 29, 36(1)
+8a5e41c4:      	lwz 28, 32(1)
+8a5e41c8:      	lwz 27, 28(1)
+8a5e41cc:      	lwz 26, 24(1)
+8a5e41d0:      	lwz 0, 52(1)
+8a5e41d4:      	addi 1, 1, 48
+8a5e41d8:      	mtlr 0
+8a5e41dc:      	blr
+
+8a5e41e0 <ns_plat_time>:
+8a5e41e0:      	mflr 0
+8a5e41e4:      	stwu 1, -32(1)
+8a5e41e8:      	stw 0, 36(1)
+8a5e41ec:      	stw 29, 20(1)
+8a5e41f0:      	mr	29, 3
+8a5e41f4:      	li 3, 0
+8a5e41f8:      	stw 3, 8(1)
+8a5e41fc:      	stw 3, 12(1)
+8a5e4200:      	addi 3, 1, 8
+8a5e4204:      	stw 30, 24(1)
+8a5e4208:      	mr	30, 4
+8a5e420c:      	bl 0x8a5e0110 <KeQuerySystemTime>
+8a5e4210:      	lwz 3, 8(1)
+8a5e4214:      	lwz 4, 12(1)
+8a5e4218:      	stw 3, 0(29)
+8a5e421c:      	li 3, 0
+8a5e4220:      	stw 4, 0(30)
+8a5e4224:      	lwz 30, 24(1)
+8a5e4228:      	lwz 29, 20(1)
+8a5e422c:      	lwz 0, 36(1)
+8a5e4230:      	addi 1, 1, 32
+8a5e4234:      	mtlr 0
+8a5e4238:      	blr
+
+8a5e423c <ns_plat_dir_ensure>:
+8a5e423c:      	mflr 0
+8a5e4240:      	stwu 1, -64(1)
+8a5e4244:      	li 5, 0
+8a5e4248:      	stw 0, 68(1)
+8a5e424c:      	stw 30, 56(1)
+8a5e4250:      	mr	4, 5
+8a5e4254:      	clrlwi	5, 5, 16
+8a5e4258:      	lbzx 5, 3, 5
+8a5e425c:      	cmplwi	5, 0
+8a5e4260:      	addi 5, 4, 1
+8a5e4264:      	bf	2, 0x8a5e4250 <ns_plat_dir_ensure+0x14>
+8a5e4268:      	stw 3, 52(1)
+8a5e426c:      	addi 3, 1, 48
+8a5e4270:      	sth 4, 48(1)
+8a5e4274:      	lis 4, 16
+8a5e4278:      	stw 3, 40(1)
+8a5e427c:      	li 3, 64
+8a5e4280:      	sth 5, 50(1)
+8a5e4284:      	li 30, 0
+8a5e4288:      	stw 3, 44(1)
+8a5e428c:      	li 11, 33
+8a5e4290:      	addi 3, 1, 24
+8a5e4294:      	addi 5, 1, 36
+8a5e4298:      	addi 6, 1, 28
+8a5e429c:      	ori 4, 4, 1
+8a5e42a0:      	li 7, 0
+8a5e42a4:      	li 8, 16
+8a5e42a8:      	li 9, 3
+8a5e42ac:      	li 10, 3
+8a5e42b0:      	stw 30, 36(1)
+8a5e42b4:      	stw 30, 28(1)
+8a5e42b8:      	stw 30, 32(1)
+8a5e42bc:      	stw 30, 24(1)
+8a5e42c0:      	stw 11, 8(1)
+8a5e42c4:      	bl 0x8a5e0190 <NtCreateFile>
+8a5e42c8:      	cmpwi	3, 0
+8a5e42cc:      	bt	0, 0x8a5e42dc <ns_plat_dir_ensure+0xa0>
+8a5e42d0:      	lwz 3, 24(1)
+8a5e42d4:      	bl 0x8a5e0170 <NtClose>
+8a5e42d8:      	b 0x8a5e42e0 <ns_plat_dir_ensure+0xa4>
+8a5e42dc:      	li 30, 1
+8a5e42e0:      	mr	3, 30
+8a5e42e4:      	lwz 30, 56(1)
+8a5e42e8:      	lwz 0, 68(1)
+8a5e42ec:      	addi 1, 1, 64
+8a5e42f0:      	mtlr 0
+8a5e42f4:      	blr
+
+8a5e42f8 <ns_plat_size>:
+8a5e42f8:      	mflr 0
+8a5e42fc:      	stwu 1, -96(1)
+8a5e4300:      	stw 0, 100(1)
+8a5e4304:      	li 5, 0
+8a5e4308:      	stw 30, 88(1)
+8a5e430c:      	mr	30, 4
+8a5e4310:      	mr	4, 5
+8a5e4314:      	clrlwi	5, 5, 16
+8a5e4318:      	lbzx 5, 3, 5
+8a5e431c:      	cmplwi	5, 0
+8a5e4320:      	addi 5, 4, 1
+8a5e4324:      	bf	2, 0x8a5e4310 <ns_plat_size+0x18>
+8a5e4328:      	sth 4, 80(1)
+8a5e432c:      	addi 4, 1, 80
+8a5e4330:      	stw 3, 84(1)
+8a5e4334:      	li 3, 0
+8a5e4338:      	stw 4, 72(1)
+8a5e433c:      	li 4, 64
+8a5e4340:      	stw 3, 68(1)
+8a5e4344:      	stw 4, 76(1)
+8a5e4348:      	addi 4, 1, 8
+8a5e434c:      	stw 3, 48(1)
+8a5e4350:      	stw 3, 52(1)
+8a5e4354:      	stw 3, 56(1)
+8a5e4358:      	addi 3, 1, 68
+8a5e435c:      	sth 5, 82(1)
+8a5e4360:      	bl 0x8a5e01e0 <NtQueryFullAttributesFile>
+8a5e4364:      	cmpwi	3, 0
+8a5e4368:      	li 3, 1
+8a5e436c:      	bt	0, 0x8a5e43a0 <ns_plat_size+0xa8>
+8a5e4370:      	lbz 4, 59(1)
+8a5e4374:      	andi. 4, 4, 16
+8a5e4378:      	bf	2, 0x8a5e43a0 <ns_plat_size+0xa8>
+8a5e437c:      	lwz 3, 48(1)
+8a5e4380:      	lwz 4, 52(1)
+8a5e4384:      	cmplwi	3, 0
+8a5e4388:      	li 3, -1
+8a5e438c:      	bt	2, 0x8a5e4394 <ns_plat_size+0x9c>
+8a5e4390:      	b 0x8a5e4398 <ns_plat_size+0xa0>
+8a5e4394:      	addi 3, 4, 0
+8a5e4398:      	stw 3, 0(30)
+8a5e439c:      	li 3, 0
+8a5e43a0:      	lwz 30, 88(1)
+8a5e43a4:      	lwz 0, 100(1)
+8a5e43a8:      	addi 1, 1, 96
+8a5e43ac:      	mtlr 0
+8a5e43b0:      	blr
+
+8a5e43b4 <ns_plat_read>:
+8a5e43b4:      	mflr 0
+8a5e43b8:      	stwu 1, -80(1)
+8a5e43bc:      	stw 0, 84(1)
+8a5e43c0:      	stw 28, 64(1)
+8a5e43c4:      	mr	28, 4
+8a5e43c8:      	stw 29, 68(1)
+8a5e43cc:      	mr	29, 5
+8a5e43d0:      	stw 30, 72(1)
+8a5e43d4:      	mr	30, 6
+8a5e43d8:      	li 5, 0
+8a5e43dc:      	stw 26, 56(1)
+8a5e43e0:      	stw 27, 60(1)
+8a5e43e4:      	mr	4, 5
+8a5e43e8:      	clrlwi	5, 5, 16
+8a5e43ec:      	lbzx 5, 3, 5
+8a5e43f0:      	cmplwi	5, 0
+8a5e43f4:      	addi 5, 4, 1
+8a5e43f8:      	bf	2, 0x8a5e43e4 <ns_plat_read+0x30>
+8a5e43fc:      	stw 3, 52(1)
+8a5e4400:      	addi 3, 1, 48
+8a5e4404:      	sth 4, 48(1)
+8a5e4408:      	li 4, 96
+8a5e440c:      	stw 3, 40(1)
+8a5e4410:      	li 3, 64
+8a5e4414:      	sth 5, 50(1)
+8a5e4418:      	li 26, 0
+8a5e441c:      	stw 3, 44(1)
+8a5e4420:      	addi 3, 1, 24
+8a5e4424:      	addi 5, 1, 36
+8a5e4428:      	addi 6, 1, 28
+8a5e442c:      	stw 4, 8(1)
+8a5e4430:      	lis 4, -32752
+8a5e4434:      	li 7, 0
+8a5e4438:      	li 8, 128
+8a5e443c:      	li 9, 1
+8a5e4440:      	li 10, 1
+8a5e4444:      	stw 26, 36(1)
+8a5e4448:      	li 27, 1
+8a5e444c:      	stw 26, 28(1)
+8a5e4450:      	stw 26, 32(1)
+8a5e4454:      	stw 26, 24(1)
+8a5e4458:      	bl 0x8a5e0190 <NtCreateFile>
+8a5e445c:      	cmpwi	3, 0
+8a5e4460:      	bt	0, 0x8a5e44cc <ns_plat_read+0x118>
+8a5e4464:      	lwz 3, 24(1)
+8a5e4468:      	addi 7, 1, 36
+8a5e446c:      	addi 10, 1, 48
+8a5e4470:      	li 4, 0
+8a5e4474:      	li 5, 0
+8a5e4478:      	li 6, 0
+8a5e447c:      	mr	8, 28
+8a5e4480:      	mr	9, 29
+8a5e4484:      	stw 26, 48(1)
+8a5e4488:      	stw 26, 52(1)
+8a5e448c:      	stw 26, 36(1)
+8a5e4490:      	stw 26, 40(1)
+8a5e4494:      	bl 0x8a5e0200 <NtReadFile>
+8a5e4498:      	mr	28, 3
+8a5e449c:      	lwz 3, 24(1)
+8a5e44a0:      	bl 0x8a5e0170 <NtClose>
+8a5e44a4:      	xoris 3, 28, 49152
+8a5e44a8:      	cmplwi	3, 17
+8a5e44ac:      	bt	2, 0x8a5e44c4 <ns_plat_read+0x110>
+8a5e44b0:      	cmpwi	28, 0
+8a5e44b4:      	bt	0, 0x8a5e44cc <ns_plat_read+0x118>
+8a5e44b8:      	lwz 26, 40(1)
+8a5e44bc:      	cmplw	26, 29
+8a5e44c0:      	bt	1, 0x8a5e44cc <ns_plat_read+0x118>
+8a5e44c4:      	li 27, 0
+8a5e44c8:      	stw 26, 0(30)
+8a5e44cc:      	mr	3, 27
+8a5e44d0:      	lwz 30, 72(1)
+8a5e44d4:      	lwz 29, 68(1)
+8a5e44d8:      	lwz 28, 64(1)
+8a5e44dc:      	lwz 27, 60(1)
+8a5e44e0:      	lwz 26, 56(1)
+8a5e44e4:      	lwz 0, 84(1)
+8a5e44e8:      	addi 1, 1, 80
+8a5e44ec:      	mtlr 0
+8a5e44f0:      	blr
+
+8a5e44f4 <ns_plat_write_all>:
+8a5e44f4:      	mflr 0
+8a5e44f8:      	stwu 1, -16(1)
+8a5e44fc:      	mr	7, 5
+8a5e4500:      	mr	6, 4
+8a5e4504:      	li 4, 5
+8a5e4508:      	li 5, 0
+8a5e450c:      	stw 0, 20(1)
+8a5e4510:      	bl 0x8a5e4524 <ns_write>
+8a5e4514:      	lwz 0, 20(1)
+8a5e4518:      	addi 1, 1, 16
+8a5e451c:      	mtlr 0
+8a5e4520:      	blr
+
+8a5e4524 <ns_write>:
+8a5e4524:      	mflr 0
+8a5e4528:      	stwu 1, -80(1)
+8a5e452c:      	stw 0, 84(1)
+8a5e4530:      	mr	10, 4
+8a5e4534:      	stw 28, 64(1)
+8a5e4538:      	mr	28, 5
+8a5e453c:      	stw 29, 68(1)
+8a5e4540:      	mr	29, 6
+8a5e4544:      	stw 30, 72(1)
+8a5e4548:      	mr	30, 7
+8a5e454c:      	li 5, 0
+8a5e4550:      	stw 26, 56(1)
+8a5e4554:      	stw 27, 60(1)
+8a5e4558:      	mr	4, 5
+8a5e455c:      	clrlwi	5, 5, 16
+8a5e4560:      	lbzx 5, 3, 5
+8a5e4564:      	cmplwi	5, 0
+8a5e4568:      	addi 5, 4, 1
+8a5e456c:      	bf	2, 0x8a5e4558 <ns_write+0x34>
+8a5e4570:      	stw 3, 52(1)
+8a5e4574:      	addi 3, 1, 48
+8a5e4578:      	sth 4, 48(1)
+8a5e457c:      	li 4, 96
+8a5e4580:      	stw 3, 40(1)
+8a5e4584:      	li 3, 64
+8a5e4588:      	sth 5, 50(1)
+8a5e458c:      	li 26, 0
+8a5e4590:      	stw 3, 44(1)
+8a5e4594:      	addi 3, 1, 24
+8a5e4598:      	addi 5, 1, 36
+8a5e459c:      	addi 6, 1, 28
+8a5e45a0:      	stw 4, 8(1)
+8a5e45a4:      	lis 4, 16400
+8a5e45a8:      	li 7, 0
+8a5e45ac:      	li 8, 128
+8a5e45b0:      	li 9, 1
+8a5e45b4:      	stw 26, 36(1)
+8a5e45b8:      	li 27, 1
+8a5e45bc:      	stw 26, 28(1)
+8a5e45c0:      	stw 26, 32(1)
+8a5e45c4:      	stw 26, 24(1)
+8a5e45c8:      	bl 0x8a5e0190 <NtCreateFile>
+8a5e45cc:      	cmpwi	3, 0
+8a5e45d0:      	bt	0, 0x8a5e4644 <ns_write+0x120>
+8a5e45d4:      	lwz 3, 24(1)
+8a5e45d8:      	addi 7, 1, 36
+8a5e45dc:      	addi 10, 1, 48
+8a5e45e0:      	li 4, 0
+8a5e45e4:      	li 5, 0
+8a5e45e8:      	li 6, 0
+8a5e45ec:      	mr	8, 29
+8a5e45f0:      	mr	9, 30
+8a5e45f4:      	stw 26, 48(1)
+8a5e45f8:      	stw 28, 52(1)
+8a5e45fc:      	stw 26, 36(1)
+8a5e4600:      	stw 26, 40(1)
+8a5e4604:      	bl 0x8a5e0220 <NtWriteFile>
+8a5e4608:      	lwz 4, 40(1)
+8a5e460c:      	srwi 3, 3, 31
+8a5e4610:      	xor 4, 4, 30
+8a5e4614:      	addic 5, 4, -1
+8a5e4618:      	subfe 4, 5, 4
+8a5e461c:      	or. 27, 3, 4
+8a5e4620:      	bf	2, 0x8a5e463c <ns_write+0x118>
+8a5e4624:      	li 3, 0
+8a5e4628:      	stw 3, 36(1)
+8a5e462c:      	addi 4, 1, 36
+8a5e4630:      	stw 3, 40(1)
+8a5e4634:      	lwz 3, 24(1)
+8a5e4638:      	bl 0x8a5e01c0 <NtFlushBuffersFile>
+8a5e463c:      	lwz 3, 24(1)
+8a5e4640:      	bl 0x8a5e0170 <NtClose>
+8a5e4644:      	mr	3, 27
+8a5e4648:      	lwz 30, 72(1)
+8a5e464c:      	lwz 29, 68(1)
+8a5e4650:      	lwz 28, 64(1)
+8a5e4654:      	lwz 27, 60(1)
+8a5e4658:      	lwz 26, 56(1)
+8a5e465c:      	lwz 0, 84(1)
+8a5e4660:      	addi 1, 1, 80
+8a5e4664:      	mtlr 0
+8a5e4668:      	blr
+
+8a5e466c <ns_plat_write_at>:
+8a5e466c:      	mflr 0
+8a5e4670:      	stwu 1, -16(1)
+8a5e4674:      	mr	7, 6
+8a5e4678:      	mr	6, 5
+8a5e467c:      	mr	5, 4
+8a5e4680:      	li 4, 1
+8a5e4684:      	stw 0, 20(1)
+8a5e4688:      	bl 0x8a5e4524 <ns_write>
+8a5e468c:      	lwz 0, 20(1)
+8a5e4690:      	addi 1, 1, 16
+8a5e4694:      	mtlr 0
+8a5e4698:      	blr
+
+8a5e469c <ns_plat_image_name>:
+8a5e469c:      	cmplwi	4, 0
+8a5e46a0:      	bt	2, 0x8a5e4710 <ns_plat_image_name+0x74>
+8a5e46a4:      	cmplwi	4, 1
+8a5e46a8:      	li 5, 0
+8a5e46ac:      	bt	2, 0x8a5e4700 <ns_plat_image_name+0x64>
+8a5e46b0:      	lis 5, -30112
+8a5e46b4:      	addi 4, 4, -2
+8a5e46b8:      	lwz 5, 0(5)
+8a5e46bc:      	li 6, 254
+8a5e46c0:      	cmplwi	4, 254
+8a5e46c4:      	bt	0, 0x8a5e46d0 <ns_plat_image_name+0x34>
+8a5e46c8:      	ori 4, 6, 0
+8a5e46cc:      	b 0x8a5e46d0 <ns_plat_image_name+0x34>
+8a5e46d0:      	addi 6, 3, -1
+8a5e46d4:      	addi 4, 4, 1
+8a5e46d8:      	mtctr 4
+8a5e46dc:      	addi 4, 5, -1
+8a5e46e0:      	li 5, 0
+8a5e46e4:      	lbzu 7, 1(4)
+8a5e46e8:      	cmplwi	7, 0
+8a5e46ec:      	bt	2, 0x8a5e4700 <ns_plat_image_name+0x64>
+8a5e46f0:      	stb 7, 1(6)
+8a5e46f4:      	addi 6, 6, 1
+8a5e46f8:      	addi 5, 5, 1
+8a5e46fc:      	bdnz 0x8a5e46e4 <ns_plat_image_name+0x48>
+8a5e4700:      	li 4, 0
+8a5e4704:      	stbx 4, 3, 5
+8a5e4708:      	li 3, 0
+8a5e470c:      	blr
+8a5e4710:      	li 3, 1
+8a5e4714:      	blr
+
+8a5e4718 <ns_plat_temps>:
+8a5e4718:      	mflr 0
+8a5e471c:      	stwu 1, -48(1)
+8a5e4720:      	stw 0, 52(1)
+8a5e4724:      	addi 4, 1, 8
+8a5e4728:      	stw 30, 40(1)
+8a5e472c:      	mr	30, 3
+8a5e4730:      	li 3, 0
+8a5e4734:      	sth 3, 8(1)
+8a5e4738:      	stw 3, 10(1)
+8a5e473c:      	stw 3, 28(1)
+8a5e4740:      	stw 3, 14(1)
+8a5e4744:      	stw 3, 32(1)
+8a5e4748:      	stw 3, 18(1)
+8a5e474c:      	stw 3, 36(1)
+8a5e4750:      	sth 3, 22(1)
+8a5e4754:      	lis 3, 1792
+8a5e4758:      	stw 3, 24(1)
+8a5e475c:      	addi 3, 1, 24
+8a5e4760:      	bl 0x8a5e00d0 <HalSendSMCMessage>
+8a5e4764:      	lbz 3, 8(1)
+8a5e4768:      	cmplwi	3, 7
+8a5e476c:      	li 3, 1
+8a5e4770:      	bf	2, 0x8a5e47a8 <ns_plat_temps+0x90>
+8a5e4774:      	lbz 3, 9(1)
+8a5e4778:      	li 4, 7
+8a5e477c:      	stb 4, 0(30)
+8a5e4780:      	stb 3, 1(30)
+8a5e4784:      	lwz 3, 14(1)
+8a5e4788:      	lwz 4, 10(1)
+8a5e478c:      	stw 3, 6(30)
+8a5e4790:      	lhz 3, 22(1)
+8a5e4794:      	stw 4, 2(30)
+8a5e4798:      	lwz 4, 18(1)
+8a5e479c:      	sth 3, 14(30)
+8a5e47a0:      	li 3, 0
+8a5e47a4:      	stw 4, 10(30)
+8a5e47a8:      	lwz 30, 40(1)
+8a5e47ac:      	lwz 0, 52(1)
+8a5e47b0:      	addi 1, 1, 48
+8a5e47b4:      	mtlr 0
+8a5e47b8:      	blr
+
+8a5e47bc <ns_plat_memory>:
+8a5e47bc:      	mflr 0
+8a5e47c0:      	stwu 1, -128(1)
+8a5e47c4:      	stw 0, 132(1)
+8a5e47c8:      	stw 28, 112(1)
+8a5e47cc:      	mr	28, 3
+8a5e47d0:      	stw 29, 116(1)
+8a5e47d4:      	mr	29, 4
+8a5e47d8:      	stw 30, 120(1)
+8a5e47dc:      	li 4, 104
+8a5e47e0:      	mr	30, 5
+8a5e47e4:      	addi 3, 1, 7
+8a5e47e8:      	mtctr 4
+8a5e47ec:      	li 4, 0
+8a5e47f0:      	stbu 4, 1(3)
+8a5e47f4:      	bdnz 0x8a5e47f0 <ns_plat_memory+0x34>
+8a5e47f8:      	li 3, 104
+8a5e47fc:      	stw 3, 8(1)
+8a5e4800:      	addi 3, 1, 8
+8a5e4804:      	bl 0x8a5e0130 <MmQueryStatistics>
+8a5e4808:      	cmpwi	3, 0
+8a5e480c:      	bt	0, 0x8a5e4830 <ns_plat_memory+0x74>
+8a5e4810:      	lwz 3, 12(1)
+8a5e4814:      	lwz 4, 64(1)
+8a5e4818:      	stw 3, 0(28)
+8a5e481c:      	lwz 3, 20(1)
+8a5e4820:      	stw 3, 0(29)
+8a5e4824:      	li 3, 0
+8a5e4828:      	stw 4, 0(30)
+8a5e482c:      	b 0x8a5e4834 <ns_plat_memory+0x78>
+8a5e4830:      	li 3, 1
+8a5e4834:      	lwz 30, 120(1)
+8a5e4838:      	lwz 29, 116(1)
+8a5e483c:      	lwz 28, 112(1)
+8a5e4840:      	lwz 0, 132(1)
+8a5e4844:      	addi 1, 1, 128
+8a5e4848:      	mtlr 0
+8a5e484c:      	blr
+
+8a5e4850 <ns_plat_net>:
+8a5e4850:      	mflr 0
+8a5e4854:      	stwu 1, -112(1)
+8a5e4858:      	stw 0, 116(1)
+8a5e485c:      	stw 29, 100(1)
+8a5e4860:      	mr	29, 4
+8a5e4864:      	stw 30, 104(1)
+8a5e4868:      	mr	30, 5
+8a5e486c:      	li 5, 92
+8a5e4870:      	addi 4, 1, 7
+8a5e4874:      	mtctr 5
+8a5e4878:      	li 5, 0
+8a5e487c:      	stbu 5, 1(4)
+8a5e4880:      	bdnz 0x8a5e487c <ns_plat_net+0x2c>
+8a5e4884:      	cmplwi	3, 1
+8a5e4888:      	li 3, 2
+8a5e488c:      	li 4, 1
+8a5e4890:      	bt	2, 0x8a5e4898 <ns_plat_net+0x48>
+8a5e4894:      	b 0x8a5e489c <ns_plat_net+0x4c>
+8a5e4898:      	addi 3, 4, 0
+8a5e489c:      	addi 4, 1, 8
+8a5e48a0:      	bl 0x8a5e0150 <NicGetStats>
+8a5e48a4:      	lwz 3, 20(1)
+8a5e48a8:      	lwz 5, 28(1)
+8a5e48ac:      	lwz 4, 16(1)
+8a5e48b0:      	lwz 6, 24(1)
+8a5e48b4:      	addc 3, 5, 3
+8a5e48b8:      	lwz 7, 36(1)
+8a5e48bc:      	lwz 5, 32(1)
+8a5e48c0:      	adde 4, 6, 4
+8a5e48c4:      	lwz 6, 44(1)
+8a5e48c8:      	addc 3, 7, 3
+8a5e48cc:      	lwz 7, 40(1)
+8a5e48d0:      	adde 4, 5, 4
+8a5e48d4:      	lwz 5, 52(1)
+8a5e48d8:      	addc 3, 6, 3
+8a5e48dc:      	adde 4, 7, 4
+8a5e48e0:      	lwz 6, 48(1)
+8a5e48e4:      	addc 3, 5, 3
+8a5e48e8:      	lwz 7, 8(1)
+8a5e48ec:      	stw 3, 4(29)
+8a5e48f0:      	adde 4, 6, 4
+8a5e48f4:      	lwz 3, 12(1)
+8a5e48f8:      	stw 4, 0(29)
+8a5e48fc:      	stw 3, 4(30)
+8a5e4900:      	li 3, 0
+8a5e4904:      	stw 7, 0(30)
+8a5e4908:      	lwz 30, 104(1)
+8a5e490c:      	lwz 29, 100(1)
+8a5e4910:      	lwz 0, 116(1)
+8a5e4914:      	addi 1, 1, 112
+8a5e4918:      	mtlr 0
+8a5e491c:      	blr
+
+8a5e4920 <ns_plat_title>:
+8a5e4920:      	mflr 0
+8a5e4924:      	stwu 1, -16(1)
+8a5e4928:      	stw 0, 20(1)
+8a5e492c:      	stw 30, 8(1)
+8a5e4930:      	mr	30, 3
+8a5e4934:      	bl 0x8a5e0240 <XamGetCurrentTitleId>
+8a5e4938:      	mr	4, 3
+8a5e493c:      	stw 4, 0(30)
+8a5e4940:      	li 3, 0
+8a5e4944:      	lwz 30, 8(1)
+8a5e4948:      	lwz 0, 20(1)
+8a5e494c:      	addi 1, 1, 16
+8a5e4950:      	mtlr 0
+8a5e4954:      	blr
+
+8a5e4958 <ns_thread_main>:
+8a5e4958:      	mflr 0
+8a5e495c:      	stwu 1, -16(1)
+8a5e4960:      	stw 0, 20(1)
+8a5e4964:      	bl 0x8a5e1b88 <ns_run_stage2>
+8a5e4968:      	lwz 0, 20(1)
+8a5e496c:      	addi 1, 1, 16
+8a5e4970:      	mtlr 0
+8a5e4974:      	blr
+
+8a5e4978 <DllMain>:
+8a5e4978:      	mflr 0
+8a5e497c:      	stwu 1, -16(1)
+8a5e4980:      	cmplwi	4, 1
+8a5e4984:      	stw 0, 20(1)
+8a5e4988:      	bf	2, 0x8a5e49d0 <DllMain+0x58>
+8a5e498c:      	li 3, 0
+8a5e4990:      	lis 4, -30114
+8a5e4994:      	stw 3, 12(1)
+8a5e4998:      	addi 3, 1, 12
+8a5e499c:      	addi 7, 4, 6424
+8a5e49a0:      	lis 4, 1
+8a5e49a4:      	li 5, 0
+8a5e49a8:      	li 6, 0
+8a5e49ac:      	li 8, 0
+8a5e49b0:      	li 9, 0
+8a5e49b4:      	bl 0x8a5e00b0 <ExCreateThread>
+8a5e49b8:      	cmpwi	3, 0
+8a5e49bc:      	bt	0, 0x8a5e49d0 <DllMain+0x58>
+8a5e49c0:      	lwz 3, 12(1)
+8a5e49c4:      	cmplwi	3, 0
+8a5e49c8:      	bt	2, 0x8a5e49d0 <DllMain+0x58>
+8a5e49cc:      	bl 0x8a5e0170 <NtClose>
+8a5e49d0:      	li 3, 1
+8a5e49d4:      	lwz 0, 20(1)
+8a5e49d8:      	addi 1, 1, 16
+8a5e49dc:      	mtlr 0
+8a5e49e0:      	blr
+
+Disassembly of section .xthunks:
+
+8a5e49e4 <.xthunks>:
+8a5e49e4:      	<unknown>
+8a5e49e8:      	nop
+8a5e49ec:      	nop
+8a5e49f0:      	blr
+8a5e49f4:      	<unknown>
+8a5e49f8:      	nop
+8a5e49fc:      	nop
+8a5e4a00:      	blr
+8a5e4a04:      	<unknown>
+8a5e4a08:      	nop
+8a5e4a0c:      	nop
+8a5e4a10:      	blr
+8a5e4a14:      	<unknown>
+8a5e4a18:      	nop
+8a5e4a1c:      	nop
+8a5e4a20:      	blr
+8a5e4a24:      	<unknown>
+8a5e4a28:      	nop
+8a5e4a2c:      	nop
+8a5e4a30:      	blr
+8a5e4a34:      	<unknown>
+8a5e4a38:      	nop
+8a5e4a3c:      	nop
+8a5e4a40:      	blr
+8a5e4a44:      	<unknown>
+8a5e4a48:      	nop
+8a5e4a4c:      	nop
+8a5e4a50:      	blr
+8a5e4a54:      	<unknown>
+8a5e4a58:      	nop
+8a5e4a5c:      	nop
+8a5e4a60:      	blr
+8a5e4a64:      	<unknown>
+8a5e4a68:      	nop
+8a5e4a6c:      	nop
+8a5e4a70:      	blr
+8a5e4a74:      	<unknown>
+8a5e4a78:      	nop
+8a5e4a7c:      	nop
+8a5e4a80:      	blr
+8a5e4a84:      	<unknown>
+8a5e4a88:      	nop
+8a5e4a8c:      	nop
+8a5e4a90:      	blr
+8a5e4a94:      	<unknown>
+8a5e4a98:      	nop
+8a5e4a9c:      	nop
+8a5e4aa0:      	blr
+8a5e4aa4:      	<unknown>
+8a5e4aa8:      	nop
+8a5e4aac:      	nop
+8a5e4ab0:      	blr

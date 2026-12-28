@@ -1,0 +1,3 @@
+4729 instructions read
+instruction kinds: add x86, addc x4, adde x4, addi x532, addic x4, addis x9, and. x3, andc x1, andi. x32, b x155, bdnz x13, bdz x5, beq x93, beqlr x2, bge x22, bgelr x1, bgt x26, bl x269, ble x8, blr x48, blt x116, bne x99, clrlwi x51, cmplw x90, cmplwi x215, cmpwi x7, cntlzw x2, divwu x6, lbz x86, lbzu x15, lbzx x4, ld x36, lhz x1, lhzu x1, li x379, lis x147, lwz x458, lwzu x2, mflr x36, mr x284, mtctr x18, mtlr x36, mulhwu x92, mulli x99, mullw x12, nor x2, or x13, or. x2, ori x233, rlwimi x13, rlwimi. x1, rlwinm x11, rotlwi x9, slw x3, slwi x10, srw x4, srwi x112, stb x45, stbu x7, stbx x28, std x36, sth x18, sthu x2, stw x438, stwu x41, subf x77, subf. x2, subfe x4, subfic x3, xor x1, xori x3, xoris x2
+code check: passed

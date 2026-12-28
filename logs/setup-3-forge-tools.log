@@ -1,0 +1,6 @@
+using the cached tools
+usage: xex-link <input.elf> <output.xex> [--manifest PATH] [--resource NAME=PATH]...
+       xex-link link-script <output.x> [--manifest PATH]
+       xex-link imports <input.xex> [--expect LINE]...
+
+The first form converts a linked ELF into a XEX. The third prints the imports

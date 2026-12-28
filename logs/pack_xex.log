@@ -1,0 +1,7 @@
+wrote /home/runner/work/_temp/results/build/NightsilkStats.linked.xex (102400 bytes), entry 0x8a5e0000, base 0x8a5d0000, 6 section(s), 14 import(s), 0 export(s), 0 resource(s)
+execution info was at 0x40: 000000000200000000000000000000000000000000000000
+optional headers now: 0x3ff, 0x10100, 0x10201, 0x103ff
+header hash now: 2bdf57b13e7276ae92cc7c6132500b8fee853f23
+279 header bytes changed, image unchanged, 102400 bytes written
+-rw-r--r-- 1 runner runner 102400 Dec 28 13:51 /home/runner/work/_temp/results/NightsilkStats.xex
+29fe86f6931ae647c1b1375007769c75df52c2ddd7b42beb851f8de9779e261e  NightsilkStats.xex

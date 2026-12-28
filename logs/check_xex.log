@@ -1,0 +1,33 @@
+file size        102400 bytes
+module flags     0x00000009 (TITLE, DLL)
+optional headers 0x3ff, 0x10100, 0x10201, 0x103ff
+header hash      2bdf57b13e7276ae92cc7c6132500b8fee853f23 (right)
+signature        zeros (unsigned)
+image size       0x60000 (384 KB of the game's memory)
+image flags      0x00000000 (64 KB pages)
+load address     0x8a5d0000
+regions, media   0xffffffff, 0xffffffff (all ones: any region, any media)
+entry point      0x8a5e0000
+image base       0x8a5d0000
+encryption 0, compression 1 (0 and 1 mean none and plain blocks)
+PE machine       0x01f2 (0x01f2 is big-endian PowerPC)
+section .text      0x8a5e0000  18916 bytes  identical
+section .xthunks   0x8a5e49e4    208 bytes  rewritten by xex-link
+section .rodata    0x8a5f0000    704 bytes  identical
+section .xvars     0x8a600000      4 bytes  identical
+imports (14):
+    xam.xex 0x01cf function
+    xboxkrnl.exe 0x000d function
+    xboxkrnl.exe 0x0029 function
+    xboxkrnl.exe 0x005a function
+    xboxkrnl.exe 0x0084 function
+    xboxkrnl.exe 0x00c6 function
+    xboxkrnl.exe 0x00cf function
+    xboxkrnl.exe 0x00d2 function
+    xboxkrnl.exe 0x00db function
+    xboxkrnl.exe 0x00e7 function
+    xboxkrnl.exe 0x00f0 function
+    xboxkrnl.exe 0x00ff function
+    xboxkrnl.exe 0x01af variable
+    xboxkrnl.exe 0x0209 function
+xex check: passed

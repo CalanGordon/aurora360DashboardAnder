@@ -1,0 +1,14 @@
+image entry 0x8a5e0000, thread entry 0x8a5e1918
+PASS  first run of a game, then a second     138 checks    0.0 s
+PASS  a long game: one write a minute        108 checks    0.1 s
+PASS  what gets a line in games.txt          126 checks    0.1 s
+PASS  missing drive, off.txt, boot guard     306 checks    0.1 s
+PASS  temperature query never answered        79 checks    0.0 s
+PASS  failed sensors and writes              111 checks    0.1 s
+PASS  damaged files                          216 checks    0.1 s
+PASS  odd program names and clocks            72 checks    0.0 s
+PASS  module unload                            1 checks    0.0 s
+CPU: 32-bit PowerPC CPU; the 64-bit register saves in the two entry stubs were swapped for 32-bit ones for this run
+deepest stack use by the thread: 1664 bytes of 65536
+imports called: ExCreateThread, HalSendSMCMessage, KeDelayExecutionThread, KeQuerySystemTime, MmQueryStatistics, NicGetStats, NtClose, NtCreateFile, NtFlushBuffersFile, NtQueryFullAttributesFile, NtReadFile, NtWriteFile, XamGetCurrentTitleId
+emulation: 9 of 9 scenarios passed
